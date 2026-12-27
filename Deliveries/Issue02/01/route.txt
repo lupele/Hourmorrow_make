@@ -1,0 +1,23 @@
+[Check] 0.1.0 Windows 11  (10.0.26300) NVIDIA GeForce RTX 4060 Laptop GPU 1280x720
+[Sample] step=15 p=(-6.900, 0.000) on=Left charge=0.000 dish=(0.264, 0.888) try=1
+[Sample] step=30 p=(-6.900, 0.000) on=Left charge=0.667 dish=(0.499, 0.855) try=1
+[Sample] step=45 p=(-6.020, 0.000) on=Left charge=1.000 dish=(0.682, 0.802) try=1
+[Sample] step=60 p=(-4.370, 1.418) on=Air charge=0.000 dish=(0.792, 0.737) try=1
+[Sample] step=75 p=(-2.720, 2.591) on=Air charge=0.000 dish=(0.818, 0.666) try=1
+[Sample] step=90 p=(-1.070, 1.826) on=Air charge=0.000 dish=(0.758, 0.596) try=1
+[Sample] step=105 p=(-0.035, 0.535) on=Dish charge=0.000 dish=(0.617, 0.535) try=1
+[Sample] step=120 p=(-0.242, 0.489) on=Dish charge=0.000 dish=(0.410, 0.489) try=1
+[Sample] step=135 p=(-0.492, 0.464) on=Dish charge=0.800 dish=(0.160, 0.464) try=1
+[Sample] step=150 p=(-0.393, 1.057) on=Air charge=0.000 dish=(-0.107, 0.462) try=1
+[Sample] step=165 p=(1.257, 2.876) on=Air charge=0.000 dish=(-0.363, 0.483) try=1
+[Sample] step=180 p=(2.907, 2.757) on=Air charge=0.000 dish=(-0.580, 0.524) try=1
+[Sample] step=195 p=(4.557, 1.040) on=Right charge=0.000 dish=(-0.735, 0.583) try=1
+[Sample] step=210 p=(5.217, 1.040) on=Right charge=0.000 dish=(-0.813, 0.651) try=1
+[Sample] step=225 p=(-6.350, 0.000) on=Left charge=0.333 dish=(-0.808, 0.718) try=2
+[Sample] step=240 p=(-4.700, 0.000) on=Left charge=1.000 dish=(-0.719, 0.786) try=2
+[Sample] step=255 p=(-3.050, -0.276) on=Air charge=0.000 dish=(-0.554, 0.842) try=2
+[Sample] step=270 p=(-1.400, -2.278) on=Air charge=0.000 dish=(-0.330, 0.881) try=2
+[Sample] step=285 p=(-6.900, 0.000) on=Left charge=0.000 dish=(-0.071, 0.899) try=3
+[Sample] step=300 p=(-6.900, 0.000) on=Left charge=0.000 dish=(0.195, 0.894) try=3
+[Sample] step=315 p=(-6.900, 0.000) on=Left charge=0.000 dish=(0.441, 0.866) try=3
+[Check] PASS Boot → left → dish → right → R → fall → left on step 322 in 1.94s

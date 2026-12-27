@@ -1,0 +1,25 @@
+# Invokes only the given player. The virtual keyboard never sends desktop input.
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)] [string]$Player,
+    [int]$Width = 1280,
+    [int]$Height = 720,
+    [int]$Timeout = 90
+)
+$ErrorActionPreference = "Stop"
+$playerPath = (Resolve-Path -LiteralPath $Player).Path
+$folder = Split-Path -Parent $playerPath
+$checks = Join-Path $folder "Checks"
+New-Item -ItemType Directory -Force -Path $checks | Out-Null
+$log = Join-Path $checks "playtest.log"
+$arguments = @('--porch-check','-batchmode','-screen-fullscreen','0','-screen-width',$Width,'-screen-height',$Height,'-logFile',('"' + $log + '"'))
+$process = Start-Process -FilePath $playerPath -WorkingDirectory $folder -ArgumentList $arguments -WindowStyle Hidden -PassThru
+if (!$process.WaitForExit($Timeout * 1000)) {
+    $null = $process.CloseMainWindow()
+    throw "Player timed out. See $log."
+}
+$lines = Get-Content -LiteralPath $log -Encoding utf8
+$lines | Where-Object {$_ -match '^\[(Check|Sample|T0\d|QA)\]|Exception:|^Error'}
+if ($process.ExitCode -ne 0 -or !($lines -match '^\[Check\] PASS') -or ($lines -match 'Exception:|^\[Check\] FAIL')) {
+    throw "Player check failed. See $log."
+}
