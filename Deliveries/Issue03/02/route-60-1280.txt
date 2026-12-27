@@ -1,0 +1,14 @@
+[Check] 0.4.0 Windows 11  (10.0.26300) NVIDIA GeForce RTX 4060 Laptop GPU 1280x720 simulatedHz=60
+[QA] orthographic=True sprites=64 boxes2D=4 physics3D=0 heroRatio=0.1486 viewport=(x:0.00, y:0.00, width:1280.00, height:720.00)
+[Sample] marker=16.0 p=(-6.900, 0.000) on=Left charge=0.000 dish=(0.280, 0.887) try=1
+[Sample] marker=50.0 p=(-5.360, 0.000) on=Left charge=1.000 dish=(0.727, 0.782) try=1
+[Sample] marker=108.0 p=(0.473, 0.524) on=Dish charge=0.000 dish=(0.580, 0.524) try=1
+[Sample] marker=208.0 p=(5.370, 1.040) on=Right charge=0.000 dish=(-0.771, 0.755) try=1
+[Sample] marker=268.0 p=(-1.620, -1.809) on=Air charge=0.000 dish=(0.054, 0.900) try=2
+[Sample] marker=305.0 p=(-6.900, 0.000) on=Left charge=0.000 dish=(0.622, 0.823) try=3
+[Sample] marker=396.0 p=(0.120, 0.469) on=Dish charge=0.000 dish=(0.238, 0.469) try=3
+[Sample] marker=482.0 p=(5.559, 1.040) on=Right charge=0.000 dish=(-0.820, 0.682) try=3
+[T01] reverseDistance=1.7600 sameUpdateTap=True
+[T01] tap=0.7894 stand=2.6007 run=2.6007 speed=6.6000 chargeSpeed=6.6000
+[T01] turns=4 slip=0.00000000 gap=0.00000000 visualGap=0.000000 landingMargin=0.260 fallMargin=0.131
+[Check] PASS T01 including second crossing after fall on frame 1382 in 5.81s

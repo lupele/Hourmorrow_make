@@ -8,12 +8,14 @@ namespace Hourmorrow.Porch
     public readonly struct ClimbLayout
     {
         public readonly Bounds Terrace, Wall, Summit;
+        public readonly float GripTop;
         public bool Enabled => Wall.size.y > 0;
-        public ClimbLayout(Bounds terrace, Bounds wall, Bounds summit)
+        public ClimbLayout(Bounds terrace, Bounds wall, Bounds summit, float gripTop)
         {
             Terrace = terrace;
             Wall = wall;
             Summit = summit;
+            GripTop = Mathf.Clamp(gripTop, wall.min.y, wall.max.y);
         }
     }
 
@@ -25,9 +27,10 @@ namespace Hourmorrow.Porch
         public const float Speed = 6.6f;
         public const float ChargeSeconds = .25f;
         public const float SlideSpeed = 2.35f;
-        public const float CornerReach = .12f;
+        public const float CornerWidthFraction = .10f;
         const int FullTicks = (int)(ChargeSeconds * TicksPerSecond);
         const int GraceTicks = 12;
+        const int ChargedGraceTicks = 18;
         const int BufferTicks = 14;
         const int KickTicks = 18;
         const float Dt = (float)StepTime;
@@ -54,9 +57,13 @@ namespace Hourmorrow.Porch
         public int WallCount { get; private set; }
         public int GroundCount { get; private set; }
         public int Corrections { get; private set; }
+        public float CornerReach => halfFoot * 2 * CornerWidthFraction;
+        public Support LastSupport { get; private set; }
+        public bool LeavingWall { get; private set; }
         public Vector2 EchoOrigin { get; private set; }
+        public Vector2 KickContact { get; private set; }
         public bool OnVine => Climbing && Grippy && StandingOn == Support.Air &&
-            Feet.x >= layout.Wall.min.x - halfFoot - Skin && Feet.y < layout.Wall.max.y - Skin &&
+            Feet.x >= layout.Wall.min.x - halfFoot - Skin && Feet.y + height * .5f < layout.GripTop - Skin &&
             Feet.y >= layout.Wall.min.y - Skin;
 
         readonly Vector2 spawn;
@@ -82,18 +89,19 @@ namespace Hourmorrow.Porch
         public void Reset()
         {
             Feet = spawn;
-            StandingOn = Support.Left;
+            LastSupport = StandingOn = Support.Left;
             Facing = 1;
             VerticalSpeed = dishOffset = 0;
             grace = GraceTicks;
             kick = DoubleCount = GroundCount = WallCount = Corrections = 0;
-            Arrived = Sliding = false;
+            Arrived = Sliding = LeavingWall = false;
             CanDouble = true;
             CancelJump();
         }
 
         public void CancelJump()
         {
+            if (hold >= 0 && StandingOn == Support.Air) grace = Mathf.Max(0, grace - (ChargedGraceTicks - GraceTicks));
             hold = -1;
             buffered = 0;
             bufferedRelease = false;
@@ -113,7 +121,9 @@ namespace Hourmorrow.Porch
                     CanDouble = false;
                     break;
                 case Takeoff.Wall:
+                    KickContact = new Vector2(layout.Wall.min.x, Feet.y + height * .17f);
                     WallCount++;
+                    LeavingWall = true;
                     CanDouble = true;
                     kick = KickTicks;
                     break;
@@ -123,7 +133,7 @@ namespace Hourmorrow.Porch
             }
         }
 
-        void Jump(bool press, bool release)
+        void Jump(int direction, bool press, bool release)
         {
             if (StandingOn != Support.Air)
             {
@@ -137,6 +147,13 @@ namespace Hourmorrow.Porch
             }
             if (grace > 0)
             {
+                // A fresh press in the short grace window is a tap. Only an existing
+                // ground charge carries into the longer release window.
+                if (StandingOn == Support.Air && press && hold < 0)
+                {
+                    Launch(Takeoff.Ground, TapSpeed);
+                    return;
+                }
                 if (press) hold = 0;
                 if (hold >= 0 && release)
                 {
@@ -146,13 +163,16 @@ namespace Hourmorrow.Porch
                 else
                 {
                     if (hold >= 0 && hold < FullTicks) hold++;
+                    if (StandingOn != Support.Air && hold >= 0) grace = ChargedGraceTicks;
                     if (StandingOn == Support.Air && --grace == 0) hold = -1;
                 }
                 return;
             }
 
             // A single press can take exactly one path. Only an exhausted jump queues for landing.
-            if (press && OnVine) Launch(Takeoff.Wall, KickSpeed);
+            // Running into the wall early should not steal the planned upward jump.
+            if (press && OnVine && (!CanDouble || VerticalSpeed <= 0 || direction <= 0))
+                Launch(Takeoff.Wall, KickSpeed);
             else if (press && CanDouble) Launch(Takeoff.Double, AirSpeed);
             else
             {
@@ -161,11 +181,8 @@ namespace Hourmorrow.Porch
                     buffered = BufferTicks;
                     bufferedRelease = false;
                 }
-                if (buffered > 0)
-                {
-                    bufferedRelease |= release;
-                    --buffered;
-                }
+                else if (buffered > 0) --buffered;
+                if (buffered > 0) bufferedRelease |= release;
             }
         }
 
@@ -173,7 +190,7 @@ namespace Hourmorrow.Porch
         {
             var riding = StandingOn == Support.Dish;
             var p = riding ? new Vector2(dish.center.x + dishOffset, dish.max.y) : Feet;
-            Jump(press, release);
+            Jump(direction, press, release);
             if (kick > 0)
             {
                 // Committing to the outgoing direction immediately returns full steering control.
@@ -211,12 +228,15 @@ namespace Hourmorrow.Porch
             Feet = new Vector2(x, y);
             if (StandingOn != Support.Air)
             {
+                LastSupport = StandingOn;
+                LeavingWall = false;
                 CanDouble = true;
                 Sliding = false;
                 kick = 0;
             }
             if (StandingOn == Support.Dish && (!riding || direction != 0)) dishOffset = x - dish.center.x;
-            if (StandingOn == Support.Right || StandingOn == Support.Summit) Arrived = true;
+            if (Climbing) Arrived = StandingOn == Support.Summit;
+            else if (StandingOn == Support.Right) Arrived = true;
         }
 
         // The summit has a solid soffit. A small head overlap can clear either outside corner.

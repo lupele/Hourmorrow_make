@@ -7,6 +7,7 @@ namespace Hourmorrow.Porch
     {
         public GameObject garden;
         public BoxCollider2D terrace, wall, summit;
+        [Min(0)] public float gripHeight = 6.25f;
         public SpriteRenderer pier, bellGlow;
         public Sprite vines, glass;
         public Material echoMaterial;
@@ -17,7 +18,15 @@ namespace Hourmorrow.Porch
         public string Notice { get; private set; }
         public float NoticeUntil { get; private set; }
 
-        public ClimbLayout Layout => new ClimbLayout(Box(terrace), Box(wall), Box(summit));
+        public ClimbLayout Layout
+        {
+            get
+            {
+                var face = Box(wall);
+                return new ClimbLayout(Box(terrace), face, Box(summit),
+                    face.min.y + wall.transform.lossyScale.y * gripHeight);
+            }
+        }
 
         // The second layout starts inactive. Read its authored axis-aligned boxes even in edit mode.
         static Bounds Box(BoxCollider2D c) => new Bounds(c.transform.TransformPoint(c.offset),
@@ -35,6 +44,8 @@ namespace Hourmorrow.Porch
         public void Read(Keyboard kb, PorchMotor motor)
         {
             if (kb == null || !Active) return;
+            if (!kb.f2Key.wasPressedThisFrame && !kb.f3Key.wasPressedThisFrame &&
+                !kb.f4Key.wasPressedThisFrame) return;
             if (kb.f2Key.wasPressedThisFrame)
             {
                 Grippy = !Grippy;

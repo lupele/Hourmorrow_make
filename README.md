@@ -16,9 +16,9 @@
 
 ![时烬之庭手绘方向概念图，吊盘横跨两岸](Art/Concepts/Direction_v01/A_Painted.png)
 
-上图为手绘方向概念图。**镜影门廊已有 Windows 试玩版**，可以先试跑跳、移动吊盘、镜头和坠落重试。设计文档仍为 **V0.3 设计评审稿**。
+上图为手绘方向概念图。**镜影门廊已有 Windows 试玩版**，可以借吊盘过桥，也可以沿藤墙登上钟台。设计文档仍为 **V0.3 设计评审稿**。
 
-**[下载水彩试玩版](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.3.0/Hourmorrow-0.3.0-Win64.zip)**　·　[三个阶段的操作与实测](Deliveries/Issue02/README.md)　·　[实机短片](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.3.0/Hourmorrow-0.3.0-Porch.mp4)　·　[Unity 工程](Game/README.md)
+**[下载门廊 0.4.0](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.4.0/Hourmorrow-0.4.0-Win64.zip)**　·　[登钟台与换墙](Deliveries/Issue03/README.md)　·　[过桥与吊盘](Deliveries/Issue02/README.md)　·　[实机短片](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.4.0/Hourmorrow-0.4.0-Porch.mp4)　·　[Unity 工程](Game/README.md)
 
 ## 选一份开始读
 
@@ -34,7 +34,9 @@
 
 ## 第一间房怎样玩
 
-当前试玩目标是从左岸借吊盘跳到右岸灯台。按 A、D 移动，空格按住蓄力、松开起跳，按 R 重试。
+从左岸借吊盘跳到右岸灯台。按 A、D 移动，按住空格蓄力、松开起跳，空中再按一次可以借力。按 R 重试。
+
+按 **Tab** 进入登台练习。先跳上白花平台，再向右跳到藤墙。贴墙滑落时按空格蹬离，按住 A 向左，在空中再跳一次。落到钟台，铜钟就会亮起来。按 F2 可比较藤墙和蓝釉墙。
 
 后续设计中，主角跳过吊盘，踩下压板，看着闸门升起。走开，门就开始落下。玩家能录一段等待，让残影留在板上，也能等门完全升起，再把世界停住。只要主角穿过出口，关卡就承认这个办法。
 

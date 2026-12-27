@@ -12,7 +12,8 @@ namespace Hourmorrow.Porch
         SpriteRenderer branch, thicket, glint;
         float landedAt, arrivedAt, fullAt;
         Vector2 contact;
-        bool full;
+        int seenKicks;
+        bool full, wallBurst;
 
         SpriteRenderer Illustration(Sprite art, int order)
         {
@@ -68,11 +69,17 @@ namespace Hourmorrow.Porch
                 Place(drifting[i], x, y, size, -11 + 40 * Mathf.Cos(a), alpha);
             }
 
-            if (snap) landedAt = arrivedAt = fullAt = -10;
-            if (landed)
+            if (snap)
+            {
+                landedAt = arrivedAt = fullAt = -10;
+                seenKicks = motor.WallCount;
+            }
+            if (landed || seenKicks != motor.WallCount)
             {
                 landedAt = t;
-                contact = motor.Feet;
+                wallBurst = !landed;
+                contact = wallBurst ? motor.KickContact : motor.Feet;
+                seenKicks = motor.WallCount;
             }
             if (reached) arrivedAt = t;
             if (!full && motor.Charge >= 1) fullAt = t;
@@ -98,6 +105,11 @@ namespace Hourmorrow.Porch
                 float x = origin.x + (foot ? (i % 2 == 1 ? 1 : -1) * (.084f + age * (.39f + i * .066f))
                     : Mathf.Sin(angle + age) * (.3f + age * .54f));
                 float y = origin.y + (foot ? (.78f + .52f * Mathf.Sin(angle)) * age * (1 - age) : age * 1.77f - .42f);
+                if (foot && wallBurst)
+                {
+                    x = contact.x - age * (.14f + i * .105f);
+                    y = contact.y + Mathf.Sin(angle) * age * .82f - age * age * .55f;
+                }
                 var fade = Mathf.Sin(age * Mathf.PI);
                 Place(spark, x, y, (foot ? .082f : .129f) * fade, angle * 30 + age * 44, fade);
             }

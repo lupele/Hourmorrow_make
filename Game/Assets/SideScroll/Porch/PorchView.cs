@@ -110,7 +110,7 @@ namespace Hourmorrow.Porch
             if (climb && !falling)
             {
                 tx = Mathf.Clamp(feet.x * .22f, -2, .63f);
-                ty = 2.58f + feet.y * .84f;
+                ty = Mathf.Min(1.68f, 7.50f - height) + feet.y * .94f;
             }
             var target = new Vector2(tx + look, ty);
             var follow = falling ? 13f : 8f;
@@ -121,11 +121,12 @@ namespace Hourmorrow.Porch
             focus.y = Mathf.Clamp(focus.y, height - 6.08f, (climb ? 20.4f : 9.09f) - height);
             roomCamera.transform.position = new Vector3(focus.x, focus.y, -10);
             // Leave the broken dial a clear patch of sky to the left of the moving chains.
-            var yParallax = climb ? Mathf.Clamp((focus.y - 5f) * .16f, -.86f, 1.45f) : focus.y * .1f - .19f;
-            valley.transform.position = new Vector3(focus.x * .88f - .99f, focus.y - yParallax);
+            var yParallax = climb ? Mathf.Clamp((focus.y - 2f) * .135f, -.1f, 1.45f) : focus.y * .1f - .19f;
+            valley.transform.position = new Vector3(focus.x * .88f + (climb ? 3.65f : -.99f), focus.y - yParallax);
             var bounds = valley.sprite.bounds.size;
             var scale = Mathf.Max((width + .58f) * 2 / bounds.x, (height + (climb ? 1.48f : .42f)) * 2 / bounds.y);
-            valley.transform.localScale = new Vector3(Mathf.Max(scale, (width + 1.6f) * 2 / bounds.x), scale, 1);
+            var padding = climb ? 4.1f : 1.6f;
+            valley.transform.localScale = new Vector3(Mathf.Max(scale, (width + padding) * 2 / bounds.x), scale, 1);
         }
     }
 }

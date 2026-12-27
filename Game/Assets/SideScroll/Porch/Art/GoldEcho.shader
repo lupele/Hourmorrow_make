@@ -33,11 +33,11 @@ Shader "Hourmorrow/Gold Echo"
             {
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv);
                 half light = saturate(dot(tex.rgb, half3(.72, 1.85, .43)) + .15);
-                half3 hue = lerp(half3(.78,.225,.015), half3(1,.91,.42), light);
+                half3 hue = lerp(half3(.85,.18,.003), half3(1,.84,.27), light);
                 float2 pixel = floor(i.clip.xy * .45);
                 half grain = frac(52.982 * frac(dot(pixel, float2(.0671,.00584))));
-                half fade = (1 - smoothstep(.14,1.,_Age)) * smoothstep(-.14,.12,grain - _Age * _Age);
-                return half4(hue, tex.a * .83 * fade);
+                half fade = (1 - smoothstep(.26,1.,_Age)) * smoothstep(-.14,.12,grain - _Age * _Age * _Age);
+                return half4(hue, tex.a * .93 * fade);
             }
             ENDHLSL
         }

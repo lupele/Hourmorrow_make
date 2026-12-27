@@ -32,12 +32,8 @@ namespace Hourmorrow.Porch
             if (climbing)
             {
                 var route = room.route;
-                if (Time.time < route.NoticeUntil) hint = route.Notice;
-                else if (motor.Arrived) hint = "Tab  回门廊      R  再登一次";
-                else if (motor.Sliding) hint = "按空格蹬墙  ·  按住 A 向左，空中再按空格";
-                else if (motor.StandingOn == Support.Terrace || motor.Feet.y >= 3.3f && motor.Feet.x > -1.7f)
-                    hint = route.Grippy ? "向右蓄力跳  ·  再跳贴住藤墙  ·  空格蹬墙" : "釉面无法抓握  ·  按 F2 换回藤墙";
-                else hint = "按住 D 和空格  ·  松开空格起跳  ·  最高处再按空格";
+                hint = Time.time < route.NoticeUntil ? route.Notice : ClimbHint(motor);
+                if (!motor.Arrived) arrivedAt = -10;
             }
             if (reached) arrivedAt = Time.timeSinceLevelLoad;
             if (!climbing && motor.StandingOn != Support.Left)
@@ -49,6 +45,24 @@ namespace Hourmorrow.Porch
                 pinned = !visible;
                 hidden = visible;
             }
+        }
+
+        static string ClimbHint(PorchMotor m)
+        {
+            if (m.Arrived) return "Tab  回门廊      R  再登一次";
+            if (!m.Grippy) return "蓝釉墙不能借力  ·  按 F2 换回藤墙";
+            if (m.Sliding || m.OnVine && !m.CanDouble)
+                return "先按空格蹬墙  ·  再按住 A 向左，空中再跳";
+            if (m.LeavingWall) return m.CanDouble
+                ? "按住 A 向左  ·  最高处再按空格登上钟台"
+                : "继续按 A 向左  ·  落上钟台后松手";
+            if (m.StandingOn == Support.Terrace)
+                return "按住空格蓄满  ·  向右跳，在最高处再按空格贴墙";
+            if (m.StandingOn == Support.Left)
+                return "按住 D 和空格  ·  松开空格起跳  ·  最高处再按空格";
+            if (m.LastSupport == Support.Left)
+                return m.CanDouble ? "继续向右  ·  最高处再按一次空格" : "落到白花平台中间，松开 D";
+            return m.CanDouble ? "按住 D 贴墙  ·  再按空格向上跳" : "继续按 D 贴墙  ·  按空格蹬离，向左跳";
         }
 
         void OnGUI()
@@ -115,7 +129,7 @@ namespace Hourmorrow.Porch
             {
                 Brush(755, 55, 98, alpha);
                 Text(hint, 0, 66, 17, cream, alpha);
-                Text("F2 换墙     R 重试     Tab 回门廊     F1 提示", 0, 42, 13, gold, alpha);
+                Text("F2 换墙    F3 边角    F4 缓降    R 重试    Tab 回门廊    F1 提示", 0, 42, 13, gold, alpha);
                 return;
             }
             Brush(885, 54, 72, alpha);

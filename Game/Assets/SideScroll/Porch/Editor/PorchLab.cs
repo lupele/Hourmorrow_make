@@ -139,7 +139,7 @@ namespace Hourmorrow.Porch.Editor
                 result.Add($"beforeLanding={beforeLanding * PorchMotor.StepTime * 1000:F1}ms jumped={jumped}");
             }
 
-            foreach (int delay in new[] { 8, 15 })
+            foreach (int delay in new[] { 8, 18, 19 })
             {
                 var edge = new Trial(room);
                 edge.Hold(30);
@@ -147,7 +147,7 @@ namespace Hourmorrow.Porch.Editor
                 for (int i = 1; i < delay; ++i) edge.Key(1);
                 edge.Key(1, up: true);
                 bool jumped = edge.motor.VerticalSpeed > 0;
-                Require(jumped == (delay == 8), "edge release");
+                Require(jumped == (delay <= 18) && edge.motor.CanDouble, "edge release");
                 result.Add($"afterEdge={delay * PorchMotor.StepTime * 1000:F1}ms jumped={jumped}");
             }
 

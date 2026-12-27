@@ -46,6 +46,7 @@ namespace Hourmorrow.Porch
             observe = Arg("--observe");
             ascent = !observe && Arg("--ascent-check");
             film = !observe && !Application.isBatchMode && Arg("--porch-film");
+            climbFilm = film && Arg("--ascent-film");
             if (!observe)
             {
                 pad = InputSystem.AddDevice<Keyboard>();
@@ -90,7 +91,8 @@ namespace Hourmorrow.Porch
                 Require(Time.realtimeSinceStartupAsDouble - start < (film ? 180 : 75), "timeout");
                 if (film)
                 {
-                    CaptureCrossing();
+                    if (climbFilm) CaptureAscent();
+                    else CaptureCrossing();
                     return;
                 }
                 previous = now;
