@@ -20,6 +20,14 @@
 
 **[下载门廊 0.4.0](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.4.0/Hourmorrow-0.4.0-Win64.zip)**　·　[登钟台与换墙](Deliveries/Issue03/README.md)　·　[过桥与吊盘](Deliveries/Issue02/README.md)　·　[实机短片](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.4.0/Hourmorrow-0.4.0-Porch.mp4)　·　[Unity 工程](Game/README.md)
 
+## 走进时间神殿
+
+[下载神殿试玩版 · Windows 64 位](https://github.com/lupele/Hourmorrow_make/releases/download/temple-42-v1/Hourmorrow-Temple42-Win64.zip)　·　[五阶段图文与验收](Deliveries/Issue42/README.md)　·　[Blender 源文件](https://github.com/lupele/Hourmorrow_make/releases/download/temple-42-v1/Hourmorrow-Temple42-Blender.zip)　·　[Unity 工程](https://github.com/lupele/Hourmorrow_make/releases/download/temple-42-v1/Hourmorrow-Temple42-Unity.zip)
+
+全部解压后双击 **进入时间神殿.cmd**。用 WASD 绕过水池，走到左侧双灯拱门的圆印上，按 **E** 打开选关。用上下键查看两章和锁定原因，按 **Esc** 取消，再沿回廊走到云海上方。另有两关解锁试验和毛笔字版。直接运行同一个 Hourmorrow.exe 仍进入二维门廊。正式出发与返回由 [#43](https://github.com/lupele/Hourmorrow_make/issues/43) 接入。
+
+![时间神殿，南阶实机画面](Deliveries/Issue42/04_Player/Dawn.png)
+
 ## 选一份开始读
 
 | 想了解什么 | 推荐入口 |

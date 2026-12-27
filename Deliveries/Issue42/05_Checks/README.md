@@ -47,6 +47,16 @@ $player = 'D:\Hourmorrow-Temple42-Win64\Hourmorrow.exe'
 
 程序记录的 0.3.0 继承自共用项目设置。该验收包以 **temple-42-v1** 和压缩包哈希识别。目标 30 或 60 Hz 用于比较输入与接地。隐藏窗口截帧有额外读回耗时，记录不代表长时间全屏帧率。图像均由运行中 Unity 的游戏相机直接输出。日志只保留测试标记行。
 
+## 发布后核验
+
+[开发预发布页](https://github.com/lupele/Hourmorrow_make/releases/tag/temple-42-v1)的标签指向 [ef41d5d](https://github.com/lupele/Hourmorrow_make/commit/ef41d5deb90ef8b233d497eb1365182bdf0211b7)。构建使用的 3422dc5 至该标签之间只增加交付记录，Game 与 Art 内容没有改动。发布后三份压缩包均已从 GitHub 重新下载。实收字节数与远端一致，回读文件、GitHub 资产摘要和本地打包文件的 [SHA-256](SHA256SUMS.txt) 三方相同。
+
+| 文件 | 实收字节 | 核验 |
+| --- | ---: | --- |
+| [Hourmorrow-Temple42-Blender.zip](https://github.com/lupele/Hourmorrow_make/releases/download/temple-42-v1/Hourmorrow-Temple42-Blender.zip) | 62,821,335 | 通过 |
+| [Hourmorrow-Temple42-Unity.zip](https://github.com/lupele/Hourmorrow_make/releases/download/temple-42-v1/Hourmorrow-Temple42-Unity.zip) | 60,654,659 | 通过 |
+| [Hourmorrow-Temple42-Win64.zip](https://github.com/lupele/Hourmorrow_make/releases/download/temple-42-v1/Hourmorrow-Temple42-Win64.zip) | 120,700,089 | 通过 |
+
 ## 边界和待验收项
 
 本次验收范围为选关与取消。进度是进程内的试验值，关卡名称和解锁关系可在接入正式数据时调整。正式进关和返回由 [#43](https://github.com/lupele/Hourmorrow_make/issues/43) 接入，庭院修复和灯芯交互未接入，完整 T30 留待集成后复测。实体手柄、其他显卡、长期性能以及美术偏好仍待实机或玩家验收。
