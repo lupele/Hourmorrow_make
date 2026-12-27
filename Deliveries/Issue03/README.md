@@ -29,3 +29,19 @@
 普通窗口另测了 [未打包神殿时的启动回退](02/window.txt)、[攀登截图](02/ascent.txt) 和 [录制全程](02/film.txt)。[T08](02/observe.txt) 使用真实时间，无输入。各份日志只保留与本次验收有关的行。
 
 ![进入高台练习的起点](02/garden.png)
+
+## 发布包复测
+
+[0.4.0 发布页](https://github.com/lupele/Hourmorrow_make/releases/tag/porch-v0.4.0) · [对应提交](https://github.com/lupele/Hourmorrow_make/commit/55d76c4f0dff9874c9a9b63a11d867013ca1ff2d)
+
+- **Windows 试玩包**　解压至另一个中文目录，逐一核对 203 个文件后运行。过桥、跌落重试、登台、换墙全部通过。[解压复测日志](02/unpacked.txt)
+- **Unity 工程包**　解压后核对 167 个文件，Unity 6000.7.1f1 无旧缓存首次导入用时 99 秒。确认 Boot 和 MirrorPorch，重放 T01、T02 的输出与本页两份编辑器记录逐项相同。在该副本重新构建 Windows 程序，利用包内的测试脚本重跑两条路线均通过。[重新构建后的日志](02/rebuild.txt)
+- **演示短片**　H.264，1280 × 720，30 帧每秒，无声。解码检查 435 帧，共 14.50 秒。在第 6 秒和第 10 秒可对照蓝釉和藤墙，第 13 秒可以看到铜钟点亮。
+
+| 文件 | SHA-256 |
+| --- | --- |
+| Hourmorrow-0.4.0-Win64.zip | `b84744ccb3f3ee64b874eab7e80d1ada184da107af4f6fb4680d69f59e404216` |
+| Hourmorrow-0.4.0-Unity.zip | `cad5dfd71ade3a615d7bfdaa8178e3fa9337348745e8f1fe006152cc42af1a98` |
+| Hourmorrow-0.4.0-Porch.mp4 | `65a2d3775af342e648797d38e4bd26ca8fc595a62d4126aa3440758c372f4d16` |
+
+发布后从上面的三个 GitHub 公开下载链接逐个读取附件，三个 SHA-256 值均与本机验收文件一致。

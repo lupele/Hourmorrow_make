@@ -1,0 +1,32 @@
+[Check] 0.4.0 Windows 11  (10.0.26300) NVIDIA GeForce RTX 4060 Laptop GPU 1280x720 simulatedHz=60
+[QA] orthographic=True sprites=64 boxes2D=4 physics3D=0 heroRatio=0.1486 viewport=(x:0.00, y:0.00, width:1280.00, height:720.00)
+[T02] t=20.0 feet=(-6.900, 0.000) vy=0.000 on=Left slide=False ready=True jumps=0/0/0
+[QA] orthographic=True sprites=64 boxes2D=5 physics3D=0 heroRatio=0.1496 viewport=(x:0.00, y:0.00, width:1280.00, height:720.00)
+[T02] t=78.0 feet=(-1.620, 3.777) vy=6.967 on=Air slide=False ready=False jumps=1/1/0
+[T02] t=118.0 feet=(1.130, 3.300) vy=0.000 on=Terrace slide=False ready=True jumps=1/1/0
+[T02] t=192.0 feet=(5.035, 7.833) vy=0.250 on=Air slide=False ready=False jumps=2/2/0
+[T02] t=207.0 feet=(5.035, 7.412) vy=-2.350 on=Air slide=True ready=False jumps=2/2/0
+[T02] t=220.0 feet=(4.265, 8.442) vy=9.033 on=Air slide=False ready=True jumps=2/2/1
+[T02] t=242.0 feet=(1.845, 10.816) vy=7.483 on=Air slide=False ready=False jumps=2/3/1
+[T02] t=287.0 feet=(-2.665, 9.250) vy=0.000 on=Summit slide=False ready=True jumps=2/3/1
+[T02] t=497.0 feet=(5.035, 7.178) vy=-6.157 on=Air slide=False ready=False jumps=2/2/0
+[T02] t=505.0 feet=(5.035, 6.082) vy=-10.290 on=Air slide=False ready=False jumps=2/2/0
+[T02] t=556.0 feet=(-6.900, 0.000) vy=0.000 on=Left slide=False ready=True jumps=0/0/0
+[T02] t=600.0 feet=(-2.500, 1.184) vy=9.083 on=Air slide=False ready=True jumps=1/0/0
+[T02] t=616.0 feet=(-1.815, 3.324) vy=6.967 on=Air slide=False ready=False jumps=1/1/0
+[T02] slide=2.350 glass=6.157 margin=0.223 echoFellAndFaded=True chargedGrace=True toggles=True boots=Left/Terrace/Summit/Left
+[Check] PASS T02 full climb and smooth face on frame 642 in 2.72s
+[Check] 0.4.0 Windows 11  (10.0.26300) NVIDIA GeForce RTX 4060 Laptop GPU 1280x720 simulatedHz=60
+[QA] orthographic=True sprites=64 boxes2D=4 physics3D=0 heroRatio=0.1486 viewport=(x:0.00, y:0.00, width:1280.00, height:720.00)
+[Sample] marker=16.0 p=(-6.900, 0.000) on=Left charge=0.000 dish=(0.280, 0.887) try=1
+[Sample] marker=50.0 p=(-5.360, 0.000) on=Left charge=1.000 dish=(0.727, 0.782) try=1
+[Sample] marker=108.0 p=(0.473, 0.524) on=Dish charge=0.000 dish=(0.580, 0.524) try=1
+[Sample] marker=208.0 p=(5.370, 1.040) on=Right charge=0.000 dish=(-0.771, 0.755) try=1
+[Sample] marker=268.0 p=(-1.620, -1.809) on=Air charge=0.000 dish=(0.054, 0.900) try=2
+[Sample] marker=305.0 p=(-6.900, 0.000) on=Left charge=0.000 dish=(0.622, 0.823) try=3
+[Sample] marker=396.0 p=(0.120, 0.469) on=Dish charge=0.000 dish=(0.238, 0.469) try=3
+[Sample] marker=482.0 p=(5.559, 1.040) on=Right charge=0.000 dish=(-0.820, 0.682) try=3
+[T01] reverseDistance=1.7600 sameUpdateTap=True
+[T01] tap=0.7894 stand=2.6007 run=2.6007 speed=6.6000 chargeSpeed=6.6000
+[T01] turns=4 slip=0.00000000 gap=0.00000000 visualGap=0.000000 landingMargin=0.260 fallMargin=0.131
+[Check] PASS T01 including second crossing after fall on frame 1382 in 5.82s
