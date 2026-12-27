@@ -19,6 +19,7 @@ const defs = grad("brass","ffeb9d d09950 764425 ffb751 fff2c6",33)
   +`<radialGradient id="light"><stop stop-color="#fffce2"/><stop offset=".17" stop-color="#ffde7a" stop-opacity=".93"/><stop offset=".5" stop-color="#f9ab29" stop-opacity=".42"/><stop offset="1" stop-color="#ffb321" stop-opacity="0"/></radialGradient>
   <radialGradient id="dark"><stop stop-color="#18202c" stop-opacity=".62"/><stop offset=".68" stop-color="#152428" stop-opacity=".36"/><stop offset="1" stop-color="#1e2828" stop-opacity="0"/></radialGradient>`;
 function make(name,w,h,body,scale=2){
+  if (process.argv.length > 2 && !process.argv.slice(2).includes(name)) return;
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${w*scale}" height="${h*scale}" viewBox="0 0 ${w} ${h}"><defs>${defs}</defs><g stroke-linecap="round" stroke-linejoin="round">${body}</g></svg>`;
   jobs.push(sharp(Buffer.from(svg)).png().toFile(path.join(out,name+".png")));
 }
@@ -43,7 +44,7 @@ make("Cloak",140,112,`
 <g transform="translate(101 36)"><path d="M0 -28 L6 -15 L0 26 L-5 -15Z" fill="url(#brass)"/>
 <ellipse rx="10" ry="13" fill="#3b271e" stroke="#f1c573" stroke-width="2.4"/>
 <path d="M-6 -7 Q-4 -1 0 0 Q-5 3 -6 7 H6 Q5 3 0 0 Q6 -3 6 -7Z" fill="#fff7b5"/></g>`,3);
-make("Bootlet",32,64,`<path d="M4 1 H24 L18 50 Q18 56 29 58 L30 64 H7 L9 54Z" fill="#111c24"/><path d="M9 49 H18" stroke="#c29251" stroke-width="2.5"/>`,3);
+make("Bootlet",32,64,`<path d="M3 0 H26 Q18 36 18 51 Q19 56 25 58 Q30 59 29 63 Q19 65 7 63 L8 54 Q9 43 3 0Z" fill="url(#coal)"/><path d="M4 3 L9 52 L8 63 H24 Q12 60 12 52 L15 4Z" fill="#151b20"/>`,3);
 make("Ring",140,140,`
 <g fill="none"><path d="M30 121 A65 65 0 1 1 115 23" stroke="#865027" stroke-width="5"/>
 <path d="M30 121 A65 65 0 1 1 115 23" stroke="url(#brass)" stroke-width="3.5"/>
@@ -105,4 +106,17 @@ function viaduct(){
   return masonry;
 }
 make("Bank",1360,940,viaduct(),1);
+// Soft dry-brush wash behind the short control hint. One tintable alpha mask.
+function wash() {
+  let lines = "";
+  for (let i=0; i<280; i++) {
+    const h=rand()*2-1;
+    const y=46+h*32;
+    const pad=10+70*rand()+50*h*h;
+    const end=860-70*rand()-50*h*h;
+    lines+=`<path stroke="white" stroke-width="${.5+rand()*4}" opacity="${.07+.35*(1-Math.abs(h))}" d="M${pad} ${y+rand()*6} Q421 ${y-6+rand()*10} ${end} ${y+rand()*6}"/>`;
+  }
+  return lines;
+}
+make("Wash",870,96,wash(),2);
 Promise.all(jobs).then(()=>console.log("Wrote", jobs.length, "porch sprites"));

@@ -1,0 +1,352 @@
+fileFormatVersion: 2
+guid: a390d9bd37dfbbe48837def40ef5be2e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6378230033048597946
+    second: Bough_0
+  - first:
+      213: 5956239256838294618
+    second: Bough_1
+  - first:
+      213: 5827322505432883913
+    second: Bough_2
+  - first:
+      213: 1881955762035626441
+    second: Bough_3
+  - first:
+      213: 4784852107296144739
+    second: Bough_4
+  - first:
+      213: 4629970372697278702
+    second: Bough_5
+  - first:
+      213: -2267643924377020429
+    second: Bough_6
+  - first:
+      213: 3792546785410839326
+    second: Bough_7
+  - first:
+      213: -3194772487621233805
+    second: Bough_8
+  - first:
+      213: 5323822290315511929
+    second: Bough_9
+  - first:
+      213: 3071331479875267527
+    second: Bough_10
+  - first:
+      213: -3964077972632251811
+    second: Bough_11
+  - first:
+      213: 5755817437302495498
+    second: Bough_12
+  - first:
+      213: 4477253985333113772
+    second: Bough_13
+  - first:
+      213: -1530287124444211763
+    second: Bough_14
+  - first:
+      213: 2151280618428418834
+    second: Bough_15
+  - first:
+      213: 2286628281990341149
+    second: Bough_16
+  - first:
+      213: -6223418637678485049
+    second: Bough_17
+  - first:
+      213: -2088443275639364417
+    second: Bough_18
+  - first:
+      213: -6783465751356474965
+    second: Bough_19
+  - first:
+      213: -929423031619460522
+    second: Bough_20
+  - first:
+      213: -8196257891584173707
+    second: Bough_21
+  - first:
+      213: -6602210596255423745
+    second: Bough_22
+  - first:
+      213: -8821474745131099290
+    second: Bough_23
+  - first:
+      213: -206454125588822323
+    second: Bough_24
+  - first:
+      213: 2794675193537126813
+    second: Bough_25
+  - first:
+      213: 371962934119831932
+    second: Bough_26
+  - first:
+      213: -1018689258132102984
+    second: Bough_27
+  - first:
+      213: -5308369907166900549
+    second: Bough_28
+  - first:
+      213: 101428826762067959
+    second: Bough_29
+  - first:
+      213: 7908173134313375176
+    second: Bough_30
+  - first:
+      213: -7070526973462237332
+    second: Bough_31
+  - first:
+      213: 6906779673653319781
+    second: Bough_32
+  - first:
+      213: -743876878438341487
+    second: Bough_33
+  - first:
+      213: -5672346152750398961
+    second: Bough_34
+  - first:
+      213: -989481238547387575
+    second: Bough_35
+  - first:
+      213: -1870344187916735425
+    second: Bough_36
+  - first:
+      213: -4297786412650320514
+    second: Bough_37
+  - first:
+      213: 8341726749240066477
+    second: Bough_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bough
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 559
+        width: 1536
+        height: 465
+      alignment: 9
+      pivot: {x: 0, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6271390827c05144b7211b914c1f462
+      internalID: -940721246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Thicket
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 876
+        height: 324
+      alignment: 9
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 324f6f28f9caa184798fc167304061bd
+      internalID: 1537479712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Oak
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 368
+        width: 270
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 865873c74c589db45bef67631003e8f7
+      internalID: 676157460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ochre
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 369
+        width: 276
+        height: 171
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50292397}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e20ad0d6823ecd145858d5cdf9d1f3b3
+      internalID: -83314792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rust
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 364
+        width: 272
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5090909}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7eff5d2b7edddd64e9e65cf037917a85
+      internalID: 518411897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fadfdce5f9e7ca045bad9e60a9291917
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bough: -940721246
+      Oak: 676157460
+      Ochre: -83314792
+      Rust: 518411897
+      Thicket: 1537479712
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

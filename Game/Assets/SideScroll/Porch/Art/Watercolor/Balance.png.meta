@@ -1,0 +1,423 @@
+fileFormatVersion: 2
+guid: 0ae5abf844a8d434c815ca7b8c9319de
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7287441272276275967
+    second: Balance_0
+  - first:
+      213: -8739136684544282633
+    second: Balance_1
+  - first:
+      213: 6681463286296983504
+    second: Balance_2
+  - first:
+      213: -3960938282815931764
+    second: Balance_3
+  - first:
+      213: -6833878861606718568
+    second: Balance_4
+  - first:
+      213: 6207663337336130262
+    second: Balance_5
+  - first:
+      213: -4689881995357862689
+    second: Balance_6
+  - first:
+      213: -2771829350582179107
+    second: Balance_7
+  - first:
+      213: -6803359453291051494
+    second: Balance_8
+  - first:
+      213: -6317454920036659001
+    second: Balance_9
+  - first:
+      213: 5893760684544360439
+    second: Balance_10
+  - first:
+      213: -4504609355553777077
+    second: Balance_11
+  - first:
+      213: -5548454596151380972
+    second: Balance_12
+  - first:
+      213: -6635418650324834567
+    second: Balance_13
+  - first:
+      213: 8408016654091886409
+    second: Balance_14
+  - first:
+      213: 6963412244657532767
+    second: Balance_15
+  - first:
+      213: 84365072248794432
+    second: Balance_16
+  - first:
+      213: 6051661736092846910
+    second: Balance_17
+  - first:
+      213: 4853374344366571984
+    second: Balance_18
+  - first:
+      213: 8766628355307127406
+    second: Balance_19
+  - first:
+      213: 6679790379170150788
+    second: Balance_20
+  - first:
+      213: -5785118437158187012
+    second: Balance_21
+  - first:
+      213: -2359010697389927729
+    second: Balance_22
+  - first:
+      213: 9029152027254709416
+    second: Balance_23
+  - first:
+      213: -3668866637559486766
+    second: Balance_24
+  - first:
+      213: 2291125517824469541
+    second: Balance_25
+  - first:
+      213: 5748333070850688236
+    second: Balance_26
+  - first:
+      213: 5018362083126590407
+    second: Balance_27
+  - first:
+      213: -5131733997000107185
+    second: Balance_28
+  - first:
+      213: 2001054452031455537
+    second: Balance_29
+  - first:
+      213: -8466562549591586969
+    second: Balance_30
+  - first:
+      213: -8338147846876629779
+    second: Balance_31
+  - first:
+      213: -6293531569491358638
+    second: Balance_32
+  - first:
+      213: 3479262143749386092
+    second: Balance_33
+  - first:
+      213: 5992447147813339312
+    second: Balance_34
+  - first:
+      213: 2769812669955784661
+    second: Balance_35
+  - first:
+      213: -359377300725808263
+    second: Balance_36
+  - first:
+      213: 7431322548149371579
+    second: Balance_37
+  - first:
+      213: -422470735225529075
+    second: Balance_38
+  - first:
+      213: 8553213808129309742
+    second: Balance_39
+  - first:
+      213: 306064464216669799
+    second: Balance_40
+  - first:
+      213: 6641896138737260110
+    second: Balance_41
+  - first:
+      213: 5679054877107702011
+    second: Balance_42
+  - first:
+      213: 8783977743425592695
+    second: Balance_43
+  - first:
+      213: 2111401752128591438
+    second: Balance_44
+  - first:
+      213: -3701212962477392760
+    second: Balance_45
+  - first:
+      213: -7650038434352447383
+    second: Balance_46
+  - first:
+      213: 6862325182408748966
+    second: Balance_47
+  - first:
+      213: 8354287837646437410
+    second: Balance_48
+  - first:
+      213: 8012872220553381566
+    second: Balance_49
+  - first:
+      213: -4426743657107849028
+    second: Balance_50
+  - first:
+      213: 6384718665928838469
+    second: Balance_51
+  - first:
+      213: 6874150859638925733
+    second: Balance_52
+  - first:
+      213: 7222602584750541110
+    second: Balance_53
+  - first:
+      213: -3646642779111812058
+    second: Balance_54
+  - first:
+      213: -6175018248682577150
+    second: Balance_55
+  - first:
+      213: -6611200777238787837
+    second: Balance_56
+  - first:
+      213: 4310697949917546103
+    second: Balance_57
+  - first:
+      213: 4205655614716004593
+    second: Balance_58
+  - first:
+      213: 9029528954636425350
+    second: Balance_59
+  - first:
+      213: 7503119534675321420
+    second: Balance_60
+  - first:
+      213: -6683016392933925784
+    second: Balance_61
+  - first:
+      213: 1560698394652096029
+    second: Balance_62
+  - first:
+      213: 3758133067998550497
+    second: Balance_63
+  - first:
+      213: -2238453301917721391
+    second: Balance_64
+  - first:
+      213: 7615730516155161245
+    second: Balance_65
+  - first:
+      213: -4208132883927787962
+    second: Balance_66
+  - first:
+      213: -7148660133572528567
+    second: Balance_67
+  - first:
+      213: 5599013090242677122
+    second: Balance_68
+  - first:
+      213: 2400532854928547269
+    second: Balance_69
+  - first:
+      213: 8601223553140602269
+    second: Balance_70
+  - first:
+      213: 3368190723091125394
+    second: Balance_71
+  - first:
+      213: 6710663728886299652
+    second: Balance_72
+  - first:
+      213: 8177287634834424021
+    second: Balance_73
+  - first:
+      213: 7282748723345835511
+    second: Balance_74
+  - first:
+      213: 2379851685111312999
+    second: Balance_75
+  - first:
+      213: 8443853886057196555
+    second: Balance_76
+  - first:
+      213: 5246795526724033639
+    second: Balance_77
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Tilting pan
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 282
+        width: 1036
+        height: 348
+      alignment: 9
+      pivot: {x: 0.5, y: 0.72988504}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 264356e64dbeb7942b568c947c599711
+      internalID: 1852964435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lifting chain
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 201
+        width: 42
+        height: 754
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 438e459720898e542bde669fea741ebe
+      internalID: 2030081666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lantern
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 86
+        width: 335
+        height: 814
+      alignment: 9
+      pivot: {x: 0.5044776, y: 0.027027028}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1efdacadfe54ac4db4438da5a17f46d
+      internalID: -783841601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 71e22c28bc08e5f4da509443c7b755f9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Lantern: -783841601
+      Lifting chain: 2030081666
+      Tilting pan: 1852964435
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

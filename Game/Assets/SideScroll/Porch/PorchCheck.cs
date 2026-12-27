@@ -20,7 +20,7 @@ namespace Hourmorrow.Porch
         float offset, slip, gap, drawnGap, minimumMargin = 1, lowestFeet = 1;
         int turns, sign;
         float previousDish;
-        SpriteRenderer platform;
+        Transform platform;
         bool observe;
 
         static bool Arg(string flag) => Array.IndexOf(Environment.GetCommandLineArgs(), flag) >= 0;
@@ -39,7 +39,7 @@ namespace Hourmorrow.Porch
         void Start()
         {
             room = GetComponent<PorchRoom>();
-            platform = room.dish.GetComponentInChildren<SpriteRenderer>();
+            platform = room.dish.transform.Find("Dish");
             start = Time.realtimeSinceStartupAsDouble;
             observe = Arg("--observe");
             if (!observe)
@@ -68,6 +68,7 @@ namespace Hourmorrow.Porch
             {
                 if (observe)
                 {
+                    frame++;
                     observation ??= new PorchObservation(room);
                     if (observation.Sample()) End(true, "T08 observation");
                     return;
@@ -149,7 +150,8 @@ namespace Hourmorrow.Porch
                 previousDish = d.center.x;
                 slip = Mathf.Max(slip, Mathf.Abs(feet.x - d.center.x - offset));
                 gap = Mathf.Max(gap, Mathf.Abs(feet.y - d.max.y));
-                drawnGap = Mathf.Max(drawnGap, Mathf.Abs(room.view.pose.position.y - platform.bounds.max.y));
+                // Sprite pivot sits on the grass. Bounds include the two decorative eyes above it.
+                drawnGap = Mathf.Max(drawnGap, Mathf.Abs(room.view.pose.position.y - platform.position.y));
             }
             if (At(208)) Require(m.Arrived && m.StandingOn==Support.Right, "arrival");
             if (During(240,287)) lowestFeet = Mathf.Min(lowestFeet, cam.WorldToViewportPoint(feet).y);
