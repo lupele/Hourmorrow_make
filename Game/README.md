@@ -13,8 +13,8 @@
 
 ## 给 #42 和 #43 的约定
 
-1. 神殿源美术继续独立制作。导入用副本放在 `Assets/Temple/`，场景约定为 `Assets/Temple/Scenes/Temple.unity`。本次不创建或覆盖该目录。神殿需自行配置 URP 的三维 Renderer，在其相机选择对应索引，保留横版默认的 2D Renderer。
-2. 神殿准备好后，把该场景**追加**到启用的构建场景。保持 Boot 排第一、MirrorPorch 可独立启动。在启动参数中加 `--temple` 即可从同一入口预览已注册的神殿。没有注册时仍进入门廊。只负责选关的 #42 不必实现切关。
+1. [时间神殿](../Deliveries/Issue42/04_Player/README.md)已在独立目录 [Assets/Temple](Assets/Temple/) 接入，场景为 `Assets/Temple/Scenes/Temple.unity`。神殿使用独立的三维 Renderer，横版的二维 Renderer 保持为索引 0。主角只在神殿场景中载入。
+2. 工程的启用场景依次为 Boot、MirrorPorch、Temple。由 **Hourmorrow → Temple → Build Windows player** 构建后，运行 `Hourmorrow.exe --temple` 可直达神殿。WASD 绕过水池，在左侧双灯拱门的圆印按 E 选关，按 Esc 取消。追加 `--temple-progress=1` 试两关解锁，追加 `--temple-brush` 试毛笔标题。早期仅含门廊的独立压缩包没有这座庭院。[复测与打包](Tools/Temple/README.md)。
 3. #43 确认出发时只传关卡编号、能力和增幅数据，用 `LoadSceneMode.Single` 切换。禁止跨场景保留三维主角、相机或输入组件。完成或确认放弃后再单独加载神殿。正常续玩与存档属于后续工单。
 
 ## 开发和复测

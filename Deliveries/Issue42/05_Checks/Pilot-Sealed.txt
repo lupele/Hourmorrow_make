@@ -1,0 +1,82 @@
+[TempleCheck] 1920x1080 NVIDIA GeForce RTX 4060 Laptop GPU Direct3D11, progress=0, capture=True, rate=60, msaa=4
+[TempleCheck] OK Boot, 2D porch and isolated temple
+[TempleCheck] OK Spawn and one active 3D camera
+[TempleCheck] OK Idle and sole markers
+[TempleShot] Arrival t=0.527 at=(-1.7800, -0.1024, -6.6400) yaw=43.0 eye=(-0.452, 2.258, -10.917) clip=HM.01_Idle skin=0.000 mm
+[TempleMesh] Spawn gap=0.022mm top=1.674m at=(-1.7800, -0.1024, -6.6400)
+[TempleShot] Dawn t=0.877 at=(-1.7800, -0.1024, -6.6400) yaw=43.0 eye=(-0.452, 2.258, -10.917) clip=HM.01_Idle skin=0.000 mm
+[TempleCheck] OK Left turn
+[TempleCheck] OK Right turn
+[TempleCheck] OK No gate off the sigil
+[TempleMesh] First riser gap=0.000mm top=1.701m at=(-1.7961, -0.1024, -5.6881)
+[TempleShot] Step t=2.310 at=(-1.7961, -0.1024, -5.6881) yaw=-1.0 eye=(-0.690, 2.190, -9.991) clip=HM.03_Walk skin=0.000 mm
+[TempleMesh] Middle tread gap=0.000mm top=1.667m at=(-1.7984, -0.0512, -5.5521)
+[TempleMesh] Landing gap=0.022mm top=1.629m at=(-1.8030, 0.0000, -5.2797)
+[TempleShot] Colonnade t=6.962 at=(-3.5118, 0.0000, -1.1981) yaw=-1.0 eye=(-3.439, 1.975, -5.519) clip=HM.03_Walk skin=0.000 mm
+[TempleMesh] Beyond the dial gap=0.022mm top=1.655m at=(-3.5505, 0.0000, 1.0917)
+[TempleMesh] Gate step up gap=0.022mm top=1.627m at=(-3.6019, 0.0512, 4.1297)
+[TempleMesh] Gate tread gap=0.022mm top=1.668m at=(-3.6046, 0.0512, 4.2884)
+[TempleMesh] Door gap=0.022mm top=1.680m at=(-3.6177, 0.1024, 5.0590)
+[TempleShot] Gate t=12.030 at=(-3.6177, 0.1024, 5.0590) yaw=-1.0 eye=(-3.545, 2.078, 0.761) clip=HM.01_Idle skin=0.000 mm
+[TempleCheck] OK Reached lit gate on foot and stopped
+[TempleShot] Select t=13.081 at=(-3.6177, 0.1024, 5.0590) yaw=-1.0 eye=(-4.565, 2.042, 2.133) clip=HM.05_Select skin=0.000 mm
+[TempleMesh] Selection gap=0.022mm top=1.693m at=(-3.6177, 0.1024, 5.0590)
+[TempleCheck] OK Held E opens once, unlocked prologue, selection clip
+[TempleCheck] OK Second level and expected lock state
+[TempleShot] Locked t=13.447 at=(-3.6177, 0.1024, 5.0590) yaw=-1.0 eye=(-4.565, 2.042, 2.133) clip=HM.05_Select skin=0.000 mm
+[TempleShot] Alternate t=13.731 at=(-3.6177, 0.1024, 5.0590) yaw=-1.0 eye=(-4.565, 2.042, 2.133) clip=HM.05_Select skin=0.000 mm
+[TempleCheck] OK Inspect once, no level transition
+[TempleShot] Reason t=14.365 at=(-3.6177, 0.1024, 5.0590) yaw=-1.0 eye=(-4.565, 2.042, 2.133) clip=HM.05_Select skin=0.000 mm
+[TempleCheck] OK Cancel at the same point, held navigation consumed
+[TempleShot] Cancel t=14.982 at=(-3.6177, 0.1024, 5.0590) yaw=-1.0 eye=(-3.573, 2.049, 0.932) clip=HM.01_Idle skin=0.000 mm
+[TempleCheck] OK A new direction works without releasing the old direction
+[TempleCheck] OK Close consumes held confirm 2
+[TempleCheck] OK Close consumes held confirm 3
+[TempleCheck] OK Close consumes held confirm 4
+[TempleCheck] OK Mouse opens from the interaction prompt
+[TempleCheck] OK Click selects chapter two once
+[TempleCheck] OK Mouse cancel, no movement
+[TempleCheck] OK Gamepad opens once
+[TempleCheck] OK D-pad selects prologue
+[TempleCheck] OK Gamepad cancel restores the same position
+[TempleCheck] OK Passed under the gate and out of range
+[TempleShot] Cross t=20.808 at=(-3.6545, 0.1024, 7.2354) yaw=-1.0 eye=(-3.582, 2.078, 2.937) clip=HM.01_Idle skin=0.000 mm
+[TempleCheck] OK Visible skin at Cross, centre crop changed 74.6%
+[TempleShot] Column t=21.624 at=(-3.6545, 0.1024, 7.2354) yaw=-1.0 eye=(-5.216, 1.915, 4.124) clip=HM.01_Idle skin=0.000 mm
+[TempleCheck] OK Camera pulls forward at the column
+[TempleCheck] OK Visible skin at Column, centre crop changed 84.1%
+[TempleShot] Vault t=24.108 at=(-3.6802, 0.1024, 8.7544) yaw=-1.0 eye=(-3.630, 4.188, 5.790) clip=HM.01_Idle skin=0.000 mm
+[TempleCheck] OK Zoomed-out overhead view respects curved vault
+[TempleCheck] OK Visible skin at Vault, centre crop changed 82.7%
+[TempleCheck] OK Overhead orbit on the bridge
+[TempleMesh] Gate down high gap=0.023mm top=1.592m at=(-3.6057, 0.1024, 4.3518)
+[TempleMesh] Gate down tread gap=0.022mm top=1.604m at=(-3.6034, 0.0512, 4.2158)
+[TempleShot] Return t=32.745 at=(-3.6034, 0.0512, 4.2158) yaw=179.0 eye=(-3.532, 2.243, -0.014) clip=HM.03_Walk skin=0.000 mm
+[TempleMesh] Gate down low gap=0.023mm top=1.625m at=(-3.5973, 0.0000, 3.8530)
+[TempleCheck] OK Left trigger, no reopen outside
+[TempleShot] Bench t=38.197 at=(0.3287, 0.0000, 5.4681) yaw=-1.0 eye=(0.401, 2.180, 1.218) clip=HM.01_Idle skin=0.000 mm
+[TempleCheck] OK Tree detour preserves input orientation
+[TempleShot] Ginkgo t=45.016 at=(6.1126, 0.0000, 2.6501) yaw=179.0 eye=(6.185, 2.180, -1.602) clip=HM.01_Idle skin=0.000 mm
+[TempleMesh] East gate gap=0.022mm top=1.674m at=(6.1126, 0.0000, 2.6501)
+[TempleCheck] OK East arch and tree
+[TempleCheck] OK Visible skin at Ginkgo, centre crop changed 69.6%
+[TempleCheck] OK Parapet stops outward travel
+[TempleCheck] OK Worktable stops travel
+[TempleShot] Atelier t=59.686 at=(1.1135, -0.0512, -5.5754) yaw=179.0 eye=(1.042, 2.129, -1.323) clip=HM.01_Idle skin=0.000 mm
+[TempleMesh] Desk gap=0.000mm top=1.680m at=(1.1135, -0.0512, -5.5754)
+[TempleCheck] OK Water rim stops travel
+[TempleShot] Brass t=63.988 at=(0.0092, 0.0000, -2.8640) yaw=-1.0 eye=(0.081, 2.180, -7.116) clip=HM.01_Idle skin=0.000 mm
+[TempleMesh] Basin gap=0.022mm top=1.665m at=(0.0092, 0.0000, -2.8640)
+[TempleShot] Glimmer t=65.005 at=(0.0092, 0.0000, -2.8640) yaw=-1.0 eye=(-3.401, 2.180, -5.405) clip=HM.01_Idle skin=0.000 mm
+[TempleCheck] OK Controls legend opens
+[TempleShot] Guide t=65.156 at=(0.0092, 0.0000, -2.8640) yaw=-1.0 eye=(-3.401, 2.180, -5.405) clip=HM.01_Idle skin=0.000 mm
+[TempleCheck] OK Help closes without chapter input
+[TempleCheck] OK Both stair flights and all tread heights
+[TempleCheck] OK Four live motion states
+[TempleCheck] OK Independent skin samples and sole contact within 3 mm
+[TempleCheck] OK Unobstructed camera throughout
+[TempleCheck] OK Live reflection pass
+[TempleQA] frames=3890 measured=3871 frame_ms_median=16.67 p95=18.09 p99=19.04 frames_over_69ms=22
+[TempleQA] distance=56.759m max_rise=0.0512m skin_samples=15 mesh_gap_mm=[0.0000,0.0232] support_max_mm=0.0000 ankle_max_mm=0.0152 cancel_mm=0.0000
+[TempleQA] clips=HM.01_Idle,HM.03_Walk,HM.04_Turn,HM.05_Select opens=6 closes=6 inspect=1 nav=4 occlusionFrames=500 hidden=0 closest=1.322 reflectionPasses=856
+[TempleCheck] PASS 0 failures

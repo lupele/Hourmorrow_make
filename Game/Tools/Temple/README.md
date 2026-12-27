@@ -47,3 +47,13 @@ $player = '.\Builds\Temple42\Hourmorrow.exe'
 | `-Lite` | 关闭多重采样以比较负载，保留主要光影与倒影 |
 
 测试进度仅影响这一次进程。隐藏运行时的循环间隔包括截帧和读回耗时，不能代表显示器上的实际帧率。未串接正式进入关卡或存档。
+
+## 交付 Windows 试玩包
+
+在 Game 目录运行以下命令。请为每次打包指定新的输出名。脚本只带上独立程序、运行库、说明、启动脚本和许可，排除检查结果与符号备份。ZIP 包含一层同名文件夹。
+
+```powershell
+& '.\Tools\Temple\Package-Temple.ps1' -Player '.\Builds\Temple42\Hourmorrow.exe' -Output '.\Builds\Hourmorrow-Temple42-Win64'
+```
+
+[TempleFootfall.cs](../../Assets/Temple/Editor/TempleFootfall.cs) 在编辑器菜单 **Hourmorrow → Temple → Measure stair contact** 中运行。它新建临时预览场景，按主导骨骼分别评估靴底与衣摆，检查完即关闭预览场景。
