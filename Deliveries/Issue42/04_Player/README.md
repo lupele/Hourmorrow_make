@@ -1,21 +1,54 @@
-# P6 · 41 / 04　庭院实机与选关 · 半成品 · v4a
+# P6 · 41 / 04　庭院实机与选关 · 阶段完成 · v4b
 
-[工单 #42](https://github.com/lupele/Hourmorrow_make/issues/42)　[Unity 场景](../../../Game/Assets/Temple/Scenes/Temple.unity)　[第三阶段的 Blender 场景](../../../Art/Environments/Sanctuary/03_Lighting/README.md)
+[工单 #42](https://github.com/lupele/Hourmorrow_make/issues/42)　[场景与角色](../../../Game/Assets/Temple/)　[制作与复测](../../../Game/Tools/Temple/README.md)　[Blender 源场景](../../../Art/Environments/Sanctuary/03_Lighting/README.md)　[本阶段初稿](https://github.com/lupele/Hourmorrow_make/tree/c7511c5/Deliveries/Issue42/04_Player)
 
-![由 Unity 主相机输出的第一版晨光](Dawn.png)
+![实机南阶，按 F2 隐藏操作提示](Dawn.png)
 
-## 试走
+## 第一次进庭院
 
-用 Unity 6000.7.1f1 打开共用 [Game](../../../Game)，在 Project 里打开 `Assets/Temple/Scenes/Temple.unity`，按播放。构建版从 Boot 启动，追加 `--temple` 进入神殿，默认仍去镜影门廊。
+从南阶出发，桌边的灯芯望向主角。向前上一段石阶，沿水池左侧走，找到**挂了两盏灯、门框亮着金线的拱门**。站到地面的圆印上，按 **E**。按 ↓ 选择「永恒树阶」查看原因，按 Esc 取消。再向前走能穿过门洞，走到云海上方的回廊。
 
-沿石阶向前，绕过水池向左走到双灯拱门下的圆印。WASD 移动，左右方向键转身，按住鼠标右键环视，滚轮调整距离，C 回正。E 打开选关，上下切换，E 查看，Esc 取消。F1 查看操作，F2 暂时隐藏提示。
+右侧也有一条路。沿水池外侧经过长椅和银杏，回头能从东廊看到主角胸前的小沙漏。沿外圈走回书桌，可以看见杯里的热气和星图。
 
-![锁定关卡与原因](Locked.png)
+| 操作 | 键鼠 | 手柄 |
+| --- | --- | --- |
+| 行走 | WASD 随镜头移动，↑ ↓ 沿人物朝向进退 | 左摇杆 |
+| 原地转身 | ← → | 左摇杆转向行走 |
+| 环视 | 按住鼠标右键拖动，Q 或 R 水平旋转 | 右摇杆 |
+| 镜头距离与回正 | 滚轮调整，C 回正 | — |
+| 打开、查看 | E、空格、回车或单击 | 下方键 A |
+| 上下切换 | 方向键、W 或 S，或单击对应关卡 | 方向十字键上下或左摇杆上下 |
+| 取消 | Esc、退格或点右下角「取消」 | 右侧键 B |
+| 操作说明、隐藏提示 | F1、F2 | — |
 
-## 进度
+## 入口与试验进度
 
-庭院四组美术网格、主角蒙皮和四段动作已接入。入口、横版和神殿共用一个程序，只有神殿相机选择了新增的 3D 渲染器。Win64 初测已触发待机、行走、转身、选关，连续四次取消回到原地。插图由同一运行中的 Unity 相机输出，虚拟键盘只在启动检查时创建。
+使用 Unity 6000.7.1f1 打开 [共用 Game 工程](../../../Game)，双击 [Temple.unity](../../../Game/Assets/Temple/Scenes/Temple.unity) 后播放。独立程序走同一 Boot，默认仍是纯 2D 门廊。在程序所在目录可选择以下运行方式。
 
-## 待调整
+```powershell
+.\Hourmorrow.exe --temple
+.\Hourmorrow.exe --temple --temple-progress=1
+.\Hourmorrow.exe --temple --temple-brush
+```
 
-入口灯和沙漏还缺少柔和亮部，石面细孔过密，主角背光处的铜环偏淡。将继续核对水中倒影、斜角穿门时的镜头、中文清晰度、另一种试验进度及横版回归。当前关卡与解锁关系只用于演示，无写档。正式出发与返回由 [#43](https://github.com/lupele/Hourmorrow_make/issues/43) 接入。
+| 名称 | 默认试验状态 | 加进度参数 |
+| --- | --- | --- |
+| 序章 · 时烬之庭／镜影门廊 | 已解锁 | 已解锁 |
+| 第一章 · 永恒之森／永恒树阶 | 需先完成序章「镜影门廊」 | 已解锁 |
+
+![关卡名、锁定状态与查看原因](Locked.png)
+
+## 从初稿到完成版
+
+- 增加有厚度的折扇形银杏落叶、藤叶细脉、树皮、旧石积色和近水处的苔痕。斜光投过拱门和树冠，池中倒影随相机更新。俯看桥外时可以看到随位置变化的云海。
+- 用原主角的四段动作响应输入。台阶同时检查鞋底、转身时的鞋尖外缘和披风。下摆提前抬起，离开台阶后缓落。立柱、树干和四组拱顶约束镜头，近镜头的枝叶会避让。
+- 选关使用暖金渐变的[站酷小薇体](https://github.com/google/fonts/tree/main/ofl/zcoolxiaowei)。[毛笔字版](Brush.png)用[马善政楷书](https://github.com/google/fonts/tree/main/ofl/mashanzheng)书写标题与关卡名，说明文字保持原有字形。字体文件和两份许可均在 [Fonts](../../../Game/Assets/Temple/Fonts/)。
+- 只在选关状态处理关卡输入。取消时消耗同一帧的确认和移动，按住的方向需先释放，新方向可立即生效。移动与镜头避让分开计算，镜头绕树时不会悄悄改变行走方向。
+
+![池畔侧向看黄铜刻度、树影和水面](Glimmer.png)
+
+## 实测与边界
+
+在 Win64 的同一游戏入口复测两种进度。验证了待机、行走、转身、选关与原地取消，走过南阶、双灯门、回廊、银杏和桌边。测试场景的独立蒙皮测量覆盖 5,010 个姿态。4∶3 俯视镜头核对了门框、立柱和近处藤叶的遮挡。图像由运行中的 Unity 主相机输出，拍摄时未替换模型或灯光。
+
+关卡名与进度关系用作界面试验，不写存档。已解锁关卡可查看，正式出发和返回交给 [#43](https://github.com/lupele/Hourmorrow_make/issues/43)。桌边灯芯没有对话，庭院修复尚未接入。第五阶段将从干净的工程构建，验收解压后运行、已发布文件和两条 2D 路线。

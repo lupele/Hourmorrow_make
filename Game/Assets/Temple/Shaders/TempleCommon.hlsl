@@ -126,7 +126,6 @@ float staticLight(float3 p,float3 n)
     p+=n*(.004+.005*(1.-ndl));
     float2 uv=float2(dot(p,u),dot(p,v))/22.+.5;
     float ref=dot(p,L)+.0078;
-    float3 delta;
     float reach=0;
     const float2 offsets[10]={float2(.122,.186),float2(-.298,.083),float2(.177,-.374),float2(.226,.413),float2(-.49,-.11),
         float2(-.173,.617),float2(.679,-.349),float2(-.742,-.551),float2(.863,.413),float2(-.204,-.918)};
@@ -165,6 +164,35 @@ float3 softSky(float3 d)
     float3 c=lerp(SAMPLE_TEXTURE2D_LOD(_Clouds,sampler_Clouds,uv,2).rgb,SAMPLE_TEXTURE2D_LOD(_Clouds,sampler_Clouds,reverse,2).rgb,smoothstep(.765,1.009,abs(a)));
     c=lerp(c,float3(.097,.207,.562),smoothstep(.202,.396,e));
     return lerp(c,float3(.31,.285,.529),smoothstep(.185,.374,-e));
+}
+// Integrate sunlight between the lens and the first surface. The light shaft
+// narrows behind masonry and foliage because it uses the same measured sun depth.
+float3 morning(float3 color,float3 pos,float2 pixel)
+{
+    float3 view=pos-GetCameraPositionWS();
+    float len=max(.001,length(view));
+    view/=len;
+    float forwardLight=pow(saturate(dot(view,SUNDIR)),4.);
+    float reach=min(16.2,len);
+    float3 u=normalize(cross(float3(0,1,0),SUNDIR));
+    float3 v=normalize(cross(SUNDIR,u));
+    float3 d=view*(reach/16.);
+    float jit=frac(52.982*frac(dot(floor(pixel),float2(.06711056,.00583715))));
+    float3 q=GetCameraPositionWS()+d*(.21+.58*jit);
+    float clear=0;
+    [unroll]for(int j=0;j<16;j++){
+        float2 uv=float2(dot(q,u),dot(q,v))/22.+.5;
+        float z=SAMPLE_TEXTURE2D_LOD(_SunDepth,sampler_SunDepth,uv,0).r;
+        float reference=(dot(q,SUNDIR)*2730.+32768.)/65535.;
+        float range=1.-smoothstep(6.6,10.4,length(q.xz));
+        float altitude=(1.-smoothstep(2.9,6.688,q.y))*smoothstep(-.353,.224,q.y);
+        float sun=smoothstep(-.00128,.00118,reference-z);
+        clear+=sun*range*altitude;
+        q+=d;
+    }
+    clear*=reach/16.;
+    float3 dust=float3(1.,.598,.251)*(.00239+.01289*forwardLight);
+    return color+clear*dust*saturate(1.-color*.591);
 }
 float3 dusk(float3 c)
 {

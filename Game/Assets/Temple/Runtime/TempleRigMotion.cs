@@ -22,6 +22,8 @@ namespace Hourmorrow.Temple
         readonly float turnSign;
         readonly Leg left, right;
         readonly Accent[] accents;
+        readonly HemPanel[] hem;
+        public float HemLift { get; private set; }
 
         Motion motion;
         float transition, phase = .25f, idleTime, turnProgress, turnDirection;
@@ -81,13 +83,17 @@ namespace Hourmorrow.Temple
             rootIdle = root.localRotation;
             left = new Leg(this, ".L");
             right = new Leg(this, ".R");
-            ReadSoles();
+            hem = new[] {
+                new HemPanel(Joint("Hem.L")), new HemPanel(Joint("Hem.R")),
+                new HemPanel(Joint("Apron.L")), new HemPanel(Joint("Apron.R"))
+            };
+            ReadContactPoints();
             Sample(turn, .998f);
             turnSign = Mathf.Sign(RootYaw());
             Sample(idle, 0);
         }
 
-        void ReadSoles()
+        void ReadContactPoints()
         {
             var skin = model.GetComponentInChildren<SkinnedMeshRenderer>(true);
             if (!skin) return;
@@ -102,6 +108,18 @@ namespace Hourmorrow.Temple
                 for (int i = 0; i < vertices.Length; i++) vertices[i] = toWorld.MultiplyPoint3x4(vertices[i]);
                 left.SetSole(vertices, actor.position.y);
                 right.SetSole(vertices, actor.position.y);
+                // Reuse the idle skin bake. No readable copy of the entire FBX is needed at runtime.
+                var origin = actor.position;
+                var inverse = Quaternion.Inverse(actor.rotation);
+                float sign = Mathf.Sign((inverse * (Joint("Foot.L").position - origin)).x);
+                foreach (Vector3 p in vertices)
+                {
+                    var d = inverse * (p - origin);
+                    if (d.y > .206f || d.x * d.x + d.z * d.z < .128f * .128f) continue;
+                    int side = sign * d.x > 0 ? 0 : 1;
+                    hem[side].Add(p);
+                    if (Mathf.Abs(d.x) < .287f) hem[2 + side].Add(p);
+                }
             }
             finally
             {
@@ -232,6 +250,38 @@ namespace Hourmorrow.Temple
             hips.position += Vector3.up * PelvisOffset;
             left.Solve(actor.forward);
             right.Solve(actor.forward);
+            float lift = Mathf.Max(0, HemLift - .212f * dt);
+            foreach (var panel in hem) lift = panel.Required(groundY, lift);
+            HemLift = lift;
+            if (lift > 0) foreach (var panel in hem) panel.Lift(lift);
+        }
+
+        // Cache the lower drape in the local frames of the four cloth bones. The
+        // two layers meet along a weighted seam, so they share the lift. Look up
+        // the neighbouring treads before the edge arrives and let it settle slowly.
+        sealed class HemPanel
+        {
+            readonly Transform bone;
+            readonly List<Vector3> samples = new List<Vector3>(256);
+            public HemPanel(Transform bone) => this.bone = bone;
+            public void Add(Vector3 point) => samples.Add(bone.InverseTransformPoint(point));
+            public void Lift(float distance) => bone.position += Vector3.up * distance;
+
+            public float Required(Func<Vector3,float> groundY, float lift)
+            {
+                var m = bone.localToWorldMatrix;
+                for (int i = 0; i < samples.Count; ++i)
+                {
+                    Vector3 p = m.MultiplyPoint3x4(samples[i]);
+                    float h = groundY(p);
+                    var next = p + Vector3.forward * .081f;
+                    h = Mathf.Max(h, groundY(next) - .013f);
+                    h = Mathf.Max(h, groundY(next + Vector3.right * .062f) - .023f);
+                    h = Mathf.Max(h, groundY(next - Vector3.right * .062f) - .023f);
+                    lift = Mathf.Max(lift, h + .009f - p.y);
+                }
+                return lift;
+            }
         }
 
         sealed class Leg
@@ -240,6 +290,7 @@ namespace Hourmorrow.Temple
             readonly Vector3 ankleLocal;
             readonly Quaternion neutral;
             public Vector3[] samples = Array.Empty<Vector3>();
+            Vector3[] edgeSamples = Array.Empty<Vector3>();
             readonly float upper, lower, ankleHeight, ankleZ;
             Vector3 ankle, probe;
             public float lift, floor, bed, gap, error;
@@ -267,14 +318,18 @@ namespace Hourmorrow.Temple
                 var origin = foot.position;
                 var inverse = Quaternion.Inverse(foot.rotation);
                 var points = new List<Vector3>(384);
+                var upperLeather = new List<Vector3>(896);
                 foreach (var p in vertices)
                 {
                     var d = p - origin;
-                    if (p.y >= y - .0005f && p.y <= y + .008f &&
-                        d.x * d.x + d.z * d.z < .061f * .061f)
-                        points.Add(inverse * d);
+                    if (p.y < y - .0005f || p.y > y + .071f ||
+                        d.x * d.x + d.z * d.z > .068f * .068f) continue;
+                    // During a pivot, the curved leather outside the sole can sweep into a riser.
+                    if (p.y <= y + .008f) points.Add(inverse * d);
+                    else upperLeather.Add(inverse * d);
                 }
                 if (points.Count >= 12) samples = points.ToArray();
+                edgeSamples = upperLeather.ToArray();
             }
 
             float Midpoint(float stride) =>
@@ -299,13 +354,13 @@ namespace Hourmorrow.Temple
                 var delta = foot.rotation * Quaternion.Inverse(actor.rotation * neutral);
                 Vector3 down = delta * (Vector3.down * ankleHeight);
                 Vector3 toe = delta * actor.forward;
-                Vector3 side = delta * actor.right * .027f;
+                Vector3 side = delta * actor.right * .032f;
                 floor = groundY(ankle + down);
                 probe = down;
-                bool flat = groundY(ankle + down + toe * .064f + side) == floor &&
-                    groundY(ankle + down + toe * .064f - side) == floor &&
-                    groundY(ankle + down - toe * .025f + side) == floor &&
-                    groundY(ankle + down - toe * .025f - side) == floor;
+                bool flat = groundY(ankle + down + toe * .072f + side) == floor &&
+                    groundY(ankle + down + toe * .072f - side) == floor &&
+                    groundY(ankle + down - toe * .031f + side) == floor &&
+                    groundY(ankle + down - toe * .031f - side) == floor;
                 if (flat)
                 {
                     // An airborne sole can be pitched toward the next tread.
@@ -326,6 +381,7 @@ namespace Hourmorrow.Temple
                     Quaternion rotation = foot.rotation;
                     floor = float.NegativeInfinity;
                     for (int i = 0; i < samples.Length; i++) Inspect(rotation * samples[i], groundY);
+                    for (int i = 0; i < edgeSamples.Length; i++) Inspect(rotation * edgeSamples[i], groundY);
                 }
                 else
                 {

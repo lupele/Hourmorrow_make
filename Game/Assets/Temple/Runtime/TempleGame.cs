@@ -35,12 +35,15 @@ namespace Hourmorrow.Temple
         public float Gaze=>motion.GazeWeight;
         public TempleRigMotion Motion=>motion;
         internal Keyboard CheckKeys;
+        internal Mouse CheckMouse;
+        internal Gamepad CheckPad;
         TempleRigMotion motion;
         TempleOverlay overlay;
+        TempleBreeze breeze;
         float yaw, ritual, elapsed, notice, prompt, resonance;
         bool heldConfirm,heldCancel,heldLeft,heldRight,heldClick;
         bool ignoreStick,hasMoved;
-        int originalRate;
+        int originalRate,sync;
         readonly bool[] suppress=new bool[(int)Key.DownArrow+32];
         static readonly Key[] NavigationKeys={Key.W,Key.A,Key.S,Key.D,Key.UpArrow,Key.DownArrow,Key.LeftArrow,Key.RightArrow};
         Quaternion orbitRest,wickRest;
@@ -53,6 +56,8 @@ namespace Hourmorrow.Temple
         void Awake()
         {
             originalRate=Application.targetFrameRate;
+            sync=QualitySettings.vSyncCount;
+            if(!Application.isEditor)QualitySettings.vSyncCount=0;
             Application.targetFrameRate=60;
             UnderTest=Flag("--temple-qa");
             SecondUnlocked=Flag("--temple-progress=1");
@@ -66,6 +71,7 @@ namespace Hourmorrow.Temple
             overlay=GetComponent<TempleOverlay>();
             if(orbit)orbitRest=orbit.rotation;
             if(wick){wickRest=wick.rotation;wickPosition=wick.position;}
+            if(sparks)breeze=new TempleBreeze(transform,sparks.GetComponent<MeshRenderer>().sharedMaterial);
             view.Initialize(actor);
             Shader.SetGlobalVector(Foot,actor.position);
             if(UnderTest&&!Application.isEditor)gameObject.AddComponent<TempleCheck>();
@@ -77,8 +83,8 @@ namespace Hourmorrow.Temple
             float dt=Mathf.Min(.05f,Time.deltaTime);
             elapsed+=dt;
             var kb=CheckKeys??Keyboard.current;
-            var pad=CheckKeys==null?Gamepad.current:null;
-            var mouse=CheckKeys==null?Mouse.current:null;
+            var pad=CheckKeys==null?Gamepad.current:CheckPad;
+            var mouse=CheckKeys==null?Mouse.current:CheckMouse;
             foreach(var k in NavigationKeys)if(kb==null||!kb[k].isPressed)suppress[(int)k]=false;
             bool IsHeld(Key k)=>kb!=null&&kb[k].isPressed&&!suppress[(int)k];
             bool confirm=IsHeld(Key.E)||IsHeld(Key.Enter)||
@@ -169,6 +175,7 @@ namespace Hourmorrow.Temple
                 orbit.position=center-rotation*center;
             }
             if(sparks){
+                breeze.Move(elapsed);
                 var center=new Vector3(.167f,1.408f,0);
                 var rotation=Quaternion.AngleAxis(elapsed*4.3f,Vector3.up);
                 sparks.rotation=rotation;sparks.position=center-rotation*center;
@@ -187,7 +194,9 @@ namespace Hourmorrow.Temple
         void LateUpdate()=>view.Track(Mathf.Min(.05f,Time.deltaTime),Travelled,InMenu);
         void OnDestroy()
         {
+            breeze?.Dispose();
             Application.targetFrameRate=originalRate;
+            if(!Application.isEditor)QualitySettings.vSyncCount=sync;
             Shader.SetGlobalVector(Foot,new Vector4(0,-100,0,0));
             Shader.SetGlobalFloat(Resonance,0);
         }

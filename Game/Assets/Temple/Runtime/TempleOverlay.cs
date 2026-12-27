@@ -10,7 +10,8 @@ namespace Hourmorrow.Temple
     public sealed class TempleOverlay : MonoBehaviour
     {
         TempleGame game;
-        Font display, reading;
+        public Font engraved, brush;
+        public bool BrushTitle { get; set; }
         Canvas canvas;
         int sprites,lines,order;
         readonly List<RawImage> tiles=new();
@@ -23,7 +24,7 @@ namespace Hourmorrow.Temple
         readonly Color ink=new(.062f,.087f,.126f,1f);
         readonly Color celadon=new(.637f,.884f,.812f,1f);
         static readonly Rect[] Chapters={new(1016,272,485,139), new(1016,429,485,139)};
-        static readonly Rect Back=new(1347,726,160,72), Open=new(665,726,270,69);
+        static readonly Rect Back=new(1347,726,160,72), Open=new(665,770,270,69);
 
         void Awake()
         {
@@ -35,8 +36,8 @@ namespace Hourmorrow.Temple
             canvas.worldCamera=game.view.GetComponent<Camera>();
             canvas.planeDistance=.152f;
             canvas.sortingOrder=1000;
-            display=Font.CreateDynamicFontFromOSFont(new[]{"KaiTi","STKaiti","SimSun","Microsoft YaHei"},48);
-            reading=Font.CreateDynamicFontFromOSFont(new[]{"Microsoft YaHei UI","Microsoft YaHei","SimHei"},24);
+            canvas.pixelPerfect=true;
+            BrushTitle=TempleGame.Flag("--temple-brush");
             wash=new Texture2D(256,1,TextureFormat.RGBA32,false){wrapMode=TextureWrapMode.Clamp};
             for(int x=0;x<256;x++)wash.SetPixel(x,0,new Color(1,1,1,Mathf.SmoothStep(0,1,x/255f)));
             wash.Apply(false,true);
@@ -46,7 +47,6 @@ namespace Hourmorrow.Temple
         void OnDestroy()
         {
             Destroy(wash);Destroy(seal);Destroy(porch);Destroy(tree);Destroy(keyhole);
-            Destroy(display);Destroy(reading);
         }
 
         // Engraved motifs, painted to coverage masks once rather than rendered line by line every frame.
@@ -179,6 +179,10 @@ namespace Hourmorrow.Temple
             if(t.GetSiblingIndex()!=order)t.SetSiblingIndex(order);
             order++;
             var p=ToPixels(rect);
+            if(element is Label){
+                p.x=Mathf.Round(p.x);p.y=Mathf.Round(p.y);
+                p.width=Mathf.Round(p.width);p.height=Mathf.Round(p.height*.5f)*2;
+            }
             var offset=new Vector2(p.x,-p.y);
             if(t.anchoredPosition!=offset)t.anchoredPosition=offset;
             if(t.sizeDelta!=p.size)t.sizeDelta=p.size;
@@ -197,9 +201,14 @@ namespace Hourmorrow.Temple
         {
             var slot=Element(labels,lines++,area);
             color.a*=opacity;
-            slot.font=calligraphy?display:reading;
+            slot.font=calligraphy&&BrushTitle?brush:engraved;
+            if(calligraphy&&BrushTitle)size*=1.05f;
+            if(!slot.TryGetComponent<TempleLettering>(out var lettering))
+                lettering=slot.gameObject.AddComponent<TempleLettering>();
+            lettering.Configure(calligraphy,size*scale);
             slot.fontSize=Mathf.Max(11,Mathf.RoundToInt(size*scale));
             slot.alignment=anchor;
+            slot.alignByGeometry=true;
             slot.horizontalOverflow=HorizontalWrapMode.Overflow;
             slot.verticalOverflow=VerticalWrapMode.Overflow;
             slot.color=color;
@@ -220,14 +229,15 @@ namespace Hourmorrow.Temple
                 Paint(Open,ink,hover==3?.98f:.84f);
                 Paint(new(Open.x,Open.y,Open.width,1.3f),gold,.84f);
                 Paint(new(Open.x,Open.yMax,Open.width,1.3f),gold,.84f);
-                Paint(new(683,738,44,44),gold,1,seal);
-                Text(new(746,726,185,69),"E    选择关卡",24,paper);
+                Paint(new(686,779,49,49),gold,1,seal);
+                Text(new(750,770,40,69),"E",26,gold);
+                Text(new(786,770,142,69),"选择关卡",27,paper,true);
             }
             else{
                 opacity=1-Mathf.SmoothStep(0,1,Mathf.Clamp01((game.Seconds-6)/1.45f));
                 if(opacity>.002f){
-                    Paint(new(1065,796,498,64),ink,.75f,wash);
-                    Text(new(1075,795,464,62),"绕过水池，前往左侧亮起的拱门     F1  操作",18,paper,false,TextAnchor.MiddleRight);
+                    Paint(new(991,796,572,64),ink,.75f,wash);
+                    Text(new(1075,795,464,62),"绕过水池，前往左侧亮起的拱门     F1  操作",21,paper,false,TextAnchor.MiddleRight);
                 }
             }
             for(int i=sprites;i<tiles.Count;i++)if(tiles[i].gameObject.activeSelf)tiles[i].gameObject.SetActive(false);
@@ -236,7 +246,7 @@ namespace Hourmorrow.Temple
 
         void Help()
         {
-            Paint(new(1028,191,498,491),ink,.936f);
+            Paint(new(1028,146,498,603),ink,.936f);
             Paint(new(1060,296,434,1.3f),gold,.51f);
             Paint(new(1063,221,55,55),gold,1,seal);
             Text(new(1134,211,300,70),"庭 院 漫 游",34,paper,true);
@@ -247,9 +257,10 @@ namespace Hourmorrow.Temple
             HelpRow(0,"W A S D","移动");
             HelpRow(1,"方向键","前后走、转身");
             HelpRow(2,"右键拖动  /  Q R","环视");
-            HelpRow(3,"滚轮  /  C","远近、回正");
-            HelpRow(4,"E  /  回车","选关、查看");
-            HelpRow(5,"Esc  /  F1","收起提示");
+            HelpRow(3,"滚轮  /  C","远近、复位");
+            HelpRow(4,"E  /  Enter","选关、查看");
+            HelpRow(5,"F2","隐藏或显示提示");
+            HelpRow(6,"Esc  /  F1","收起帮助");
         }
 
         void ChaptersUI(int hover)
@@ -257,37 +268,38 @@ namespace Hourmorrow.Temple
             opacity=Mathf.SmoothStep(0,1,Mathf.Clamp01(game.TimeInMenu*6));
             float edgeY=top/scale, edgeX=left/scale;
             Paint(new(-edgeX,-edgeY,1600+2*edgeX,900+2*edgeY),ink,.092f);
-            Paint(new(617,-edgeY,473,900+2*edgeY),ink,.96f,wash);
-            Paint(new(1090,-edgeY,511+edgeX,900+2*edgeY),ink,.96f);
-            Paint(new(1008,111,88,88),gold,1,seal);
-            Text(new(1118,109,360,88),"选 择 关 卡",49,paper,true);
+            Paint(new(553,-edgeY,462,900+2*edgeY),ink,1f,wash);
+            Paint(new(1015,-edgeY,586+edgeX,900+2*edgeY),ink,1f);
+            Paint(new(1009,107,96,96),gold,1,seal);
+            Text(new(1125,108,330,94),"选择关卡",54,paper,true);
+            Paint(new(1423,154,74,1.2f),gold,.73f);
             Paint(new(1020,224,477,1.15f),gold,.4f);
             for(int i=0;i<2;i++){
                 var rect=Chapters[i];
                 bool focus=i==game.Selected;
                 bool closed=i==1&&!game.SecondUnlocked;
                 var tint=focus?gold:dim;
-                Paint(rect,focus?gold:paper,focus?.136f:hover==i?.1f:.037f);
+                Paint(rect,focus?gold:paper,focus?.078f:hover==i?.063f:.019f);
                 Paint(new(rect.x,rect.y,rect.width,1.43f),tint,focus?.91f:.24f);
                 Paint(new(rect.x,rect.yMax,rect.width,1.43f),tint,focus?.91f:.24f);
                 if(focus)Paint(new(rect.x,rect.y,3.57f,rect.height),gold);
-                Paint(new(rect.x+17,rect.y+24,88,88),tint,focus?1:.76f,i==0?porch:tree);
+                Paint(new(rect.x+17,rect.y+24,91,91),tint,focus?1:.83f,i==0?porch:tree);
                 float x=rect.x+127,y=rect.y;
-                Text(new(x,y+20,315,37),i==0?"序章   ·   时烬之庭":"第一章   ·   永恒之森",19,tint);
-                Text(new(x-2,y+56,238,60),i==0?"镜影门廊":"永恒树阶",37,focus?paper:dim,true);
-                if(closed)Paint(new(x+234,y+72,26,26),dim,1,keyhole);
-                Text(new(x+266,y+63,80,44),closed?"锁定":"已解锁",20,closed?dim:celadon);
+                Text(new(x,y+20,315,37),i==0?"序章   ·   时烬之庭":"第一章   ·   永恒之森",22,tint);
+                Text(new(x-2,y+56,238,60),i==0?"镜影门廊":"永恒树阶",40,focus?paper:dim,true);
+                if(closed)Paint(new(x+227,y+68,35,35),dim,1,keyhole);
+                Text(new(x+264,y+63,88,44),closed?"锁定":"已解锁",23,closed?dim:celadon);
             }
             bool locked=game.Locked;
             Text(new(1020,598,490,55),locked?"需先完成序章「镜影门廊」":
-                game.ShowingNotice?"已解锁。本次试游仅开放关卡预览。":
-                game.Selected==0?"第一道门，通向钟声响起的长廊。":"循着树影，踏上通往森林的石阶。",22,locked?gold:paper);
+                game.ShowingNotice?"已解锁，暂未开放出发。":
+                game.Selected==0?"第一道门，通向钟声响起的长廊。":"循着树影，踏上通往森林的石阶。",24,locked?gold:paper);
             if(locked&&game.ShowingNotice)
-                Text(new(1020,651,475,40),"完成序章后，永恒树阶将为你开启。",18,dim);
+                Text(new(1020,651,475,40),"完成序章后，永恒树阶将为你开启。",20,dim);
             Paint(new(1020,706,477,1.15f),gold,.4f);
-            Text(new(1020,728,300,70),"↑  ↓    切换         E    查看",20,dim);
+            Text(new(1020,728,300,70),"↑  ↓    切换         E    查看",22,dim);
             if(hover==2)Paint(Back,gold,.115f);
-            Text(Back,"Esc    返回",22,gold,false,TextAnchor.MiddleCenter);
+            Text(Back,"Esc    取消",24,gold,false,TextAnchor.MiddleCenter);
         }
     }
 }

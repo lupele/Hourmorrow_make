@@ -16,6 +16,10 @@ namespace Hourmorrow.Temple
         public float SightClearance{get;private set;}
         public float Distance=>clear;
         public int Reflections{get;private set;}
+        public int Samples=>quality?quality.msaaSampleCount:1;
+        UniversalRenderPipelineAsset quality;
+        RenderPipelineAsset previous;
+        float arrivalFov,detour;
         public bool Manual{get;private set;}
         public Vector3 Aim{get;private set;}
         Transform actor;
@@ -37,7 +41,19 @@ namespace Hourmorrow.Temple
             eye.nearClipPlane=.038f;
             eye.farClipPlane=205;
             height=actor.position.y;
-            eye.fieldOfView=2*Mathf.Rad2Deg*Mathf.Atan(.5f*(36f/26.242f)*9f/16f);
+            arrivalFov=2*Mathf.Rad2Deg*Mathf.Atan(.5f*(36f/26.242f)*9f/16f);
+            eye.fieldOfView=arrivalFov;
+            // A scene-local instance keeps the project and the 2D room's settings untouched.
+            if(Application.isPlaying&&GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset shared){
+                previous=QualitySettings.renderPipeline;
+                quality=Instantiate(shared);
+                quality.name="Temple | private quality";
+                quality.hideFlags=HideFlags.DontSave;
+                quality.shadowDistance=18f;
+                quality.msaaSampleCount=TempleGame.Flag("--temple-lite")?1:
+                    SystemInfo.graphicsMemorySize>=4096&&Screen.width*Screen.height<3100000?4:2;
+                QualitySettings.renderPipeline=quality;
+            }
             if(TempleGame.Flag("--no-pond"))reflectWater=false;
             Track(0,0,false);
         }
@@ -92,27 +108,45 @@ namespace Hourmorrow.Temple
             var target=center+shoulder;
             var ray=-(rotation*Vector3.forward);
             float max=Mathf.Lerp(length,3.162f,sceneBlend);
-            float hit=Reach(target,ray,.198f,max);
+            float margin=Mathf.Lerp(.198f,.451f,Mathf.SmoothStep(0,1,Mathf.InverseLerp(24,45,tilt)));
+            float hit=Reach(target,ray,margin,max);
             if(hit<max-.02f)OcclusionFrames++;
-            // A narrow gap between the actor and a column should not trap the lens.
+            // Keep the movement basis fixed. Only the lens detours around a trunk or column.
             float correction=0;
-            if(hit<1.30f){
-                float best=hit;
-                for(int i=1;i<=6;i++){
+            if(hit<1.81f){
+                float best=Mathf.Min(2.64f,hit)-Mathf.Abs(detour)*.009f;
+                for(int i=1;i<=13;i++){
                     foreach(int sign in Signs){
-                        var trial=Quaternion.Euler(0,sign*24*i,0)*ray;
-                        float reach=Reach(target,trial,.197f,max);
-                        if(reach>best+.13f){correction=sign*24*i;best=reach;}
+                        float angle=sign*12*i;
+                        var trial=Quaternion.Euler(0,angle,0)*ray;
+                        float reach=Reach(target,trial,margin,max);
+                        float score=Mathf.Min(2.64f,reach)-Mathf.Abs(angle)*.005f-Mathf.Abs(angle-detour)*.006f;
+                        if(score>best+.035f){correction=angle;best=score;}
                     }
-                    if(best>=2.44f)break;
-                }
-                if(correction!=0){
-                    rotation=Quaternion.Euler(0,correction,0)*rotation;
-                    ray=-(rotation*Vector3.forward);hit=best;
-                    if(!inMenu&&sceneBlend<.01f)Yaw=Mathf.Repeat(Yaw+correction+180,360)-180;
+                    if(best>=2.37f)break;
                 }
             }
+            if(Mathf.Abs(detour)+Mathf.Abs(correction)>.02f){
+                float delta=Mathf.Min(273f*dt,Mathf.Abs(correction-detour)*(1-Mathf.Exp(-dt*15f)));
+                detour=Mathf.MoveTowards(detour,correction,delta);
+                var bend=Quaternion.Euler(0,detour,0);
+                float adjusted=Reach(target,bend*ray,margin,max);
+                if(adjusted<.92f&&Mathf.Abs(correction-detour)>1f){
+                    // In the last few centimetres, the wall takes priority over easing.
+                    detour=correction;
+                    bend=Quaternion.Euler(0,detour,0);
+                    adjusted=Reach(target,bend*ray,margin,max);
+                }
+                rotation=bend*rotation;
+                ray=bend*ray;
+                hit=adjusted;
+            }
+            else detour=0;
             clear=Mathf.Min(hit,Mathf.Lerp(clear,hit,1-Mathf.Exp(-dt*6.9f)));
+            float wall=1f-Mathf.SmoothStep(0,1,Mathf.Clamp01((clear-1.34f)/1.72f));
+            float angleOfView=arrivalFov+wall*19.5f;
+            eye.fieldOfView=Mathf.Lerp(eye.fieldOfView,angleOfView,dt<=0?1:1-Mathf.Exp(-dt*17));
+            target.y-=wall*.137f;
             var cameraPos=target+ray*clear;
             cameraPos.y=Mathf.Max(cameraPos.y,.85f+height);
             transform.SetPositionAndRotation(cameraPos,rotation);
@@ -138,6 +172,7 @@ namespace Hourmorrow.Temple
                 var data=reflection.GetUniversalAdditionalCameraData();
                 data.SetRenderer(rendererIndex);
                 data.renderPostProcessing=false;
+                data.volumeLayerMask=0;
                 data.renderShadows=false;
                 data.requiresDepthTexture=false;
                 data.requiresColorTexture=false;
@@ -170,6 +205,10 @@ namespace Hourmorrow.Temple
         }
         void OnDisable()
         {
+            if(quality){
+                if(QualitySettings.renderPipeline==quality)QualitySettings.renderPipeline=previous;
+                Destroy(quality);
+            }
             if(reflection)Destroy(reflection.gameObject);
             if(water){
                 Shader.SetGlobalTexture(ReflectionId,Texture2D.blackTexture);

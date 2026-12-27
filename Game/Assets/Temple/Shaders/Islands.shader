@@ -28,7 +28,25 @@ Shader "Hourmorrow/Sanctuary/Bell islands"
             half4 Artwork(CourtOutput i):SV_Target
             {
                 float3 c=dusk(i.tint.rgb*1.191)*float3(.971,.958,1.024)+float3(.044,.027,.021);
-                return half4(c*_Exposure,saturate(i.tint.a));
+                float3 p=i.world;
+                float3 view=normalize(GetCameraPositionWS()-p);
+                float3 n=normalize(i.n.xyz);
+                float falloff=saturate((78.-distance(GetCameraPositionWS(),p))*.023);
+                float sun=saturate(dot(n,SUNDIR));
+                float rim=pow(1.-saturate(dot(view,n)),2.)*saturate(dot(n,SUNDIR)+.29);
+                float grit=grain(p*float3(3.79,11.79,3.79));
+                float facing=pow(saturate(dot(-view,normalize(float3(.686,.106,.692)))),8.);
+                float rock=saturate(1.-n.y);
+                float crystals=pow(saturate((grit-.34)*2.),3.)*rock;
+                c*=1.+falloff*(.134*(grit-.53)+.27*(sun-.24));
+                c+=float3(1.,.548,.21)*falloff*(.191*sun+.091*crystals+.235*rim)*(.64+facing);
+                // Low wind-swept mist hides the roots, with height and parallax in world space.
+                float3 q=p*float3(.257,.354,.205);
+                q.x+=_Time.y*.039;
+                float w=grain(q+float3(0,0,3.9))*.68+grain(q*2.7)*.32;
+                float steam=1.-smoothstep(-3.88,-.356,p.y-2.25*(w-.5));
+                c=lerp(c,float3(.519,.416,.514)+float3(.237,.143,.046)*facing,steam*.49);
+                return half4(c*_Exposure,saturate(i.tint.a*(1.-steam*.619)));
             }
             ENDHLSL
         }

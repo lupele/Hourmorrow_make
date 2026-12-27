@@ -64,6 +64,21 @@ namespace Hourmorrow.Temple.Editor
                 data.postProcessData=Load<PostProcessData>(U+"Runtime/Data/PostProcessData.asset");
                 AssetDatabase.CreateAsset(data,path);
             }
+            if(!data.TryGetRendererFeature<ScreenSpaceAmbientOcclusion>(out var contact)){
+                contact=ScriptableObject.CreateInstance<ScreenSpaceAmbientOcclusion>();
+                contact.name="Contact | stone and silk";
+                AssetDatabase.AddObjectToAsset(contact,data);
+                data.rendererFeatures.Add(contact);
+                using var serialized=new SerializedObject(data);
+                var map=serialized.FindProperty("m_RendererFeatureMap");
+                map.arraySize=data.rendererFeatures.Count;
+                if(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(contact,out _,out long id))
+                    map.GetArrayElementAtIndex(map.arraySize-1).longValue=id;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(contact);
+                data.SetDirty();EditorUtility.SetDirty(data);
+                AssetDatabase.SaveAssetIfDirty(data);
+            }
             for(int i=1;i<renderers.arraySize;i++)
                 if(renderers.GetArrayElementAtIndex(i).objectReferenceValue==data)return i;
             int index=renderers.arraySize;
@@ -90,18 +105,41 @@ namespace Hourmorrow.Temple.Editor
                 AssetDatabase.AddObjectToAsset(c,p);
                 return c;
             }
+            var ao=Find<ScreenSpaceAmbientOcclusionVolumeOverride>();
+            ao.SetAllOverridesTo(true);
+            ao.quality=ScreenSpaceAmbientOcclusionQuality.Custom;
+            ao.mode=ScreenSpaceAmbientOcclusionMode.SSAO;
+            ao.depthSource=ScreenSpaceAmbientOcclusionDepthSource.Depth;
+            ao.normalQuality=ScreenSpaceAmbientOcclusionNormalQuality.High;
+            ao.blurQuality=ScreenSpaceAmbientOcclusionBlurQuality.High;
+            ao.sampleCount=ScreenSpaceAmbientOcclusionSampleCount.High;
+            ao.method=ScreenSpaceAmbientOcclusionNoiseMethod.InterleavedGradient;
+            ao.afterOpaque=true;
+            ao.downsample=false;
+            ao.intensity=1.74f;
+            ao.radius=.137f;
+            ao.falloffDistance=22f;
+            EditorUtility.SetDirty(ao);
             var bloom=Find<Bloom>();
-            bloom.intensity.Override(.318f);
-            bloom.threshold.Override(1.058f);
-            bloom.scatter.Override(.664f);
+            bloom.intensity.Override(.653f);
+            bloom.threshold.Override(.893f);
+            bloom.scatter.Override(.721f);
             bloom.tint.Override(new Color(1,.881f,.697f));
             var vignette=Find<Vignette>();
-            vignette.intensity.Override(.145f);
+            vignette.intensity.Override(.177f);
             vignette.smoothness.Override(.338f);
             vignette.color.Override(new Color(.089f,.041f,.093f));
             EditorUtility.SetDirty(bloom);EditorUtility.SetDirty(vignette);
             EditorUtility.SetDirty(p);AssetDatabase.SaveAssetIfDirty(p);
             return p;
+        }
+
+        public static string UpdateLight()
+        {
+            EnsureSafe();
+            int i=Register();
+            var profile=LensProfile();
+            return $"Renderer {i} uses {profile.components.Count} volume overrides";
         }
 
         static Material Surface(string title,string effect,Pigment swatch=null)
@@ -158,7 +196,7 @@ namespace Hourmorrow.Temple.Editor
                     var mr=child.AddComponent<MeshRenderer>();
                     mr.sharedMaterial=tag switch{
                         "Sky"=>horizon,"Islands"=>spires,"Water"=>pond,
-                        "Crystal" or "Steam" or "LensDesk" or "LensWest"=>window,
+                        "Crystal" or "Steam" or "LensDesk" or "LensWest" or "Mica"=>window,
                         _=>stone
                     };
                     mr.shadowCastingMode=ShadowCastingMode.Off;
@@ -257,6 +295,30 @@ namespace Hourmorrow.Temple.Editor
                 var col=obj.AddComponent<CapsuleCollider>();
                 col.height=h;col.radius=r;
             }
+            // A pitched, zoomed-out view can hit the masonry above the straight jambs.
+            // Keep the opening clear by following the curve instead of boxing the span.
+            void Arch(string name,float x,float z,float y,float inner,float yaw)
+            {
+                var span=Child(root,name).transform;
+                span.SetPositionAndRotation(new Vector3(x,y,z),Quaternion.Euler(0,yaw,0));
+                const int count=14;
+                float half=Mathf.PI*.5f/count;
+                float r=inner+.275f;
+                for(int i=0;i<count;i++){
+                    float a=(i+.5f)*Mathf.PI/count;
+                    var stone=Child(span,"Voussoir "+(i+1));
+                    stone.layer=TempleLayout.BlockerLayer;
+                    stone.transform.SetLocalPositionAndRotation(
+                        new Vector3(r*Mathf.Cos(a),r*Mathf.Sin(a),0),
+                        Quaternion.Euler(0,0,a*Mathf.Rad2Deg-90));
+                    stone.AddComponent<BoxCollider>().size=new Vector3(
+                        2*(r+.255f)*Mathf.Tan(half),.568f,.976f);
+                }
+            }
+            Arch("Chapters",-3.64f,5.72f,3.0824f,1.61f,0);
+            Arch("Passage",-3.64f,8.46f,2.9324f,1.61f,0);
+            Arch("Western cloister",-6.47f,1.5f,2.77f,1.41f,-57);
+            Arch("Eastern cloister",6.09f,2.36f,2.84f,1.53f,45);
             Stem("Ginkgo",3.84f,3.83f,.434f,4.79f);
             Stem("Trunk",-6.22f,3.96f,.413f,4.39f);
             Stem("Brass and crystal",.167f,0,.53f,2.785f);
@@ -279,7 +341,9 @@ namespace Hourmorrow.Temple.Editor
                 SceneManager.SetActiveScene(scene);
                 var root=Child(null,"Hourmorrow | Sanctuary");
                 var game=root.AddComponent<TempleGame>();
-                root.AddComponent<TempleOverlay>();
+                var script=root.AddComponent<TempleOverlay>();
+                script.engraved=Load<Font>(Dir+"Fonts/ZCOOLXiaoWei-Regular.ttf");
+                script.brush=Load<Font>(Dir+"Fonts/MaShanZheng-Regular.ttf");
                 long triangles=PlaceCourt(game);
                 PlaceTraveler(game);
                 PlaceOccluders(game);
@@ -309,7 +373,7 @@ namespace Hourmorrow.Temple.Editor
                 var render=objs.Select(t=>t.GetComponent<Renderer>()).Where(r=>r).ToArray();
                 if(render.Any(r=>r.sharedMaterials.Any(m=>!m||!m.shader||ShaderUtil.ShaderHasError(m.shader))))
                     throw new InvalidDataException("Missing material or shader.");
-                if(game.view.rendererIndex<=0||!game.orbit||!game.wick||!game.sparks||!game.daylight)
+                if(!game.GetComponent<TempleOverlay>().engraved||!game.GetComponent<TempleOverlay>().brush||game.view.rendererIndex<=0||!game.orbit||!game.wick||!game.sparks||!game.daylight)
                     throw new InvalidDataException("Missing assembly reference.");
                 var motion=new TempleRigMotion(game.skin,game.idle,game.walk,game.turn,game.salute){GazeWeight=1};
                 motion.Step(0,0,0,false,0,TempleLayout.Floor);
