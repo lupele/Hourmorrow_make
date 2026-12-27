@@ -10,6 +10,7 @@
 
 | 想了解什么 | 推荐入口 |
 | --- | --- |
+| 先做什么、如何并行 | [分阶段工单索引 · 56 项](docs/roadmap.md) · [GitHub 总工单与子任务](https://github.com/lupele/Hourmorrow_make/issues/1) |
 | 从头读完整设计 | [45 页设计稿 PDF](docs/design/Hourmorrow_GDD_v0.3.pdf) · [可编辑图文版](docs/design/Hourmorrow_GDD_v0.3.md) |
 | 看游戏究竟要实现什么 | [总体规格与 100 条用户故事](docs/Hourmorrow.spec.md) |
 | 追查 Q1～Q217，了解方案为什么改动 | [设计稿附录](docs/design/Hourmorrow_GDD_v0.3.md#decisions) · [设计演变、数值与创作备忘](docs/decisions.md) |
