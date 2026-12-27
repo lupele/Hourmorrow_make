@@ -62,6 +62,7 @@ namespace Hourmorrow.Porch
                 float a = i * 7.31f + t * (1.14f + i * .028f);
                 float x = -11.9f + i * 1.33f + (age - .5f) * 3.2f + .63f * Mathf.Sin(a);
                 float y = 9.1f - 15.5f * age + .22f * Mathf.Cos(a * 1.7f);
+                if (motor.Climbing) y += (eye.y - 2) * .92f;
                 var size = .14f + .14f * Mathf.Repeat(.731f * i, 1);
                 var alpha = Mathf.Clamp01(15 * Mathf.Min(age, 1 - age)) * .92f;
                 Place(drifting[i], x, y, size, -11 + 40 * Mathf.Cos(a), alpha);
@@ -84,7 +85,7 @@ namespace Hourmorrow.Porch
                 Place(glint, pos.x, pos.y, .19f + pulse * .21f + .03f * Mathf.Sin(t * 8), 10 * Mathf.Sin(t * 4));
             }
 
-            var beacon = view.beaconLight.transform.position;
+            var beacon = view.GoalPosition;
             for (int i = 0; i < sparks.Length; ++i)
             {
                 var foot = i < 6;

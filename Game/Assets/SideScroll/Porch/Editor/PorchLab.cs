@@ -107,15 +107,19 @@ namespace Hourmorrow.Porch.Editor
             Require(quick.motor.VerticalSpeed > 0 && quick.motor.StandingOn == Support.Air, "same-tick tap");
             float previousSpeed = quick.motor.VerticalSpeed;
             quick.Key(down: true, up: true);
-            Require(quick.motor.VerticalSpeed < previousSpeed && quick.motor.Charge == 0, "extra jump in air");
-            result.Add("sameTickTap=True extraAirJump=False");
+            Require(quick.motor.VerticalSpeed > previousSpeed && !quick.motor.CanDouble, "instant second jump");
+            previousSpeed = quick.motor.VerticalSpeed;
+            quick.Key(down: true, up: true);
+            Require(quick.motor.VerticalSpeed < previousSpeed && quick.motor.DoubleCount == 1, "third jump");
+            result.Add("sameTickTap=True secondJump=True thirdJump=False");
 
             // A descending tap can survive the last few ticks, never a whole fall.
             foreach (int beforeLanding in new[] { 6, 18 })
             {
                 var buffered = new Trial(room);
                 buffered.Key(down: true, up: true);
-                int landingTick = 1;
+                buffered.Key(down: true, up: true);
+                int landingTick = 2;
                 while (buffered.motor.StandingOn == Support.Air && landingTick < 120)
                 {
                     buffered.Key();
@@ -125,11 +129,13 @@ namespace Hourmorrow.Porch.Editor
                 buffered = new Trial(room);
                 for (int i = 1; i <= landingTick + 1; i++)
                 {
-                    bool tapNow = i == 1 || i == landingTick - beforeLanding;
+                    bool tapNow = i <= 2 || i == landingTick - beforeLanding;
                     buffered.Key(down: tapNow, up: tapNow);
                 }
                 bool jumped = buffered.motor.VerticalSpeed > 0;
                 Require(jumped == (beforeLanding == 6), "pre-landing tap");
+                for(int k=0;k<140;k++) buffered.Key();
+                Require(buffered.motor.GroundCount == (jumped ? 2 : 1) && buffered.motor.StandingOn == Support.Left, "repeated buffer");
                 result.Add($"beforeLanding={beforeLanding * PorchMotor.StepTime * 1000:F1}ms jumped={jumped}");
             }
 
@@ -199,7 +205,8 @@ namespace Hourmorrow.Porch.Editor
                 "3D object in side-scrolling room");
             var boxes = components.OfType<Collider2D>().ToArray();
             var bodies = components.OfType<Rigidbody2D>().ToArray();
-            Require(boxes.Length == 4 && new[] { room.hero, room.left, room.right, room.dish }.All(b => boxes.Contains(b)),
+            Require(boxes.Length == 7 && new[] { room.hero, room.left, room.right, room.dish,
+                    room.route.wall, room.route.terrace, room.route.summit }.All(b => boxes.Contains(b)),
                 "ground, plate, player or decorative chains");
             Require(bodies.Length == 2 && bodies.All(b => b.bodyType == RigidbodyType2D.Kinematic), "kinematic bodies");
             Require(components.OfType<Camera>().Single() == room.view.roomCamera && room.view.roomCamera.orthographic,

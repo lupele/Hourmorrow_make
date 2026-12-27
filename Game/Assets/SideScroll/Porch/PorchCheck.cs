@@ -8,7 +8,7 @@ using UnityEngine.InputSystem.LowLevel;
 namespace Hourmorrow.Porch
 {
     /// <summary>Opt-in player checks from Boot. No desktop key events or scene shortcuts.</summary>
-    public sealed class PorchCheck : MonoBehaviour
+    public sealed partial class PorchCheck : MonoBehaviour
     {
         PorchRoom room;
         Keyboard pad;
@@ -44,6 +44,7 @@ namespace Hourmorrow.Porch
             platform = room.dish.transform.Find("Dish");
             start = Time.realtimeSinceStartupAsDouble;
             observe = Arg("--observe");
+            ascent = !observe && Arg("--ascent-check");
             film = !observe && !Application.isBatchMode && Arg("--porch-film");
             if (!observe)
             {
@@ -93,6 +94,12 @@ namespace Hourmorrow.Porch
                     return;
                 }
                 previous = now;
+                if (ascent)
+                {
+                    now = ++frame * 60f / hz;
+                    CheckAscent();
+                    return;
+                }
                 // Markers are in 60ths. Extend the first ride by ten seconds.
                 var time = ++frame * 60f / hz;
                 now = time < 120 ? time : Mathf.Max(120, time - 600);
@@ -116,8 +123,8 @@ namespace Hourmorrow.Porch
             Require(all.All(c => c != null) && drawn.All(r => r is SpriteRenderer sprite && sprite.sprite), "invalid runtime art");
             Require(!all.Any(c => c is Collider || c is Rigidbody || c is Light || c is ParticleSystem || c is MeshFilter), "3D component");
             var cam = room.view.roomCamera;
-            int boxes = all.OfType<Collider2D>().Count();
-            Require(boxes == 4 && all.OfType<Camera>().Single() == cam && cam.orthographic, "room structure");
+            int boxes = all.OfType<Collider2D>().Count(c => c.isActiveAndEnabled);
+            Require(boxes == (room.Motor.Climbing ? 5 : 4) && all.OfType<Camera>().Single() == cam && cam.orthographic, "room structure");
             float top = room.view.hood.GetComponent<SpriteRenderer>().bounds.max.y;
             heroRatio = (top - room.Motor.Feet.y) / (2 * cam.orthographicSize);
             Require(heroRatio > .12f && heroRatio < .16f, "hero scale");

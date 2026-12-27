@@ -12,21 +12,37 @@ namespace Hourmorrow.Porch
         Font titleFont, readingFont;
         float arrivedAt = -10, fadeAt = 14;
         bool falling, pinned, hidden, waiting, first = true;
+        bool climbing;
+        string hint;
+        float lastEntry;
 
         public void Observe(PorchRoom room, bool reached, bool snap)
         {
             var motor = room.Motor;
+            climbing = motor.Climbing;
             falling = motor.Feet.y < -.08f;
             waiting = room.WaitingForRelease && motor.StandingOn == Support.Left;
             if (snap)
             {
+                lastEntry = Time.timeSinceLevelLoad;
                 arrivedAt = -10;
                 fadeAt = first ? 14 : Time.timeSinceLevelLoad + 4;
                 first = false;
             }
+            if (climbing)
+            {
+                var route = room.route;
+                if (Time.time < route.NoticeUntil) hint = route.Notice;
+                else if (motor.Arrived) hint = "Tab  回门廊      R  再登一次";
+                else if (motor.Sliding) hint = "按空格蹬墙  ·  按住 A 向左，空中再按空格";
+                else if (motor.StandingOn == Support.Terrace || motor.Feet.y >= 3.3f && motor.Feet.x > -1.7f)
+                    hint = route.Grippy ? "向右蓄力跳  ·  再跳贴住藤墙  ·  空格蹬墙" : "釉面无法抓握  ·  按 F2 换回藤墙";
+                else hint = "按住 D 和空格  ·  松开空格起跳  ·  最高处再按空格";
+            }
             if (reached) arrivedAt = Time.timeSinceLevelLoad;
-            if (motor.StandingOn != Support.Left)
+            if (!climbing && motor.StandingOn != Support.Left)
                 fadeAt = Mathf.Min(fadeAt, Time.timeSinceLevelLoad + .26f);
+            if (climbing) fadeAt = Time.timeSinceLevelLoad + 2;
             if (!snap && Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
             {
                 bool visible = pinned || (!hidden && (waiting || Time.timeSinceLevelLoad < fadeAt));
@@ -41,7 +57,8 @@ namespace Hourmorrow.Porch
             var t = Time.timeSinceLevelLoad;
             var win = t - arrivedAt;
             var alpha = pinned ? 1 : hidden ? 0 : waiting ? 1 : Mathf.Clamp01((fadeAt - t) * 1.9f);
-            var titleAlpha = hidden ? 0 : Mathf.Min(Mathf.Clamp01((5 - t) * 1.2f), alpha);
+            var titleAlpha = hidden || (climbing && roomCamera.transform.position.y > 3.2f) ? 0 :
+                Mathf.Min(Mathf.Clamp01((4 - (t - lastEntry)) * 1.2f), alpha);
             bool success = win < 3.3f;
             if (!success && alpha <= 0) return;
             if (lettering == null)
@@ -78,8 +95,8 @@ namespace Hourmorrow.Porch
             {
                 var a = Mathf.Clamp01((3.3f - win) * 2);
                 Brush(438, 83, 116, a);
-                Text("灯火已亮  ·  抵达右岸", 0, 95, 24, cream, a, true);
-                Text("按  R  回到左岸", 0, 66, 15, gold, a);
+                Text(climbing ? "登上钟台" : "灯火已亮  ·  抵达右岸", 0, 95, 24, cream, a, true);
+                Text(climbing ? "R  再试一次    Tab  回门廊" : "按 Tab 前往高台    R 重试", 0, 66, 15, gold, a);
                 return;
             }
 
@@ -91,8 +108,15 @@ namespace Hourmorrow.Porch
             }
             if (titleAlpha > 0)
             {
-                Text("镜 影 门 廊", 0, 138, 32, ink, titleAlpha, true);
-                Text("H O U R M O R R O W", 0, 109, 12, ink, titleAlpha);
+                if (!climbing) Text("镜 影 门 廊", 0, 138, 32, ink, titleAlpha, true);
+                if (!climbing) Text("Tab  前往高台练习", 0, 109, 15, ink, titleAlpha);
+            }
+            if (climbing)
+            {
+                Brush(755, 55, 98, alpha);
+                Text(hint, 0, 66, 17, cream, alpha);
+                Text("F2 换墙     R 重试     Tab 回门廊     F1 提示", 0, 42, 13, gold, alpha);
+                return;
             }
             Brush(885, 54, 72, alpha);
             Text("A   D", -264, 54, 18, gold, alpha);
