@@ -1,20 +1,52 @@
-# P6 · 41 / 05　实机验收 · 半成品 · v5a
+# P6 · 41 / 05　神殿与选关验收 · 阶段完成 · v5b
 
-[工单 #42](https://github.com/lupele/Hourmorrow_make/issues/42)　[第四阶段实机与操作](../04_Player/README.md)　[运行检查脚本](../../../Game/Tools/Temple/Test-Temple.ps1)　[打包脚本](../../../Game/Tools/Temple/Package-Temple.ps1)
+[工单 #42](https://github.com/lupele/Hourmorrow_make/issues/42)　[阶段索引](../README.md)　[初测记录](https://github.com/lupele/Hourmorrow_make/tree/3422dc5/Deliveries/Issue42/05_Checks)　[三份下载](https://github.com/lupele/Hourmorrow_make/releases/tag/temple-42-v1)　[SHA-256](SHA256SUMS.txt)
 
-![走到拱门后，向下俯看云海](Vault.png)
+![上台阶后，在双灯之间的圆印按 E](Gate.png)
 
-## 已经可以验证
+## 验收结论
 
-从共用 Game 的 Boot 启动。当前构建含门廊、钟台和神殿。神殿入口是 `--temple`，在圆印处按 E，按方向键查看两关，按 Esc 取消。增加 `--temple-progress=1` 可以核对已解锁的第二关。具体命令见[复测说明](../../../Game/Tools/Temple/README.md)。
+**#42 三项均已通过。** 从[初测提交](https://github.com/lupele/Hourmorrow_make/commit/3422dc563548e559946738de4a8367890e3b63c8)导出 Unity 工程包，在没有 Library 的新目录导入、编译和构建。表内证据来自重新解压的 Windows 包。验收程序只通过 Input System 输入，角色由实际控制脚本驱动。
 
-- 1920 × 1080 目标 60 Hz，默认进度，沿完整路线走了 56.759 米。6 次打开、6 次取消，原地位移 0，运动期间 500 帧触发相机避让，未检出视线穿过阻挡体。
-- 1280 × 720 目标 30 Hz，关闭多重采样，两关解锁。测试 6 次打开和取消，保持人物原位。
-- 分别检查物理视线与角色实际可见性。俯看时曾有藤叶遮住镜头，现已增加斜视安全距离，近镜头的枝叶会避让。俯看桥外补充了有视差的云海。
-- 两处石阶、三个角度、两个方向，附加站立和原地转身。5,010 次独立蒙皮测量中，鞋底离地误差不超过 0.067 毫米，披风最低离地约 9 毫米。原角色的两份源文件 SHA-256 均未改变。
+| 要核对的行为 | 怎么试 | 结果 |
+| --- | --- | --- |
+| 同一入口、四种动作、台阶与拱门 | 运行「进入时间神殿.cmd」，停一下，向左右转身，绕池沿左路到双灯门，按 E，取消并穿过门洞。走到尽头拉远俯看，再转身下阶 | 通过。Boot 首场景只加载一个目标场景，庭院只有一个启用的主相机。HM.01、03、04、05 均已触发。两处台阶各 2 级，实测单级高 51.2 毫米。[完整路线](Win64-Sealed.txt) |
+| 至少两关、两种进度、章节名与原因 | 在选关中选第二项，按 E 查看。关闭程序，用「两关解锁试验.cmd」再试 | 通过。默认「序章 · 时烬之庭／镜影门廊」已开，「第一章 · 永恒之森／永恒树阶」锁定并提示先完成序章。试验进度 1 两关均开放。[锁定原因](../04_Player/Locked.png) · [双关解锁](Unlocked.png) · [进度 1 记录](Win64-Opened.txt) |
+| 原位取消、恢复控制、无重复输入 | 菜单中按住 S 再按 Esc，保持 S 并按 W。反复按住 E 取消，离开圆印后再按 E。加测鼠标和手柄 | 通过。两种进度各打开及取消 6 次，原位偏移均为 0 毫米。按住的确认键不重开，新的方向即时生效，按 E 查看不会转场。虚拟鼠标与手柄分别验证选项与取消 |
 
-[1080p 逐项记录](Pilot-Sealed.txt)　[720p 逐项记录](Pilot-Opened.txt)
+![两关解锁试验](Unlocked.png)
 
-## 仍待验收
+## 脚底、衣摆和镜头
 
-下一步用仓库导出的干净工程构建并打包，复测解压得到的程序和两条二维路线，再核对下载内容。当前记录来自 Windows 电脑内的隐藏窗口和输入系统虚拟设备，不能替代玩家对字体、镜头手感与实物手柄的验收。正式进关与返回由 #43 接入。
+- 在从工程包导入的编辑器中，运行 **Hourmorrow → Temple → Measure stair contact**。脚本[按主导骨骼分开测量](../../../Game/Assets/Temple/Editor/TempleFootfall.cs)，不依赖角色控制器给出的鞋底目标值。两处石阶均按约 −1°、24°、−41° 三条方向上、下行，错开步相并在边缘停步、原地转身。
+- 原先的低点检测混合了鞋底和下摆，转身时也可能漏掉划过立面的鞋尖。现已分别处理披风抬升和鞋面探测。每个姿态读取 60,517 个顶点，5,010 个姿态均在 3 毫米容差内，衣摆最低净空约 9 毫米。见[重建记录](Rebuild.txt)。
+- 仅靠碰撞射线会漏掉贴在镜头前的藤叶。现在同时对比角色显示与隐藏两次绘制，按人物投影取样。1080p 下穿门、绕柱、俯看拱顶、银杏旁四处，取样区域中发生显著变化的像素占 74.6%、84.1%、82.7%、69.6%。这些百分比用于筛查遮挡，不能当作全身可见面积。
+
+![回廊尽头，镜头俯看约 45 度](Vault.png)
+![银杏旁的东廊，回望角色正面](Ginkgo.png)
+
+## 程序与复测
+
+环境为 Windows 11、Unity 6000.7.1f1、RTX 4060 Laptop GPU。神殿实机使用 Direct3D 11。运行 [Test-Temple.ps1](../../../Game/Tools/Temple/Test-Temple.ps1) 和 [Test-Player.ps1](../../../Game/Tools/Test-Player.ps1) 即可复测。下列命令在 Game 目录使用，替换为自己的解压路径。
+
+```powershell
+$player = 'D:\Hourmorrow-Temple42-Win64\Hourmorrow.exe'
+& '.\Tools\Temple\Test-Temple.ps1' -Player $player -Width 1920 -Height 1080 -Hz 60 -Progress 0 -Explore -Devices -Vault -Capture -Lettering
+& '.\Tools\Temple\Test-Temple.ps1' -Player $player -Width 1280 -Height 720 -Hz 30 -Progress 1 -Lite -Devices -Vault -Capture
+& '.\Tools\Test-Player.ps1' -Player $player -Width 1280 -Height 720 -Hz 60
+& '.\Tools\Test-Player.ps1' -Player $player -Ascent -Width 1024 -Height 768 -Hz 30
+```
+
+| 运行 | 实际记录 |
+| --- | --- |
+| [1080p 默认进度](Win64-Sealed.txt) | 56.768 米，3,890 帧，501 帧触发避让，物理视线被挡 0 帧。独立蒙皮抽样 15 次，最低点离地误差最大 0.0232 毫米 |
+| [720p 试验进度 1](Win64-Opened.txt) | 22.063 米，1,018 帧，关闭多重采样，物理视线被挡 0 帧，完整俯视环绕通过 |
+| [1024 × 768 毛笔版](Win64-Brush.txt) | 另用 `--temple-brush` 启动，6 次打开与取消。核对了[小屏菜单的文字、图标和锁定原因](Brush-4x3.png) |
+| [过桥 T01](Win64-T01.txt) | 未指定神殿，跌落后再次过桥成功，正交相机，3D 物理组件计数 0 |
+| [登台 T02](Win64-T02.txt) | 同一个程序登上钟台，验证藤墙和蓝釉墙，正交相机，3D 物理组件计数 0 |
+
+程序记录的 0.3.0 继承自共用项目设置。该验收包以 **temple-42-v1** 和压缩包哈希识别。目标 30 或 60 Hz 用于比较输入与接地。隐藏窗口截帧有额外读回耗时，记录不代表长时间全屏帧率。图像均由运行中 Unity 的游戏相机直接输出。日志只保留测试标记行。
+
+## 边界和待验收项
+
+本次验收范围为选关与取消。进度是进程内的试验值，关卡名称和解锁关系可在接入正式数据时调整。正式进关和返回由 [#43](https://github.com/lupele/Hourmorrow_make/issues/43) 接入，庭院修复和灯芯交互未接入，完整 T30 留待集成后复测。实体手柄、其他显卡、长期性能以及美术偏好仍待实机或玩家验收。

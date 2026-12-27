@@ -1,0 +1,25 @@
+Hourmorrow_make #42     Windows x64
+Source git archive     3422dc563548e559946738de4a8367890e3b63c8
+Project                 Game
+Unity                   6000.7.1f1, fresh import
+Pipeline                Boot active, clean, no editor errors
+
+TempleBuilder.Check()
+40 renderers, HM.01_Idle, 690 sole samples, gap 0.000 mm, renderer 1, (-0.452, 2.258, -10.917)
+
+TempleFootfall.Check()
+PASS bakes=5010 vertices=60517 sole_mm=[-0.00005,0.06675] hem_min_mm=8.9998 lift_max_mm=48.0490 ankle_mm=0.0153 bad_foot=0 bad_cloth=0
+
+TempleBuilder.QueueBuild("Temple42")
+PASS 206471284 bytes, 61.66s, 0 errors, 0 warnings
+Assets/Boot/Boot.unity
+Assets/SideScroll/Porch/MirrorPorch.unity
+Assets/Temple/Scenes/Temple.unity
+
+Archive check            no Library, editor backups, build logs or QA captures in player
+Blender ZIP              27 files, 3 editable .blend files compared with source, CRC PASS
+Unity ZIP                305 files, clean import + build PASS, CRC PASS
+Windows ZIP              209 files, all unpacked SHA-256 hashes match, CRC PASS
+Original character       772350d53d1d52e72d58060fd9a474ba68f52b47e04127e208e831c399969234
+Font licenses            both included and byte-identical to the two files in the Unity ZIP
+GitHub upload            all 3 draft asset sizes and SHA-256 values match SHA256SUMS.txt
