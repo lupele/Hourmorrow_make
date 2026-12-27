@@ -4,6 +4,8 @@ param(
     [Parameter(Mandatory)] [string]$Player,
     [int]$Width = 1280,
     [int]$Height = 720,
+    [ValidateSet(30,60,120,144)][int]$Hz = 60,
+    [switch]$Observe,
     [int]$Timeout = 90
 )
 $ErrorActionPreference = "Stop"
@@ -11,8 +13,15 @@ $playerPath = (Resolve-Path -LiteralPath $Player).Path
 $folder = Split-Path -Parent $playerPath
 $checks = Join-Path $folder "Checks"
 New-Item -ItemType Directory -Force -Path $checks | Out-Null
-$log = Join-Path $checks "playtest.log"
+$name = if ($Observe) { 'observe' } else { "route-$Hz-$Width" }
+$log = Join-Path $checks "$name.log"
 $arguments = @('--porch-check','-batchmode','-screen-fullscreen','0','-screen-width',$Width,'-screen-height',$Height,'-logFile',('"' + $log + '"'))
+if ($Observe) {
+    $arguments += '--observe'
+    $Timeout = [math]::Max(260, $Timeout)
+} else {
+    $arguments += "--hz$Hz"
+}
 $process = Start-Process -FilePath $playerPath -WorkingDirectory $folder -ArgumentList $arguments -WindowStyle Hidden -PassThru
 if (!$process.WaitForExit($Timeout * 1000)) {
     $null = $process.CloseMainWindow()

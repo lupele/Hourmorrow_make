@@ -1,0 +1,12 @@
+[Check] 0.2.0 Windows 11  (10.0.26300) NVIDIA GeForce RTX 4060 Laptop GPU 1280x720 simulatedHz=0
+[T08] start=2026-12-27T13:46:21.8192783Z scale=1 captureRate=0
+[T08] elapsed=0.006s simulation=0.000s frames=1 feet=(-6.900, 0.000) dishX=0.0179 range=[0.0179,0.0179] turns=0 longestHalfCycle=0.000s retries=0
+[T08] elapsed=30.009s simulation=30.025s frames=1801 feet=(-6.900, 0.000) dishX=0.8188 range=[-0.8200,0.8200] turns=13 longestHalfCycle=2.402s retries=0
+[T08] elapsed=60.004s simulation=60.017s frames=3600 feet=(-6.900, 0.000) dishX=-0.0358 range=[-0.8200,0.8200] turns=25 longestHalfCycle=2.402s retries=0
+[T08] elapsed=90.001s simulation=90.017s frames=5399 feet=(-6.900, 0.000) dishX=-0.8192 range=[-0.8200,0.8200] turns=38 longestHalfCycle=2.403s retries=0
+[T08] elapsed=120.009s simulation=120.025s frames=7198 feet=(-6.900, 0.000) dishX=0.0447 range=[-0.8200,0.8200] turns=50 longestHalfCycle=2.403s retries=0
+[T08] elapsed=150.006s simulation=150.025s frames=8997 feet=(-6.900, 0.000) dishX=0.8188 range=[-0.8200,0.8200] turns=63 longestHalfCycle=2.403s retries=0
+[T08] elapsed=180.016s simulation=180.033s frames=10797 feet=(-6.900, 0.000) dishX=-0.0536 range=[-0.8200,0.8200] turns=75 longestHalfCycle=2.403s retries=0
+[T08] elapsed=185.003s simulation=185.017s frames=11096 feet=(-6.900, 0.000) dishX=-0.2466 range=[-0.8200,0.8200] turns=77 longestHalfCycle=2.403s retries=0
+[T08] end=2026-12-27T13:49:26.8229719Z Resource system and wheel are not installed.
+[Check] PASS T08 observation on frame 0 in 185.01s

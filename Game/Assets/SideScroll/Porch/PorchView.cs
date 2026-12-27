@@ -8,8 +8,9 @@ namespace Hourmorrow.Porch
         public SpriteRenderer valley, glow, beaconLight, shadow;
         public Transform pose, bootA, bootB, hood, cloak, ring;
         float gait, arrivalTime;
-        bool arrived;
+        bool arrived, falling;
         Vector2 focus;
+        float look;
         GUIStyle label;
         Font font;
 
@@ -43,14 +44,27 @@ namespace Hourmorrow.Porch
             beaconLight.color = new Color(1, 1, 1, (arrived ? 1 : .72f) + .05f * Mathf.Sin(t * 3));
             beaconLight.transform.localScale = Vector3.one * (arrived ? 1.46f : .86f);
 
-            var screen = Screen.width / (float)Mathf.Max(1, Screen.height);
+            Frame(room, dir, snap);
+        }
+
+        void Frame(PorchRoom room, int direction, bool snap)
+        {
+            var feet = room.Motor.Feet;
+            var screen = Mathf.Max(1, Screen.width) / (float)Mathf.Max(1, Screen.height);
             var w = Mathf.Clamp(screen, 4f / 3f, 2.1f);
             var widthRatio = Mathf.Min(1, w / screen);
             var heightRatio = Mathf.Min(1, screen / w);
             roomCamera.rect = new Rect((1 - widthRatio) * .5f, (1 - heightRatio) * .5f, widthRatio, heightRatio);
             var height = roomCamera.orthographicSize = Mathf.Max(5.4f, 8.55f / w);
-            var target = new Vector2(feet.x * .31f + .35f, 2 + Mathf.Min(feet.y * .12f, .48f) + Mathf.Min(0, feet.y * .52f));
-            focus = snap ? target : Vector2.Lerp(focus, target, 1 - Mathf.Exp(-7.5f * Time.deltaTime));
+            // Rest over the moving support instead of following every reversal.
+            var tx = .30f + Mathf.Sign(feet.x) * Mathf.Max(0, Mathf.Abs(feet.x) - .95f) * .32f;
+            look = snap ? 0 : Mathf.MoveTowards(look, direction * .62f, 3.8f * Time.deltaTime);
+            falling = feet.y < -.08f;
+            var ty = 2 + Mathf.Clamp((feet.y - .8f) * .12f, 0, .37f);
+            if (falling) ty -= Mathf.Min(3.7f, .55f - feet.y * .71f);
+            var target = new Vector2(tx + look, ty);
+            float follow = falling ? 13f : 8f;
+            focus = snap ? target : Vector2.Lerp(focus, target, 1 - Mathf.Exp(-follow * Time.deltaTime));
             roomCamera.transform.position = new Vector3(focus.x, focus.y, -10);
             valley.transform.position = new Vector3(focus.x * .88f, focus.y * .9f + .19f);
             var bounds = valley.sprite.bounds.size;
@@ -59,15 +73,16 @@ namespace Hourmorrow.Porch
 
         void OnGUI()
         {
-            if (Event.current.type != EventType.Repaint) return;
+            if (Event.current.type != EventType.Repaint || falling) return;
             if (label == null)
             {
                 font = Font.CreateDynamicFontFromOSFont(new[] {"Microsoft YaHei UI", "Microsoft YaHei", "SimHei"}, 24);
                 label = new GUIStyle(GUI.skin.label) { font = font, alignment = TextAnchor.MiddleCenter, padding = new RectOffset() };
             }
-            var s = Mathf.Min(Screen.height / 720f, Screen.width / 1060f);
+            var viewport = roomCamera.pixelRect;
+            var s = Mathf.Min(viewport.height / 720f, viewport.width / 1060f);
             var x = Screen.width * .5f;
-            var y = Screen.height - s * 53;
+            var y = Screen.height - viewport.yMin - s * 53;
             void Text(string message, float cx, float cy, float size, Color color)
             {
                 label.fontSize = Mathf.RoundToInt(size * s);
@@ -85,14 +100,17 @@ namespace Hourmorrow.Porch
             var ink = new Color(.06f, .145f, .165f, .88f);
             if (arrived && Time.time - arrivalTime < 3)
             {
-                Fill(x, 110 * s, 326, 78, ink);
-                Text("灯火已亮  ·  抵达右岸", x, 96 * s, 22, gold);
-                Text("按 R 再试一次", x, 127 * s, 15, Color.white);
+                Fill(x, viewport.yMin + 110 * s, 326, 78, ink);
+                Text("灯火已亮  ·  抵达右岸", x, viewport.yMin + 96 * s, 22, gold);
+                Text("按 R 再试一次", x, viewport.yMin + 127 * s, 15, Color.white);
             }
             else if (Time.timeSinceLevelLoad < 4)
             {
-                Text("镜 影 门 廊", x, 60 * s, 27, ink);
-                Text("H O U R M O R R O W", x, 91 * s, 12, ink);
+                var title = viewport.xMin + s * 147;
+                var shade = Mathf.Clamp01((4 - Time.timeSinceLevelLoad) * 1.5f);
+                var opaque = new Color(.08f, .16f, .17f, shade);
+                Text("镜 影 门 廊", title, viewport.yMin + 48 * s, 26, opaque);
+                Text("H O U R M O R R O W", title, viewport.yMin + 77 * s, 12, opaque);
             }
             Fill(x, y, 624, 48, ink);
             Text("A   D", x - 260 * s, y, 18, gold);

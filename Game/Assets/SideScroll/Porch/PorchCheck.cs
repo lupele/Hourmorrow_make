@@ -6,19 +6,29 @@ using UnityEngine.InputSystem.LowLevel;
 
 namespace Hourmorrow.Porch
 {
-    // Opt-in tests in the actual player. Only the virtual keyboard receives events.
+    /// <summary>Opt-in player checks from Boot. No desktop key events or scene shortcuts.</summary>
     public sealed class PorchCheck : MonoBehaviour
     {
         PorchRoom room;
         Keyboard pad;
+        PorchObservation observation;
         double start;
         string output;
-        int tick;
+        int frame, hz;
+        float previous, now;
+        float low, high, movingHigh, runStart, speed, freeSpeed, oldX;
+        float offset, slip, gap, drawnGap, minimumMargin = 1, lowestFeet = 1;
+        int turns, sign;
+        float previousDish;
+        SpriteRenderer platform;
+        bool observe;
+
+        static bool Arg(string flag) => Array.IndexOf(Environment.GetCommandLineArgs(), flag) >= 0;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Install()
         {
-            if (!Array.Exists(Environment.GetCommandLineArgs(), s => s == "--porch-check")) return;
+            if (!Arg("--porch-check")) return;
             UnityEngine.SceneManagement.SceneManager.sceneLoaded += (scene, mode) =>
             {
                 if (scene.path == Boot.Porch)
@@ -29,53 +39,157 @@ namespace Hourmorrow.Porch
         void Start()
         {
             room = GetComponent<PorchRoom>();
-            pad = InputSystem.AddDevice<Keyboard>();
-            pad.MakeCurrent();
-            output = Path.GetFullPath(Path.Combine(Application.dataPath, "../Checks"));
-            Directory.CreateDirectory(output);
+            platform = room.dish.GetComponentInChildren<SpriteRenderer>();
             start = Time.realtimeSinceStartupAsDouble;
-            Time.captureFramerate = 60;
-            Application.targetFrameRate = 60;
-            Debug.Log($"[Check] {Application.version} {SystemInfo.operatingSystem} {SystemInfo.graphicsDeviceName} {Screen.width}x{Screen.height}");
+            observe = Arg("--observe");
+            if (!observe)
+            {
+                pad = InputSystem.AddDevice<Keyboard>();
+                pad.MakeCurrent();
+                output = Path.GetFullPath(Path.Combine(Application.dataPath, "../Checks"));
+                Directory.CreateDirectory(output);
+                hz = Arg("--hz30") ? 30 : Arg("--hz120") ? 120 : Arg("--hz144") ? 144 : 60;
+                Time.captureFramerate = hz;
+            }
+            QualitySettings.vSyncCount = 0;
+            Application.targetFrameRate = observe ? 60 : -1;
+            Debug.Log($"[Check] {Application.version} {SystemInfo.operatingSystem} {SystemInfo.graphicsDeviceName} {Screen.width}x{Screen.height} simulatedHz={hz}");
         }
 
-        void Snap(string name) => ScreenCapture.CaptureScreenshot(Path.Combine(output, name + ".png"));
+        void Snap(string name)
+        {
+            if (!Application.isBatchMode) ScreenCapture.CaptureScreenshot(Path.Combine(output, name + ".png"));
+        }
 
         void LateUpdate()
         {
-            tick++;
-            var m = room.Motor;
-            if (m == null) return;
-            if (Time.realtimeSinceStartupAsDouble - start > 45) { End(false, "timeout"); return; }
-            var d = room.dish.bounds;
-            if (tick % 15 == 0) Debug.Log($"[Sample] step={tick} p={m.Feet:F3} on={m.StandingOn} charge={m.Charge:F3} dish=({d.center.x:F3}, {d.max.y:F3}) try={room.Attempts}");
-            if (tick == 16) Snap("entry");
-            if (tick == 49) Snap("charge");
-            if (tick == 76) Snap("leap");
-            if (tick == 119) Snap("ride");
-            if (tick == 208) Snap("arrival");
-            if (tick == 268) Snap("fall");
-            if (tick == 305) Snap("retry");
-            if (tick == 36 && (Mathf.Abs(m.Feet.x+6.9f) > .01f || m.StandingOn != Support.Left)) { End(false,"spawn"); return; }
-            if (tick == 50 && m.Charge < .999f) { End(false,"charge"); return; }
-            if (tick == 117 && (m.StandingOn != Support.Dish || Mathf.Abs(m.Feet.y-d.max.y)>.001f)) { End(false,"ride"); return; }
-            if (tick == 208 && (!m.Arrived || m.StandingOn != Support.Right)) { End(false,"arrival"); return; }
-            if (tick == 310 && (room.Attempts != 3 || m.StandingOn != Support.Left || m.Charge > 0 || Mathf.Abs(m.Feet.x+6.9f)>.01f)) { End(false,"retry"); return; }
-            if (tick >= 322) { End(true,"Boot → left → dish → right → R → fall → left"); return; }
+            if (room.Motor == null) return;
+            try
+            {
+                if (observe)
+                {
+                    observation ??= new PorchObservation(room);
+                    if (observation.Sample()) End(true, "T08 observation");
+                    return;
+                }
+                Require(Time.realtimeSinceStartupAsDouble - start < 75, "timeout");
+                previous = now;
+                // Markers are in 60ths. Extend the first ride by ten seconds.
+                var time = ++frame * 60f / hz;
+                now = time < 120 ? time : Mathf.Max(120, time - 600);
+                CheckRoute();
+                if (enabled) QueueKeys();
+            }
+            catch (Exception e) { End(false, e.Message); }
+        }
 
-            bool right = (tick >= 37 && tick < 100) || (tick >= 147 && tick < 201) || (tick >= 220 && tick < 300);
-            bool jump = (tick >= 20 && tick < 52) || (tick >= 123 && tick < 147) || (tick >= 220 && tick < 300);
+        bool At(int marker) => previous < marker && now >= marker;
+        bool During(int first, int end) => now >= first && now < end;
+        static void Require(bool ok, string message)
+        {
+            if (!ok) throw new InvalidOperationException(message);
+        }
+
+        void QueueKeys()
+        {
+            bool right = During(36,104) || During(147,201) || During(220,300) ||
+                         During(316,382) || During(424,478) || During(682,724);
+            bool jump = During(20,52) || During(123,147) || During(220,300) ||
+                        During(316,334) || During(400,424) || During(500,504) ||
+                        During(548,608) || During(682,700);
             var state = new KeyboardState();
             if (right) state.Set(Key.D, true);
+            if (During(708,724)) state.Set(Key.A, true);
+            if (During(752,770)) state.Set(Key.RightArrow, true);
             if (jump) state.Set(Key.Space, true);
-            if (tick == 216) state.Set(Key.R, true);
+            if (At(216) || At(490) || At(672) || At(742)) state.Set(Key.R, true);
             InputSystem.QueueStateEvent(pad, state);
+        }
+
+        void CheckRoute()
+        {
+            var m = room.Motor;
+            var feet = m.Feet;
+            var d = room.dish.bounds;
+            var cam = room.view.roomCamera;
+            if (At(16)) Snap("entry");
+            if (At(49)) Snap("charge");
+            if (At(76)) Snap("leap");
+            if (At(119)) Snap("ride");
+            if (At(208)) Snap("arrival");
+            if (At(268)) Snap("fall");
+            if (At(305)) Snap("retry");
+            if (At(482)) Snap("again");
+            if (At(518)) Snap("tap");
+            if (At(631)) Snap("high");
+            if (At(716)) Snap("reverse");
+
+            if (At(16) || At(50) || At(108) || At(208) || At(268) || At(305) || At(396) || At(482))
+                Debug.Log($"[Sample] marker={now:F1} p={feet:F3} on={m.StandingOn} charge={m.Charge:F3} dish=({d.center.x:F3}, {d.max.y:F3}) try={room.Attempts}");
+            if (At(36)) Require(Mathf.Abs(feet.x+6.9f)<.01f && m.StandingOn==Support.Left, "spawn");
+            if (At(50)) Require(m.Charge >= .999f, "charge");
+            if (During(16,100) || During(316,380))
+            {
+                Margin(cam, d.min.x, d.max.y);
+                Margin(cam, d.max.x, d.max.y);
+            }
+            if (During(110,196) || During(396,468))
+            {
+                Margin(cam, room.right.bounds.min.x, room.right.bounds.max.y);
+                Margin(cam, room.view.beaconLight.transform.position.x, room.right.bounds.max.y);
+            }
+            if (During(110,123))
+            {
+                Require(m.StandingOn == Support.Dish, "ride");
+                if (At(110)) { offset = feet.x - d.center.x; previousDish = d.center.x; }
+                var dx = d.center.x - previousDish;
+                int trend = dx > 0 ? 1 : dx < 0 ? -1 : 0;
+                if (sign != 0 && trend != 0 && sign != trend) turns++;
+                if (trend != 0) sign = trend;
+                previousDish = d.center.x;
+                slip = Mathf.Max(slip, Mathf.Abs(feet.x - d.center.x - offset));
+                gap = Mathf.Max(gap, Mathf.Abs(feet.y - d.max.y));
+                drawnGap = Mathf.Max(drawnGap, Mathf.Abs(room.view.pose.position.y - platform.bounds.max.y));
+            }
+            if (At(208)) Require(m.Arrived && m.StandingOn==Support.Right, "arrival");
+            if (During(240,287)) lowestFeet = Mathf.Min(lowestFeet, cam.WorldToViewportPoint(feet).y);
+            if (During(288,312))
+                Require(room.Attempts==3 && m.StandingOn==Support.Left && !m.Arrived && m.Charge==0 && Mathf.Abs(feet.x+6.9f)<.01f, "stale input");
+            if (At(396)) Require(m.StandingOn == Support.Dish, "dish after retry");
+            if (At(482)) Require(m.Arrived && m.StandingOn==Support.Right, "arrival after retry");
+            if (During(500,540)) low = Mathf.Max(low, feet.y);
+            if (During(560,608)) Require(m.StandingOn==Support.Left, "automatic launch");
+            if (During(608,666)) high = Mathf.Max(high, feet.y);
+            if (At(682) || At(752)) runStart = feet.x;
+            if (At(700)) speed = (feet.x - runStart)/.3f;
+            if (During(700,742)) movingHigh = Mathf.Max(movingHigh, feet.y);
+            if (previous >= 708 && previous < 724)
+                Require(feet.x <= oldX + .00001f && m.StandingOn == Support.Air, "air reversal");
+            if (previous >= 724 && previous < 740) Require(Mathf.Abs(feet.x-oldX)<.00001f, "air braking");
+            oldX = feet.x;
+            if (At(770)) freeSpeed = (feet.x - runStart)/.3f;
+            if (At(778))
+            {
+                Debug.Log($"[T01] tap={low:F4} stand={high:F4} run={movingHigh:F4} speed={freeSpeed:F4} chargeSpeed={speed:F4}");
+                Debug.Log($"[T01] turns={turns} slip={slip:F8} gap={gap:F8} visualGap={drawnGap:F6} landingMargin={minimumMargin:F3} fallMargin={lowestFeet:F3}");
+                Require(low>.73f && low<.9f && high>2.55f && Mathf.Abs(high-movingHigh)<.01f, "heights");
+                Require(Mathf.Abs(speed-freeSpeed)<.21f && Mathf.Abs(speed-PorchMotor.Speed)<.21f, "speed");
+                Require(turns>=4 && slip<.0001f && gap<.0001f && drawnGap<.01f, "platform drift");
+                Require(minimumMargin>.035f && lowestFeet>.08f, "framing");
+                End(true, "T01 including second crossing after fall");
+            }
+        }
+
+        void Margin(Camera cam, float x, float y)
+        {
+            var v = cam.WorldToViewportPoint(new Vector3(x, y, 0));
+            minimumMargin = Mathf.Min(minimumMargin, Mathf.Min(v.x, 1-v.x), Mathf.Min(v.y, 1-v.y));
         }
 
         void End(bool passed, string name)
         {
             enabled = false;
-            Debug.Log($"[Check] {(passed ? "PASS" : "FAIL")} {name} on step {tick} in {Time.realtimeSinceStartupAsDouble-start:F2}s");
+            Debug.Log($"[Check] {(passed ? "PASS" : "FAIL")} {name} on frame {frame} in {Time.realtimeSinceStartupAsDouble-start:F2}s");
             Application.Quit(passed ? 0 : 2);
         }
     }
