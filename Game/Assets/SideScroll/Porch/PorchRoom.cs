@@ -12,72 +12,75 @@ namespace Hourmorrow.Porch
         public PorchView view;
         public PorchMotor Motor { get; private set; }
         public int Attempts { get; private set; }
+        public long Steps { get; private set; }
 
+        readonly PorchControls controls = new PorchControls();
+        Rigidbody2D body, pan;
         Vector2 rest;
         double clock, remainder;
-        bool pressed, released, lockJump, lockLeft, lockRight;
+
+        public Vector2 Excursion(double time)
+        {
+            var phase = (float)(time % period / period) * (2 * Mathf.PI);
+            return new Vector2(amplitude.x * Mathf.Sin(phase), amplitude.y * Mathf.Cos(phase));
+        }
 
         void Start()
         {
-            rest = dish.attachedRigidbody.position;
+            body = hero.attachedRigidbody;
+            pan = dish.attachedRigidbody;
+            rest = pan.position;
+            pan.position = rest + Excursion(0);
             Motor = new PorchMotor(hero, left, right);
             Attempts = 1;
             view.Draw(this, 0, true);
         }
 
+        void OnApplicationFocus(bool focused)
+        {
+            if (focused || Motor == null) return;
+            Motor.CancelJump();
+            controls.Clear(Keyboard.current);
+        }
+
         void Update()
         {
             var kb = Keyboard.current;
-            var l = kb != null && (kb.aKey.isPressed || kb.leftArrowKey.isPressed);
-            var r = kb != null && (kb.dKey.isPressed || kb.rightArrowKey.isPressed);
-            var jump = kb != null && kb.spaceKey.isPressed;
             if (kb != null && kb.escapeKey.wasPressedThisFrame) Application.Quit();
             if (kb != null && kb.rKey.wasPressedThisFrame)
             {
-                Retry(l, r, jump);
+                Retry();
                 return;
             }
-            lockLeft &= l;
-            lockRight &= r;
-            if (!lockJump && kb != null)
-            {
-                pressed |= kb.spaceKey.wasPressedThisFrame;
-                released |= kb.spaceKey.wasReleasedThisFrame;
-            }
-            lockJump &= jump;
-            var dir = (r && !lockRight ? 1 : 0) - (l && !lockLeft ? 1 : 0);
 
+            controls.Read(kb);
             remainder += Time.deltaTime;
             while (remainder >= PorchMotor.StepTime)
             {
                 remainder -= PorchMotor.StepTime;
+                Steps++;
                 clock = (clock + PorchMotor.StepTime) % period;
-                var phase = (float)(clock / period) * Mathf.PI * 2;
-                var position = rest + new Vector2(amplitude.x * Mathf.Sin(phase), amplitude.y * Mathf.Cos(phase));
-                var pan = dish.attachedRigidbody;
-                var delta = position - pan.position;
-                pan.position = position;
-                Motor.Tick(dir, pressed, released, dish.bounds, delta);
-                pressed = released = false;
+                var next = rest + Excursion(clock);
+                var rise = next.y - pan.position.y;
+                pan.position = next;
+                controls.PopJump(out var pressed, out var released);
+                Motor.Tick(controls.Direction, pressed, released, dish.bounds, rise);
                 if (Motor.Feet.y < -4.6f)
                 {
-                    Retry(l, r, jump);
+                    Retry();
                     return;
                 }
-                hero.attachedRigidbody.position = Motor.Feet;
             }
-            view.Draw(this, dir, false);
+            body.position = Motor.Feet;
+            view.Draw(this, controls.Direction, false);
         }
 
-        void Retry(bool l, bool r, bool jump)
+        void Retry()
         {
-            lockLeft = l;
-            lockRight = r;
-            lockJump = jump;
-            pressed = released = false;
+            controls.Clear(Keyboard.current);
             Attempts++;
             Motor.Reset();
-            hero.attachedRigidbody.position = Motor.Feet;
+            body.position = Motor.Feet;
             remainder = 0;
             view.Draw(this, 0, true);
         }

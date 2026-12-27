@@ -4,12 +4,17 @@ namespace Hourmorrow.Porch
 {
     public enum Support { Air, Left, Dish, Right }
 
-    /// <summary>One horizontal speed. Coordinates use the middle of the soles.</summary>
+    /// <summary>Foot-centred kinematic movement against the room's axis-aligned 2D boxes.</summary>
     public sealed class PorchMotor
     {
-        public const float StepTime = 1f / 60f;
+        public const int TicksPerSecond = 120;
+        public const double StepTime = 1.0 / TicksPerSecond;
         public const float Speed = 6.6f;
         public const float ChargeSeconds = .25f;
+        const int FullTicks = (int)(ChargeSeconds * TicksPerSecond);
+        const int GraceTicks = 12;   // 100 ms following the last supported tick.
+        const int BufferTicks = 14;  // About 117 ms. No charging until the feet touch.
+        const float Dt = (float)StepTime;
         const float Gravity = 31f;
         const float TapSpeed = 7f;
         const float FullSpeed = 12.7f;
@@ -19,14 +24,15 @@ namespace Hourmorrow.Porch
         public float VerticalSpeed { get; private set; }
         public Support StandingOn { get; private set; }
         public int Facing { get; private set; }
-        public float Charge { get; private set; }
+        public float Charge => Mathf.Max(0, hold) / (float)FullTicks;
         public bool Arrived { get; private set; }
 
         readonly Vector2 spawn;
         readonly float halfFoot;
         readonly Bounds left, right;
-        float grace;
-        bool charging;
+        float dishOffset;
+        int grace, hold, buffered;
+        bool bufferedRelease;
 
         public PorchMotor(BoxCollider2D hero, BoxCollider2D start, BoxCollider2D finish)
         {
@@ -42,53 +48,91 @@ namespace Hourmorrow.Porch
             Feet = spawn;
             StandingOn = Support.Left;
             Facing = 1;
-            VerticalSpeed = Charge = grace = 0;
-            charging = Arrived = false;
+            VerticalSpeed = dishOffset = 0;
+            grace = GraceTicks;
+            Arrived = false;
+            CancelJump();
         }
 
-        public void Tick(int direction, bool press, bool release, Bounds dish, Vector2 platformDelta)
+        public void CancelJump()
         {
-            if (direction != 0) Facing = direction;
-            var p = Feet;
-            if (StandingOn == Support.Dish) p += platformDelta;
-            if (StandingOn != Support.Air) grace = .1f;
-            else grace = Mathf.Max(0, grace - StepTime);
+            hold = -1;
+            buffered = 0;
+            bufferedRelease = false;
+        }
 
-            if (grace <= 0)
+        void Jump(bool press, bool release)
+        {
+            if (StandingOn != Support.Air)
             {
-                charging = false;
-                Charge = 0;
+                grace = GraceTicks;
+                if (buffered > 0)
+                {
+                    press = true;
+                    release |= bufferedRelease;
+                    buffered = 0;
+                }
             }
-            if (press && grace > 0) charging = true;
-            if (charging && release)
+
+            if (grace == 0)
             {
-                var amount = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.22f, 1, Charge));
+                hold = -1;
+                if (press && VerticalSpeed < 0)
+                {
+                    buffered = BufferTicks;
+                    bufferedRelease = false;
+                }
+                if (buffered > 0)
+                {
+                    bufferedRelease |= release;
+                    --buffered;
+                }
+                return;
+            }
+
+            if (press) hold = 0;
+            if (hold >= 0 && release)
+            {
+                // A tap has a stable height. A longer hold blends smoothly into the full arc.
+                var amount = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.33f, 1f, Charge));
                 VerticalSpeed = Mathf.Lerp(TapSpeed, FullSpeed, amount);
-                charging = false;
-                Charge = grace = 0;
+                CancelJump();
+                grace = 0;
                 StandingOn = Support.Air;
             }
-            if (charging) Charge = Mathf.Min(1, Charge + StepTime / ChargeSeconds);
+            else
+            {
+                if (hold >= 0 && hold < FullTicks) hold++;
+                if (StandingOn == Support.Air) grace--;
+            }
+        }
 
-            var x = Mathf.Clamp(p.x + direction * Speed * StepTime, -10.35f, 10.35f);
+        public void Tick(int direction, bool press, bool release, Bounds dish, float dishRise)
+        {
+            if (direction != 0) Facing = direction;
+            bool riding = StandingOn == Support.Dish;
+            // Refer to the current support coordinate, never integrate accumulated platform error.
+            var p = riding ? new Vector2(dish.center.x + dishOffset, dish.max.y) : Feet;
+            Jump(press, release);
+            var x = Mathf.Clamp(p.x + direction * Speed * Dt, -10.35f, 10.35f);
             if (p.y < left.max.y - Skin) x = Mathf.Max(x, left.max.x + halfFoot);
             if (p.y < right.max.y - Skin) x = Mathf.Min(x, right.min.x - halfFoot);
-            var y = p.y + (VerticalSpeed - .5f * Gravity * StepTime) * StepTime;
-            VerticalSpeed -= Gravity * StepTime;
+            var y = p.y + (VerticalSpeed - .5f * Gravity * Dt) * Dt;
+            VerticalSpeed -= Gravity * Dt;
 
-            // Sweep the feet relative to each top face. The dish is passable from below.
-            var wasRiding = StandingOn == Support.Dish;
             StandingOn = Support.Air;
             if (VerticalSpeed <= 0)
             {
                 Land(left, Support.Left, p.y, x, ref y);
                 Land(right, Support.Right, p.y, x, ref y);
-                Land(dish, Support.Dish, wasRiding ? p.y : p.y + platformDelta.y, x, ref y);
+                Land(dish, Support.Dish, riding ? p.y : p.y + dishRise, x, ref y);
             }
             Feet = new Vector2(x, y);
+            if (StandingOn == Support.Dish && (!riding || direction != 0)) dishOffset = x - dish.center.x;
             if (StandingOn == Support.Right) Arrived = true;
         }
 
+        // Relative downward sweep against the top face. A chain has no box and cannot block.
         void Land(Bounds surface, Support kind, float oldY, float x, ref float y)
         {
             var top = surface.max.y;
