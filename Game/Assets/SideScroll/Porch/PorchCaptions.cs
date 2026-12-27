@@ -11,11 +11,13 @@ namespace Hourmorrow.Porch
         GUIStyle lettering;
         Font titleFont, readingFont;
         float arrivedAt = -10, fadeAt = 14;
-        bool falling, pinned, hidden, first = true;
+        bool falling, pinned, hidden, waiting, first = true;
 
-        public void Observe(PorchMotor motor, bool reached, bool snap)
+        public void Observe(PorchRoom room, bool reached, bool snap)
         {
+            var motor = room.Motor;
             falling = motor.Feet.y < -.08f;
+            waiting = room.WaitingForRelease && motor.StandingOn == Support.Left;
             if (snap)
             {
                 arrivedAt = -10;
@@ -27,7 +29,7 @@ namespace Hourmorrow.Porch
                 fadeAt = Mathf.Min(fadeAt, Time.timeSinceLevelLoad + .26f);
             if (!snap && Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
             {
-                bool visible = pinned || (!hidden && Time.timeSinceLevelLoad < fadeAt);
+                bool visible = pinned || (!hidden && (waiting || Time.timeSinceLevelLoad < fadeAt));
                 pinned = !visible;
                 hidden = visible;
             }
@@ -38,7 +40,7 @@ namespace Hourmorrow.Porch
             if (falling || Event.current.type != EventType.Repaint) return;
             var t = Time.timeSinceLevelLoad;
             var win = t - arrivedAt;
-            var alpha = pinned ? 1 : hidden ? 0 : Mathf.Clamp01((fadeAt - t) * 1.9f);
+            var alpha = pinned ? 1 : hidden ? 0 : waiting ? 1 : Mathf.Clamp01((fadeAt - t) * 1.9f);
             var titleAlpha = hidden ? 0 : Mathf.Min(Mathf.Clamp01((5 - t) * 1.2f), alpha);
             bool success = win < 3.3f;
             if (!success && alpha <= 0) return;
@@ -81,6 +83,12 @@ namespace Hourmorrow.Porch
                 return;
             }
 
+            if (waiting)
+            {
+                Brush(525, 54, 74, alpha);
+                Text("先松开刚才的按键，再按就能重试", 0, 54, 17, cream, alpha);
+                return;
+            }
             if (titleAlpha > 0)
             {
                 Text("镜 影 门 廊", 0, 138, 32, ink, titleAlpha, true);

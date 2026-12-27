@@ -1,0 +1,3 @@
+[Check] 0.3.0 Windows 11  (10.0.26300) NVIDIA GeForce RTX 4060 Laptop GPU 1280x720 simulatedHz=30
+[QA] orthographic=True sprites=52 boxes2D=4 physics3D=0 heroRatio=0.1486 viewport=(x:0.00, y:0.00, width:1280.00, height:720.00)
+[Check] PASS 435 frames, fall and crossing on frame 436 in 24.76s

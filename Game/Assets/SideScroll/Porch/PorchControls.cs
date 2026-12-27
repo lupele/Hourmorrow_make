@@ -9,6 +9,7 @@ namespace Hourmorrow.Porch
         int held, ignored;
         bool pressed, released;
         public int Direction { get; private set; }
+        public bool WaitingForRelease => ignored != 0;
 
         public void Read(Keyboard kb)
         {

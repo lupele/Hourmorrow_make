@@ -11,6 +11,7 @@ namespace Hourmorrow.Porch
         [Min(1)] public float period = 4.8f;
         public PorchView view;
         public PorchMotor Motor { get; private set; }
+        public bool WaitingForRelease => controls.WaitingForRelease;
         public int Attempts { get; private set; }
         public long Steps { get; private set; }
 

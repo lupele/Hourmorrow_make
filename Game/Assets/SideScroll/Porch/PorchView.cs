@@ -26,13 +26,24 @@ namespace Hourmorrow.Porch
             impact = Mathf.MoveTowards(impact, 0, Time.deltaTime * 7);
             var running = onGround && dir != 0;
             if (running) gait += Time.deltaTime * 21;
-            var stride = running ? Mathf.Sin(gait) : onGround ? 0 : .62f;
+            var stride = running ? Mathf.Sin(gait) : 0;
             var crouch = m.Charge * (running ? .066f : .115f);
             var bob = (running ? Mathf.Abs(stride) * .043f : Mathf.Sin(t * 3) * .014f) - crouch - impact * .081f;
             pose.localScale = new Vector3(m.Facing, 1, 1);
-            // Both legs swing from beneath the mantle. Keep the supporting sole at y=0.
-            Shoe(bootA, -.072f, -stride);
-            Shoe(bootB, .072f, stride);
+            if (onGround)
+            {
+                // The foot moving forward lifts. Its partner stays on the walking plane.
+                var lift = running ? Mathf.Cos(gait) * .098f : 0;
+                Shoe(bootA, -.072f, -stride * 32, Mathf.Max(0, -lift));
+                Shoe(bootB, .072f, stride * 32, Mathf.Max(0, lift));
+            }
+            else
+            {
+                var rise = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(-10, 8, m.VerticalSpeed));
+                var reach = dir == 0 ? .48f : 1;
+                Shoe(bootA, -.072f, (-12 - 25 * rise) * reach, .055f + .044f * rise);
+                Shoe(bootB, .072f, (-6 + 23 * rise) * reach, .13f * rise);
+            }
             float lean = running ? .07f : .013f * m.Charge;
             var neck = new Vector3(lean + .01f, .976f + bob);
             hood.localPosition = neck + new Vector3(.022f, .016f);
@@ -50,19 +61,20 @@ namespace Hourmorrow.Porch
             if (onGround) shadow.transform.position = new Vector3(feet.x, feet.y + .006f);
 
             arrived = m.Arrived;
-            beaconLight.color = new Color(1, 1, 1, (arrived ? .92f : .47f) + .06f * Mathf.Sin(t * 3));
-            beaconLight.transform.localScale = Vector3.one * (arrived ? 1.31f : .75f);
+            beaconLight.color = new Color(1, 1, 1, (arrived ? .81f : .32f) + .055f * Mathf.Sin(t * 3));
+            beaconLight.transform.localScale = Vector3.one * (arrived ? 1.24f : .66f);
             Frame(feet, dir, snap);
             autumn.Draw(this, m, landing, reached, snap);
-            captions.Observe(m, reached, snap);
+            captions.Observe(room, reached, snap);
             wasAirborne = !onGround;
         }
 
-        static void Shoe(Transform boot, float x, float step)
+        static void Shoe(Transform boot, float x, float angle, float lift)
         {
-            var angle = step * 36;
-            var lift = Mathf.Max(0, -step) * .082f;
-            boot.localPosition = new Vector3(x + step * .11f, .23f + lift);
+            var radians = angle * Mathf.Deg2Rad;
+            var ankle = Mathf.Sin(radians);
+            var sole = .23f * Mathf.Cos(radians) + Mathf.Abs(ankle) * (angle >= 0 ? .044f : .067f);
+            boot.localPosition = new Vector3(x + .205f * ankle, sole + lift);
             boot.localRotation = Quaternion.Euler(0, 0, angle);
         }
 
@@ -91,9 +103,11 @@ namespace Hourmorrow.Porch
                 Mathf.Min(13.38f - width, feet.x - 1.3f + width));
             focus.y = Mathf.Clamp(focus.y, height - 6.08f, 9.09f - height);
             roomCamera.transform.position = new Vector3(focus.x, focus.y, -10);
-            valley.transform.position = new Vector3(focus.x * .88f, focus.y * .9f + .19f);
+            // Leave the broken dial a clear patch of sky to the left of the moving chains.
+            valley.transform.position = new Vector3(focus.x * .88f - .99f, focus.y * .9f + .19f);
             var bounds = valley.sprite.bounds.size;
-            valley.transform.localScale = Vector3.one * Mathf.Max((width + .58f) * 2 / bounds.x, (height + .42f) * 2 / bounds.y);
+            var scale = Mathf.Max((width + .58f) * 2 / bounds.x, (height + .42f) * 2 / bounds.y);
+            valley.transform.localScale = new Vector3(Mathf.Max(scale, (width + 1.6f) * 2 / bounds.x), scale, 1);
         }
     }
 }

@@ -1,0 +1,25 @@
+scene=Assets/SideScroll/Porch/MirrorPorch.unity bootFirst=True orthographic=True sprites=16 boxes2D=4 kinematic2D=2
+missingComponents=0 nonSpriteRenderers=0 physics3D=0 models=0 templeDependencies=0
+tap50=0.7903 full250=2.6014 held3000=2.6014 movingFull=2.6014
+free=6.6000 charging=6.6000 units/s
+firstReverseStep=-0.0550 stopStep=0.0000
+sameTickTap=True extraAirJump=False
+beforeLanding=50.0ms jumped=True
+beforeLanding=150.0ms jumped=False
+afterEdge=66.7ms jumped=True
+afterEdge=125.0ms jumped=False
+release=0.200s ride=536/576 right=423/576
+release=0.225s ride=576/576 right=576/576
+release=0.250s ride=576/576 right=576/576
+release=0.275s ride=576/576 right=576/576
+release=0.300s ride=576/576 right=576/576
+release=0.325s ride=576/576 right=576/576
+release=0.350s ride=576/576 right=576/576
+release=0.375s ride=576/576 right=576/576
+release=0.400s ride=576/576 right=576/576
+release=0.425s ride=576/576 right=576/576
+release=0.450s ride=510/576 right=510/576
+release=0.475s ride=433/576 right=433/576
+release=0.500s ride=388/576 right=388/576
+rideSteps=5760 maxSlip=0.00000006 maxGap=0.00000000
+heldJumpClearedOnRetry=True

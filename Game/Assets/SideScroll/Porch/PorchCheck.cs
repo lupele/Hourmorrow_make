@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -21,7 +22,8 @@ namespace Hourmorrow.Porch
         int turns, sign;
         float previousDish;
         Transform platform;
-        bool observe;
+        bool observe, film, checkedScene;
+        float reverseX, reverseDistance, heroRatio;
 
         static bool Arg(string flag) => Array.IndexOf(Environment.GetCommandLineArgs(), flag) >= 0;
 
@@ -42,17 +44,23 @@ namespace Hourmorrow.Porch
             platform = room.dish.transform.Find("Dish");
             start = Time.realtimeSinceStartupAsDouble;
             observe = Arg("--observe");
+            film = !observe && !Application.isBatchMode && Arg("--porch-film");
             if (!observe)
             {
                 pad = InputSystem.AddDevice<Keyboard>();
                 pad.MakeCurrent();
                 output = Path.GetFullPath(Path.Combine(Application.dataPath, "../Checks"));
                 Directory.CreateDirectory(output);
-                hz = Arg("--hz30") ? 30 : Arg("--hz120") ? 120 : Arg("--hz144") ? 144 : 60;
+                if (film)
+                {
+                    output = Path.Combine(output, "Frames-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"));
+                    Directory.CreateDirectory(output);
+                }
+                hz = film || Arg("--hz30") ? 30 : Arg("--hz120") ? 120 : Arg("--hz144") ? 144 : 60;
                 Time.captureFramerate = hz;
             }
             QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = observe ? 60 : -1;
+            Application.targetFrameRate = film ? 30 : observe ? 60 : 240;
             Debug.Log($"[Check] {Application.version} {SystemInfo.operatingSystem} {SystemInfo.graphicsDeviceName} {Screen.width}x{Screen.height} simulatedHz={hz}");
         }
 
@@ -66,6 +74,11 @@ namespace Hourmorrow.Porch
             if (room.Motor == null) return;
             try
             {
+                if (!checkedScene)
+                {
+                    CheckScene();
+                    checkedScene = true;
+                }
                 if (observe)
                 {
                     frame++;
@@ -73,7 +86,12 @@ namespace Hourmorrow.Porch
                     if (observation.Sample()) End(true, "T08 observation");
                     return;
                 }
-                Require(Time.realtimeSinceStartupAsDouble - start < 75, "timeout");
+                Require(Time.realtimeSinceStartupAsDouble - start < (film ? 180 : 75), "timeout");
+                if (film)
+                {
+                    CaptureCrossing();
+                    return;
+                }
                 previous = now;
                 // Markers are in 60ths. Extend the first ride by ten seconds.
                 var time = ++frame * 60f / hz;
@@ -91,6 +109,40 @@ namespace Hourmorrow.Porch
             if (!ok) throw new InvalidOperationException(message);
         }
 
+        void CheckScene()
+        {
+            var all = gameObject.scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Component>(true)).ToArray();
+            var drawn = all.OfType<Renderer>().ToArray();
+            Require(all.All(c => c != null) && drawn.All(r => r is SpriteRenderer sprite && sprite.sprite), "invalid runtime art");
+            Require(!all.Any(c => c is Collider || c is Rigidbody || c is Light || c is ParticleSystem || c is MeshFilter), "3D component");
+            var cam = room.view.roomCamera;
+            int boxes = all.OfType<Collider2D>().Count();
+            Require(boxes == 4 && all.OfType<Camera>().Single() == cam && cam.orthographic, "room structure");
+            float top = room.view.hood.GetComponent<SpriteRenderer>().bounds.max.y;
+            heroRatio = (top - room.Motor.Feet.y) / (2 * cam.orthographicSize);
+            Require(heroRatio > .12f && heroRatio < .16f, "hero scale");
+            Debug.Log($"[QA] orthographic=True sprites={drawn.Length} boxes2D={boxes} physics3D=0 heroRatio={heroRatio:F4} viewport={cam.pixelRect}");
+        }
+
+        // Optional real player footage. Only this game's rendered frames are written.
+        void CaptureCrossing()
+        {
+            if (++frame > 435)
+            {
+                Require(room.Motor.Arrived && room.Motor.StandingOn == Support.Right && room.Attempts == 2, "film ending");
+                End(true, "435 frames, fall and crossing");
+                return;
+            }
+            Snap(frame.ToString("D4"));
+            now = frame;
+            if (frame == 136) Require(room.Attempts == 2 && room.Motor.StandingOn == Support.Left, "film retry");
+            if (frame == 238) Require(room.Motor.StandingOn == Support.Dish, "film ride");
+            var state = new KeyboardState();
+            if (During(66,68) || During(151,174) || During(305,325)) state.Set(Key.Space, true);
+            if (During(99,135) || During(165,198) || During(325,355)) state.Set(Key.D, true);
+            InputSystem.QueueStateEvent(pad, state);
+        }
+
         void QueueKeys()
         {
             bool right = During(36,104) || During(147,201) || During(220,300) ||
@@ -104,6 +156,7 @@ namespace Hourmorrow.Porch
             if (During(752,770)) state.Set(Key.RightArrow, true);
             if (jump) state.Set(Key.Space, true);
             if (At(216) || At(490) || At(672) || At(742)) state.Set(Key.R, true);
+            if (At(776)) InputSystem.QueueStateEvent(pad, new KeyboardState(Key.Space));
             InputSystem.QueueStateEvent(pad, state);
         }
 
@@ -124,6 +177,8 @@ namespace Hourmorrow.Porch
             if (At(518)) Snap("tap");
             if (At(631)) Snap("high");
             if (At(716)) Snap("reverse");
+            if (At(708)) reverseX = feet.x;
+            if (At(724)) reverseDistance = reverseX - feet.x;
 
             if (At(16) || At(50) || At(108) || At(208) || At(268) || At(305) || At(396) || At(482))
                 Debug.Log($"[Sample] marker={now:F1} p={feet:F3} on={m.StandingOn} charge={m.Charge:F3} dish=({d.center.x:F3}, {d.max.y:F3}) try={room.Attempts}");
@@ -157,6 +212,12 @@ namespace Hourmorrow.Porch
             if (During(240,287)) lowestFeet = Mathf.Min(lowestFeet, cam.WorldToViewportPoint(feet).y);
             if (During(288,312))
                 Require(room.Attempts==3 && m.StandingOn==Support.Left && !m.Arrived && m.Charge==0 && Mathf.Abs(feet.x+6.9f)<.01f, "stale input");
+            if (At(294))
+            {
+                Require(room.WaitingForRelease, "missing release hint");
+                Snap("held");
+            }
+            if (At(305)) Require(!room.WaitingForRelease, "release hint stuck");
             if (At(396)) Require(m.StandingOn == Support.Dish, "dish after retry");
             if (At(482)) Require(m.Arrived && m.StandingOn==Support.Right, "arrival after retry");
             if (During(500,540)) low = Mathf.Max(low, feet.y);
@@ -170,8 +231,11 @@ namespace Hourmorrow.Porch
             if (previous >= 724 && previous < 740) Require(Mathf.Abs(feet.x-oldX)<.00001f, "air braking");
             oldX = feet.x;
             if (At(770)) freeSpeed = (feet.x - runStart)/.3f;
-            if (At(778))
+            if (At(782))
             {
+                Require(reverseDistance > 1.55f, "slow reversal");
+                Require(m.StandingOn == Support.Air && m.VerticalSpeed > 0 && feet.y > .3f, "same-update tap");
+                Debug.Log($"[T01] reverseDistance={reverseDistance:F4} sameUpdateTap=True");
                 Debug.Log($"[T01] tap={low:F4} stand={high:F4} run={movingHigh:F4} speed={freeSpeed:F4} chargeSpeed={speed:F4}");
                 Debug.Log($"[T01] turns={turns} slip={slip:F8} gap={gap:F8} visualGap={drawnGap:F6} landingMargin={minimumMargin:F3} fallMargin={lowestFeet:F3}");
                 Require(low>.73f && low<.9f && high>2.55f && Mathf.Abs(high-movingHigh)<.01f, "heights");

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -65,6 +66,7 @@ namespace Hourmorrow.Porch.Editor
             Require(!EditorApplication.isPlaying && scene.path == Boot.Porch, "Open MirrorPorch in Edit mode");
             var room = UnityEngine.Object.FindAnyObjectByType<PorchRoom>();
             var result = new List<string>();
+            CheckRoom(scene, room, result);
             var tap = new Trial(room);
             tap.Hold(6);
             var low = tap.Leap(0);
@@ -99,6 +101,37 @@ namespace Hourmorrow.Porch.Editor
             turn.Key();
             Require(Mathf.Abs(turn.motor.Feet.x - before)<.00001f, "braking");
             result.Add($"firstReverseStep={delta:F4} stopStep={turn.motor.Feet.x - before:F4}");
+
+            var quick = new Trial(room);
+            quick.Key(down: true, up: true);
+            Require(quick.motor.VerticalSpeed > 0 && quick.motor.StandingOn == Support.Air, "same-tick tap");
+            float previousSpeed = quick.motor.VerticalSpeed;
+            quick.Key(down: true, up: true);
+            Require(quick.motor.VerticalSpeed < previousSpeed && quick.motor.Charge == 0, "extra jump in air");
+            result.Add("sameTickTap=True extraAirJump=False");
+
+            // A descending tap can survive the last few ticks, never a whole fall.
+            foreach (int beforeLanding in new[] { 6, 18 })
+            {
+                var buffered = new Trial(room);
+                buffered.Key(down: true, up: true);
+                int landingTick = 1;
+                while (buffered.motor.StandingOn == Support.Air && landingTick < 120)
+                {
+                    buffered.Key();
+                    ++landingTick;
+                }
+                Require(buffered.motor.StandingOn == Support.Left, "tap landing");
+                buffered = new Trial(room);
+                for (int i = 1; i <= landingTick + 1; i++)
+                {
+                    bool tapNow = i == 1 || i == landingTick - beforeLanding;
+                    buffered.Key(down: tapNow, up: tapNow);
+                }
+                bool jumped = buffered.motor.VerticalSpeed > 0;
+                Require(jumped == (beforeLanding == 6), "pre-landing tap");
+                result.Add($"beforeLanding={beforeLanding * PorchMotor.StepTime * 1000:F1}ms jumped={jumped}");
+            }
 
             foreach (int delay in new[] { 8, 15 })
             {
@@ -145,7 +178,42 @@ namespace Hourmorrow.Porch.Editor
             }
             Require(slip < .00001f && gap < .00001f, "foot drift");
             result.Add($"rideSteps={phases*10} maxSlip={slip:F8} maxGap={gap:F8}");
+            rider.Key(1, down: true);
+            rider.motor.Reset();
+            rider.Key(up: true);
+            Require(rider.motor.Feet == new Vector2(start, room.left.bounds.max.y) &&
+                    rider.motor.Charge == 0 && rider.motor.VerticalSpeed == 0 &&
+                    rider.motor.StandingOn == Support.Left && !rider.motor.Arrived, "release after retry");
+            result.Add("heldJumpClearedOnRetry=True");
             return string.Join("\n", result);
+        }
+
+        static void CheckRoom(Scene scene, PorchRoom room, List<string> report)
+        {
+            var components = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Component>(true)).ToArray();
+            Require(components.All(c => c != null), "missing component");
+            var renderers = components.OfType<Renderer>().ToArray();
+            Require(renderers.All(r => r is SpriteRenderer sprite && sprite.sprite), "non-sprite or missing sprite");
+            Require(!components.Any(c => c is Collider || c is Rigidbody || c is MeshFilter || c is Light ||
+                                          c is Joint || c is ParticleSystem || c is CharacterController || c is Terrain),
+                "3D object in side-scrolling room");
+            var boxes = components.OfType<Collider2D>().ToArray();
+            var bodies = components.OfType<Rigidbody2D>().ToArray();
+            Require(boxes.Length == 4 && new[] { room.hero, room.left, room.right, room.dish }.All(b => boxes.Contains(b)),
+                "ground, plate, player or decorative chains");
+            Require(bodies.Length == 2 && bodies.All(b => b.bodyType == RigidbodyType2D.Kinematic), "kinematic bodies");
+            Require(components.OfType<Camera>().Single() == room.view.roomCamera && room.view.roomCamera.orthographic,
+                "room camera");
+            var paths = AssetDatabase.GetDependencies(scene.path, true);
+            Require(!paths.Any(p => p.StartsWith("Assets/Temple/", StringComparison.OrdinalIgnoreCase) ||
+                    AssetImporter.GetAtPath(p) is ModelImporter), "temple or model dependency");
+            var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
+            Require(scenes.FirstOrDefault() == Boot.Entry && scenes.Contains(Boot.Porch), "boot registration");
+            var art = room.view.autumn;
+            Require(art && art.leaves.Length > 0 && art.leaves.All(l => l) && art.star && art.shrub && art.bough &&
+                    room.view.captions && room.view.captions.wash, "unassigned room art");
+            report.Add($"scene={scene.path} bootFirst=True orthographic=True sprites={renderers.Length} boxes2D={boxes.Length} kinematic2D={bodies.Length}");
+            report.Add("missingComponents=0 nonSpriteRenderers=0 physics3D=0 models=0 templeDependencies=0");
         }
     }
 }
