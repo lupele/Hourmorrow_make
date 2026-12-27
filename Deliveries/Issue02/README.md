@@ -14,7 +14,13 @@
 
 前两版保留几何占位画面供对照。第三版使用独立的水彩场景与角色精灵。以上均为制作阶段的试玩版，版本号与设计稿的版本号分别管理。
 
-0.3.0 已在带中文和空格的路径中重新解压。203 个文件与打包前逐个比对一致，解压版从 Boot 进入，按 1366×768 重跑过岸和重试通过。[解压复测记录](03/unpacked.txt)　·　[ZIP 与短片的 SHA-256](03/SHA256SUMS.txt)
+0.3.0 已在带中文和空格的路径中重新解压。203 个文件与打包前逐个比对一致，解压版从 Boot 进入，按 1366×768 重跑过岸和重试通过。[解压复测记录](03/unpacked.txt)　·　[试玩包、工程与短片的 SHA-256](03/SHA256SUMS.txt)
+
+## 单独下载 Unity 工程
+
+[可编辑工程 ZIP，约 30 MB](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.3.0/Hourmorrow-0.3.0-Unity.zip) 取自 [0.3.0 的提交](https://github.com/lupele/Hourmorrow_make/commit/0195f8bb6e11c75f08624ae57223e50fb1b23a8c)，包含 Game 工程和本工单的交付记录。解压到独立目录，在 Unity Hub 中添加其中的 `Game` 文件夹，使用 **6000.7.1f1**，打开 `Assets/Boot/Boot.unity` 后按 ▶。直接试玩请选页面顶部的 Windows 包。
+
+已用这份 ZIP 在没有旧 Library 缓存的目录里从头导入。场景检查和运动重放与[原实测](03/motion.txt)一致，Windows 构建通过。在尚未注册神殿的版本中，带 `--temple` 启动会进入门廊，再次完成了过岸、跌落和重试。[独立构建复测记录](03/source-build.txt)
 
 ## 键盘
 
