@@ -26,13 +26,13 @@ namespace Hourmorrow.Porch
 
         void Awake()
         {
-            branch = Illustration(bough, 20);
-            thicket = Illustration(shrub, 21);
-            glint = Illustration(star, 16);
+            branch = Illustration(bough, 40);
+            thicket = Illustration(shrub, 41);
+            glint = Illustration(star, 32);
             for (int i = 0; i < drifting.Length; ++i)
-                drifting[i] = Illustration(leaves[i % leaves.Length], i % 4 == 1 ? 6 : -6);
+                drifting[i] = Illustration(leaves[i % leaves.Length], i % 4 == 1 ? 36 : -6);
             for (int i = 0; i < sparks.Length; ++i)
-                sparks[i] = Illustration(star, 15);
+                sparks[i] = Illustration(star, 31);
         }
 
         static void Place(SpriteRenderer image, float x, float y, float width, float degrees, float opacity = 1)
@@ -43,9 +43,8 @@ namespace Hourmorrow.Porch
             image.color = new Color(1, 1, 1, opacity);
         }
 
-        public void Draw(PorchView view, PorchMotor motor, bool landed, bool reached, bool snap)
+        public void Draw(PorchView view, PorchMotor motor, bool landed, bool reached, bool snap, float t)
         {
-            var t = Time.time;
             var cam = view.roomCamera;
             var eye = cam.transform.position;
             var h = cam.orthographicSize;
@@ -88,7 +87,7 @@ namespace Hourmorrow.Porch
             if (full)
             {
                 var pulse = Mathf.Max(0, 1 - (t - fullAt) * 5);
-                var pos = view.glow.transform.position;
+                var pos = view.actor.glow.transform.position;
                 Place(glint, pos.x, pos.y, .19f + pulse * .21f + .03f * Mathf.Sin(t * 8), 10 * Mathf.Sin(t * 4));
             }
 

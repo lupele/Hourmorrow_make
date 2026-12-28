@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d6bb47f1d648b4c8e182881598aab0, type: 3}
+  m_Name: KeeperSheet
+  m_EditorClassIdentifier: Assembly-CSharp::Hourmorrow.Porch.KeeperSheet
+  hoods:
+  - {fileID: 832290118, guid: c797e8550adb728409b55926ad7e4e36, type: 3}
+  - {fileID: 1196867195, guid: c797e8550adb728409b55926ad7e4e36, type: 3}
+  - {fileID: 1790262534, guid: c797e8550adb728409b55926ad7e4e36, type: 3}
+  - {fileID: 2116294060, guid: c797e8550adb728409b55926ad7e4e36, type: 3}
+  - {fileID: -1052468266, guid: c797e8550adb728409b55926ad7e4e36, type: 3}
+  - {fileID: 973301640, guid: c797e8550adb728409b55926ad7e4e36, type: 3}
+  mantles:
+  - {fileID: 1306691367, guid: 70253d3b57d067c4fa63adce1401c6e6, type: 3}
+  - {fileID: -496081291, guid: 70253d3b57d067c4fa63adce1401c6e6, type: 3}
+  - {fileID: 373942733, guid: 70253d3b57d067c4fa63adce1401c6e6, type: 3}
+  - {fileID: -222510396, guid: 70253d3b57d067c4fa63adce1401c6e6, type: 3}
+  - {fileID: -129544125, guid: 70253d3b57d067c4fa63adce1401c6e6, type: 3}
+  - {fileID: 1631061993, guid: 70253d3b57d067c4fa63adce1401c6e6, type: 3}
+  - {fileID: -1455501426, guid: 70253d3b57d067c4fa63adce1401c6e6, type: 3}
+  - {fileID: -1072063567, guid: 70253d3b57d067c4fa63adce1401c6e6, type: 3}
+  - {fileID: 595935357, guid: 70253d3b57d067c4fa63adce1401c6e6, type: 3}
+  hems:
+  - {fileID: -957782937, guid: 0302866bad7adc045be137ab65d6d5ab, type: 3}
+  - {fileID: -101271774, guid: 0302866bad7adc045be137ab65d6d5ab, type: 3}
+  - {fileID: -934376547, guid: 0302866bad7adc045be137ab65d6d5ab, type: 3}
+  - {fileID: -1001202990, guid: 0302866bad7adc045be137ab65d6d5ab, type: 3}
+  calf: {fileID: 742884394, guid: a2884df53ec08af45bd090bc5510105d, type: 3}
+  sideShoe: {fileID: -1805350017, guid: a2884df53ec08af45bd090bc5510105d, type: 3}
+  frontShoe: {fileID: 1531583079, guid: a2884df53ec08af45bd090bc5510105d, type: 3}
+  core: {fileID: -1258272072, guid: 08cf94e88c5ae5146837c016bbfc29d2, type: 3}
+  ring: {fileID: 1235002004, guid: 08cf94e88c5ae5146837c016bbfc29d2, type: 3}

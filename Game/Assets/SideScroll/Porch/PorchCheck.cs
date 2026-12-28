@@ -45,6 +45,7 @@ namespace Hourmorrow.Porch
             start = Time.realtimeSinceStartupAsDouble;
             observe = Arg("--observe");
             ascent = !observe && Arg("--ascent-check");
+            footfalls = Arg("--foot-check");
             film = !observe && !Application.isBatchMode && Arg("--porch-film");
             climbFilm = film && Arg("--ascent-film");
             if (!observe)
@@ -96,6 +97,12 @@ namespace Hourmorrow.Porch
                     return;
                 }
                 previous = now;
+                if (footfalls)
+                {
+                    now = ++frame * 60f / hz;
+                    CheckFootfalls();
+                    return;
+                }
                 if (ascent)
                 {
                     now = ++frame * 60f / hz;
@@ -127,7 +134,7 @@ namespace Hourmorrow.Porch
             var cam = room.view.roomCamera;
             int boxes = all.OfType<Collider2D>().Count(c => c.isActiveAndEnabled);
             Require(boxes == (room.Motor.Climbing ? 5 : 4) && all.OfType<Camera>().Single() == cam && cam.orthographic, "room structure");
-            float top = room.view.hood.GetComponent<SpriteRenderer>().bounds.max.y;
+            float top = room.view.actor.hood.bounds.max.y;
             heroRatio = (top - room.Motor.Feet.y) / (2 * cam.orthographicSize);
             Require(heroRatio > .12f && heroRatio < .16f, "hero scale");
             Debug.Log($"[QA] orthographic=True sprites={drawn.Length} boxes2D={boxes} physics3D=0 heroRatio={heroRatio:F4} viewport={cam.pixelRect}");
@@ -215,7 +222,7 @@ namespace Hourmorrow.Porch
                 slip = Mathf.Max(slip, Mathf.Abs(feet.x - d.center.x - offset));
                 gap = Mathf.Max(gap, Mathf.Abs(feet.y - d.max.y));
                 // Sprite pivot sits on the grass. Bounds include the two decorative eyes above it.
-                drawnGap = Mathf.Max(drawnGap, Mathf.Abs(room.view.pose.position.y - platform.position.y));
+                drawnGap = Mathf.Max(drawnGap, Mathf.Abs(room.view.actor.Foot.y - platform.position.y));
             }
             if (At(208)) Require(m.Arrived && m.StandingOn==Support.Right, "arrival");
             if (During(240,287)) lowestFeet = Mathf.Min(lowestFeet, cam.WorldToViewportPoint(feet).y);

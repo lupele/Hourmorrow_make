@@ -43,14 +43,14 @@ namespace Hourmorrow.Porch
                 Require(!m.CanDouble && m.DoubleCount == 1 && m.VerticalSpeed > 0, "second jump");
                 var echo = room.view.transform.Find("Borrowed light");
                 Require(echo && echo.gameObject.activeInHierarchy && echo.position.y < m.EchoOrigin.y &&
-                    !echo.GetComponentInChildren<Collider2D>() && !room.view.ring.gameObject.activeSelf, "falling echo");
+                    !echo.GetComponentInChildren<Collider2D>() && !room.view.actor.ring.gameObject.activeSelf, "falling echo");
                 Snap("echo");
             }
             if (At(118))
             {
                 Require(m.StandingOn == Support.Terrace && m.CanDouble, "terrace");
                 Require(!room.view.transform.Find("Borrowed light").gameObject.activeSelf &&
-                    room.view.ring.gameObject.activeSelf, "echo lifetime");
+                    room.view.actor.ring.gameObject.activeSelf, "echo lifetime");
                 Snap("terrace");
             }
             if (At(192)) Require(m.OnVine && !m.CanDouble, "touch should not refill");

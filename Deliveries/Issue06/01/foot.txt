@@ -1,0 +1,5 @@
+[Check] 0.5.0-preview.1 Windows 11  (10.0.26300) NVIDIA GeForce RTX 4060 Laptop GPU 1280x720 simulatedHz=60
+[QA] orthographic=True sprites=72 boxes2D=4 physics3D=0 heroRatio=0.1515 viewport=(x:0.00, y:0.00, width:1280.00, height:720.00)
+[T05] samples=287 dishSamples=121 drift=0.0000005 verticalGap=0.0000002 body=(0.430, 1.640) offset=(0.000, 0.820)
+[T05] hoods=0x3F cloaks=0x1FF hems=0xF turn=True running=True landing=True echo=True pauseTick=288
+[Check] PASS T05 short cloak, contact, inspection and echo on frame 547 in 2.87s

@@ -1,0 +1,387 @@
+fileFormatVersion: 2
+guid: a2884df53ec08af45bd090bc5510105d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3868392539968532066
+    second: Gait_0
+  - first:
+      213: 353301739196589286
+    second: Gait_1
+  - first:
+      213: -6213846897066128633
+    second: Gait_2
+  - first:
+      213: -444411736493317615
+    second: Gait_3
+  - first:
+      213: 3623978467465783209
+    second: Gait_4
+  - first:
+      213: 2819236289112399146
+    second: Gait_5
+  - first:
+      213: -6687168911438007769
+    second: Gait_6
+  - first:
+      213: 449335094627403616
+    second: Gait_7
+  - first:
+      213: -6972625424807229212
+    second: Gait_8
+  - first:
+      213: -3470360875970560729
+    second: Gait_9
+  - first:
+      213: 9013125097877894244
+    second: Gait_10
+  - first:
+      213: -3182073228180532045
+    second: Gait_11
+  - first:
+      213: -6719733248365006405
+    second: Gait_12
+  - first:
+      213: -1684332641147195476
+    second: Gait_13
+  - first:
+      213: -6545025910561709417
+    second: Gait_14
+  - first:
+      213: -7125857690832784621
+    second: Gait_15
+  - first:
+      213: 3268195583326214378
+    second: Gait_16
+  - first:
+      213: -5585468419348569831
+    second: Gait_17
+  - first:
+      213: 7547928724242706113
+    second: Gait_18
+  - first:
+      213: 480019189956975052
+    second: Gait_19
+  - first:
+      213: 393355110427668997
+    second: Gait_20
+  - first:
+      213: -8096829777068380061
+    second: Gait_21
+  - first:
+      213: -1389761435785187206
+    second: Gait_22
+  - first:
+      213: -6588516972098500688
+    second: Gait_23
+  - first:
+      213: 6597789034763420860
+    second: Gait_24
+  - first:
+      213: -6852332858606030082
+    second: Gait_25
+  - first:
+      213: -3759195793181905223
+    second: Gait_26
+  - first:
+      213: -3730752617814675800
+    second: Gait_27
+  - first:
+      213: 4788770462948210277
+    second: Gait_28
+  - first:
+      213: -1684207578704661260
+    second: Gait_29
+  - first:
+      213: -4038640983811636394
+    second: Gait_30
+  - first:
+      213: -7622779240560610008
+    second: Gait_31
+  - first:
+      213: -4011617451036188466
+    second: Gait_32
+  - first:
+      213: -8099215530414476301
+    second: Gait_33
+  - first:
+      213: 6733714598998116851
+    second: Gait_34
+  - first:
+      213: 7778412746021176232
+    second: Gait_35
+  - first:
+      213: 4768081597447446682
+    second: Gait_36
+  - first:
+      213: -1284553611726654848
+    second: Gait_37
+  - first:
+      213: 7261861763621596972
+    second: Gait_38
+  - first:
+      213: 3272561921635664014
+    second: Gait_39
+  - first:
+      213: 4552295766026109879
+    second: Gait_40
+  - first:
+      213: 4579359961510663987
+    second: Gait_41
+  - first:
+      213: -1917342609340615095
+    second: Gait_42
+  - first:
+      213: 3918107399729996096
+    second: Gait_43
+  - first:
+      213: -3496465317135509059
+    second: Gait_44
+  - first:
+      213: 5722615482171476149
+    second: Gait_45
+  - first:
+      213: -3733903668558644967
+    second: Gait_46
+  - first:
+      213: -3159627480003157004
+    second: Gait_47
+  - first:
+      213: -817279662580196507
+    second: Gait_48
+  - first:
+      213: -437024522081518053
+    second: Gait_49
+  - first:
+      213: -6029475925012038136
+    second: Gait_50
+  - first:
+      213: 6788401515448183171
+    second: Gait_51
+  - first:
+      213: -3229043182810414116
+    second: Gait_52
+  - first:
+      213: 4923277945461560697
+    second: Gait_53
+  - first:
+      213: 1374722153565646072
+    second: Gait_54
+  - first:
+      213: 2931232040481785377
+    second: Gait_55
+  - first:
+      213: 1520871391077987257
+    second: Gait_56
+  - first:
+      213: -2693701983222497157
+    second: Gait_57
+  - first:
+      213: 3822774557260206591
+    second: Gait_58
+  - first:
+      213: -6112800729502074527
+    second: Gait_59
+  - first:
+      213: -7924104873313122809
+    second: Gait_60
+  - first:
+      213: 4569980409574985005
+    second: Gait_61
+  - first:
+      213: 3533098744452493705
+    second: Gait_62
+  - first:
+      213: 2646079461937070623
+    second: Gait_63
+  - first:
+      213: -2735657835394827934
+    second: Gait_64
+  - first:
+      213: 4597443806442008696
+    second: Gait_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.53
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Calf
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 632
+        width: 167
+        height: 590
+      alignment: 9
+      pivot: {x: 0.497006, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f51bd80babd677428a757996ca197f1
+      internalID: 742884394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Side shoe
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 159
+        width: 427
+        height: 245
+      alignment: 9
+      pivot: {x: 0.26229507, y: 0.09795918}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c937266a3be594140a776ab98ad0061c
+      internalID: -1805350017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front shoe
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 160
+        width: 220
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5, y: 0.08203125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf4ced699f70e03499462e47c4952560
+      internalID: 1531583079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4829b19b2a311db45b1429187d9128db
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Calf: 742884394
+      Front shoe: 1531583079
+      Side shoe: -1805350017
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

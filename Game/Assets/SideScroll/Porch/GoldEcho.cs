@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Hourmorrow.Porch
 {
-    // Five still drawings, no body, input, playback or collision.
+    // Only the ink layers are copied. No body, input, playback or collision.
     sealed class GoldEcho
     {
         static readonly int Age = Shader.PropertyToID("_Age");
@@ -17,13 +17,11 @@ namespace Hourmorrow.Porch
         {
             root = new GameObject("Borrowed light").transform;
             root.SetParent(view.transform, false);
-            var parts = new[] { view.ring, view.bootA, view.bootB, view.cloak, view.hood };
-            source = new SpriteRenderer[parts.Length];
-            copies = new SpriteRenderer[parts.Length];
-            for (int i = 0; i < parts.Length; ++i)
+            source = view.actor.Ink;
+            copies = new SpriteRenderer[source.Length];
+            for (int i = 0; i < source.Length; ++i)
             {
-                source[i] = parts[i].GetComponent<SpriteRenderer>();
-                var copy = new GameObject(parts[i].name).AddComponent<SpriteRenderer>();
+                var copy = new GameObject(source[i].name).AddComponent<SpriteRenderer>();
                 copy.transform.SetParent(root, false);
                 copy.sharedMaterial = material;
                 copy.sprite = source[i].sprite;
@@ -33,7 +31,7 @@ namespace Hourmorrow.Porch
             root.gameObject.SetActive(false);
         }
 
-        public void Draw(PorchMotor motor, bool snap)
+        public void Draw(PorchMotor motor, bool snap, float dt)
         {
             if (snap)
             {
@@ -46,7 +44,6 @@ namespace Hourmorrow.Porch
                 seen = motor.DoubleCount;
                 time = 0;
                 origin = motor.EchoOrigin;
-                root.localScale = new Vector3(motor.Facing, 1, 1);
                 root.gameObject.SetActive(true);
                 for (int i = 0; i < copies.Length; i++)
                 {
@@ -57,7 +54,7 @@ namespace Hourmorrow.Porch
                 }
             }
             if (!root.gameObject.activeSelf) return;
-            time += Time.deltaTime;
+            time += dt;
             float t = Mathf.Clamp01(time / .42f);
             root.position = origin + Vector2.down * (.22f + .78f * t + 1.18f * t * t);
             block.SetFloat(Age, t);

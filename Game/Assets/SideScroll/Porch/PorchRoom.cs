@@ -15,6 +15,9 @@ namespace Hourmorrow.Porch
         public bool WaitingForRelease => controls.WaitingForRelease;
         public int Attempts { get; private set; }
         public long Steps { get; private set; }
+        public float Elapsed => (float)(Steps * PorchMotor.StepTime);
+        public bool Paused { get; private set; }
+        public bool CatchLanding { get; private set; }
 
         readonly PorchControls controls = new PorchControls();
         Rigidbody2D body, pan;
@@ -48,6 +51,32 @@ namespace Hourmorrow.Porch
             controls.Clear(Keyboard.current);
             remainder = 0;
             Attempts = 1;
+            ShowStart();
+        }
+
+        public Bounds Surface(Support support) => support switch
+        {
+            Support.Left => left.bounds,
+            Support.Dish => dish.bounds,
+            Support.Right => right.bounds,
+            Support.Terrace => route.terrace.bounds,
+            Support.Summit => route.summit.bounds,
+            _ => default
+        };
+
+        // Rigidbody2D.position updates the collider immediately. Its Transform may still show
+        // the previous fixed tick when the room draws between physics updates.
+        void PresentBodies()
+        {
+            body.transform.position = body.position;
+            if (!Motor.Climbing) pan.transform.position = pan.position;
+        }
+
+        void ShowStart()
+        {
+            PresentBodies();
+            Paused = CatchLanding = false;
+            view.actor.Tick(Motor, Surface(Motor.StandingOn), true);
             view.Draw(this, 0, true);
         }
 
@@ -67,19 +96,38 @@ namespace Hourmorrow.Porch
                 Enter(!Motor.Climbing);
                 return;
             }
-            route.Read(kb, Motor);
             if (kb != null && kb.rKey.wasPressedThisFrame)
             {
                 Retry();
                 return;
             }
 
+            if (kb != null && kb.pKey.wasPressedThisFrame)
+            {
+                Paused = !Paused;
+                CatchLanding = false;
+                remainder = 0;
+                if (!Paused) controls.Resume(kb, Motor);
+                return;
+            }
+            if (Paused)
+            {
+                if (kb == null || !kb.periodKey.wasPressedThisFrame) return;
+                controls.Resume(kb, Motor);
+            }
+            else
+            {
+                if (kb != null && kb.lKey.wasPressedThisFrame) CatchLanding = !CatchLanding;
+                route.Read(kb, Motor);
+            }
+            var before = Steps;
             controls.Read(kb);
-            remainder += Time.deltaTime;
+            remainder += Paused ? 2 * PorchMotor.StepTime : Time.deltaTime;
             while (remainder >= PorchMotor.StepTime)
             {
                 remainder -= PorchMotor.StepTime;
                 Steps++;
+                var air = Motor.StandingOn == Support.Air;
                 controls.PopJump(out var pressed, out var released);
                 if (Motor.Climbing) Motor.Tick(controls.Direction, pressed, released, default, 0);
                 else
@@ -95,9 +143,18 @@ namespace Hourmorrow.Porch
                     Retry();
                     return;
                 }
+                view.actor.Tick(Motor, Surface(Motor.StandingOn), false);
+                if (CatchLanding && air && Motor.StandingOn != Support.Air)
+                {
+                    CatchLanding = false;
+                    Paused = true;
+                    remainder = 0;
+                    break;
+                }
             }
             body.position = Motor.Feet;
-            view.Draw(this, controls.Direction, false);
+            PresentBodies();
+            view.Draw(this, controls.Direction, false, (float)((Steps - before) * PorchMotor.StepTime));
         }
 
         void Retry()
@@ -107,7 +164,7 @@ namespace Hourmorrow.Porch
             Motor.Reset();
             body.position = Motor.Feet;
             remainder = 0;
-            view.Draw(this, 0, true);
+            ShowStart();
         }
     }
 }

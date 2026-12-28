@@ -7,6 +7,7 @@ param(
     [ValidateSet(30,60,120,144)][int]$Hz = 60,
     [Parameter(ParameterSetName='Observe')][switch]$Observe,
     [Parameter(ParameterSetName='Ascent')][switch]$Ascent,
+    [Parameter(ParameterSetName='Footfalls')][switch]$Footfalls,
     [int]$Timeout = 90
 )
 $ErrorActionPreference = "Stop"
@@ -14,7 +15,7 @@ $playerPath = (Resolve-Path -LiteralPath $Player).Path
 $folder = Split-Path -Parent $playerPath
 $checks = Join-Path $folder "Checks"
 New-Item -ItemType Directory -Force -Path $checks | Out-Null
-$name = if ($Observe) { 'observe' } elseif ($Ascent) { "ascent-$Hz-$Width" } else { "route-$Hz-$Width" }
+$name = if ($Observe) { 'observe' } elseif ($Ascent) { "ascent-$Hz-$Width" } elseif ($Footfalls) { "foot-$Hz-$Width" } else { "route-$Hz-$Width" }
 $log = Join-Path $checks "$name.log"
 $arguments = @('--porch-check','-batchmode','-screen-fullscreen','0','-screen-width',$Width,'-screen-height',$Height,'-logFile',('"' + $log + '"'))
 if ($Observe) {
@@ -22,6 +23,7 @@ if ($Observe) {
     $Timeout = [math]::Max(260, $Timeout)
 } else {
     if ($Ascent) { $arguments += '--ascent-check' }
+    if ($Footfalls) { $arguments += '--foot-check' }
     $arguments += "--hz$Hz"
 }
 $process = Start-Process -FilePath $playerPath -WorkingDirectory $folder -ArgumentList $arguments -WindowStyle Hidden -PassThru

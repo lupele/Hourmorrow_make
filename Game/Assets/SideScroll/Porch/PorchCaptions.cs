@@ -7,6 +7,8 @@ namespace Hourmorrow.Porch
     public sealed class PorchCaptions : MonoBehaviour
     {
         public Texture2D wash;
+        PorchRoom source;
+        float clock;
         public Camera roomCamera;
         GUIStyle lettering;
         Font titleFont, readingFont;
@@ -18,15 +20,17 @@ namespace Hourmorrow.Porch
 
         public void Observe(PorchRoom room, bool reached, bool snap)
         {
+            source = room;
+            clock = room.Elapsed;
             var motor = room.Motor;
             climbing = motor.Climbing;
             falling = motor.Feet.y < -.08f;
             waiting = room.WaitingForRelease && motor.StandingOn == Support.Left;
             if (snap)
             {
-                lastEntry = Time.timeSinceLevelLoad;
+                lastEntry = clock;
                 arrivedAt = -10;
-                fadeAt = first ? 14 : Time.timeSinceLevelLoad + 4;
+                fadeAt = first ? 14 : clock + 4;
                 first = false;
             }
             if (climbing)
@@ -35,13 +39,13 @@ namespace Hourmorrow.Porch
                 hint = Time.time < route.NoticeUntil ? route.Notice : ClimbHint(motor);
                 if (!motor.Arrived) arrivedAt = -10;
             }
-            if (reached) arrivedAt = Time.timeSinceLevelLoad;
+            if (reached) arrivedAt = clock;
             if (!climbing && motor.StandingOn != Support.Left)
-                fadeAt = Mathf.Min(fadeAt, Time.timeSinceLevelLoad + .26f);
-            if (climbing) fadeAt = Time.timeSinceLevelLoad + 2;
+                fadeAt = Mathf.Min(fadeAt, clock + .26f);
+            if (climbing) fadeAt = clock + 2;
             if (!snap && Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
             {
-                bool visible = pinned || (!hidden && (waiting || Time.timeSinceLevelLoad < fadeAt));
+                bool visible = pinned || (!hidden && (waiting || clock < fadeAt));
                 pinned = !visible;
                 hidden = visible;
             }
@@ -67,14 +71,16 @@ namespace Hourmorrow.Porch
 
         void OnGUI()
         {
-            if (falling || Event.current.type != EventType.Repaint) return;
-            var t = Time.timeSinceLevelLoad;
+            if (source == null || Event.current.type != EventType.Repaint) return;
+            bool inspection = source.Paused || source.CatchLanding;
+            if (falling && !inspection) return;
+            var t = clock;
             var win = t - arrivedAt;
             var alpha = pinned ? 1 : hidden ? 0 : waiting ? 1 : Mathf.Clamp01((fadeAt - t) * 1.9f);
             var titleAlpha = hidden || (climbing && roomCamera.transform.position.y > 3.2f) ? 0 :
                 Mathf.Min(Mathf.Clamp01((4 - (t - lastEntry)) * 1.2f), alpha);
             bool success = win < 3.3f;
-            if (!success && alpha <= 0) return;
+            if (!inspection && !success && alpha <= 0) return;
             if (lettering == null)
             {
                 titleFont = Font.CreateDynamicFontFromOSFont(new[] { "KaiTi", "STKaiti", "SimSun", "Microsoft YaHei" }, 36);
@@ -105,6 +111,53 @@ namespace Hourmorrow.Porch
                 GUI.color = original;
             }
 
+            if (inspection)
+            {
+                if (source.Paused)
+                {
+                    var actor = source.view.actor;
+                    bool grounded = actor.Gait.Grounded;
+                    string contact = source.Motor.StandingOn switch
+                    {
+                        Support.Left => "脚底接触左岸",
+                        Support.Right => "脚底接触右岸",
+                        Support.Dish => "脚底接触移动吊盘",
+                        Support.Terrace => "脚底接触白花平台",
+                        Support.Summit => "脚底接触钟台",
+                        _ => source.Motor.Sliding ? "贴墙滑行" : "腾空"
+                    };
+                    if (grounded)
+                    {
+                        var foot = roomCamera.WorldToScreenPoint(actor.Foot);
+                        var px = foot.x;
+                        var py = Screen.height - foot.y;
+                        // Keep the painted sole visible. The split rule is exactly at the contact plane.
+                        void Line(float dx, float dy, float w, float h, Color c)
+                        {
+                            GUI.color = c;
+                            GUI.DrawTexture(new Rect(px + dx * s, py + dy * s, w * s, h * s), Texture2D.whiteTexture);
+                        }
+                        Line(-24, -.6f, 17, 3, ink);
+                        Line(7, -.6f, 17, 3, ink);
+                        Line(-23, 0, 15, 1.5f, gold);
+                        Line(8, 0, 15, 1.5f, gold);
+                        Line(-2, 4, 4, 15, ink);
+                        Line(-1, 5, 2, 12, gold);
+                        GUI.color = original;
+                    }
+                    float y = roomCamera.WorldToViewportPoint(actor.Foot).y < .29f ? viewport.height / s - 54 : 56;
+                    Brush(640, y, 105, 1);
+                    Text("已暂停  ·  " + contact, 0, y + 12, 19, cream, 1);
+                    Text("句点键  逐帧      P  继续      R  重试", 0, y - 13, 15, gold, 1);
+                }
+                else
+                {
+                    Brush(594, 51, 78, 1);
+                    Text("下次落地将暂停     L  取消", 0, 51, 17, cream, 1);
+                }
+                return;
+            }
+
             if (success)
             {
                 var a = Mathf.Clamp01((3.3f - win) * 2);
@@ -123,7 +176,7 @@ namespace Hourmorrow.Porch
             if (titleAlpha > 0)
             {
                 if (!climbing) Text("镜 影 门 廊", 0, 138, 32, ink, titleAlpha, true);
-                if (!climbing) Text("Tab  前往高台练习", 0, 109, 15, ink, titleAlpha);
+                if (!climbing) Text("Tab  高台练习     P  暂停     L  落地停", 0, 109, 15, ink, titleAlpha);
             }
             if (climbing)
             {

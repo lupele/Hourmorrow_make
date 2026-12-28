@@ -39,6 +39,16 @@ namespace Hourmorrow.Porch
             pressed = released = false;
         }
 
+        public void Resume(Keyboard kb, PorchMotor motor)
+        {
+            // Ignore an input begun while stopped. Releasing a charge in inspection cannot fire it.
+            int buttons = Buttons(kb);
+            if ((buttons & Jump) == 0 && (held & Jump) != 0) motor.CancelJump();
+            ignored = (ignored & buttons) | (buttons & Jump & ~held);
+            held &= buttons;
+            pressed = released = false;
+        }
+
         public void Clear(Keyboard kb)
         {
             ignored = Buttons(kb);

@@ -1,0 +1,513 @@
+fileFormatVersion: 2
+guid: c797e8550adb728409b55926ad7e4e36
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4771559695489150939
+    second: Hoods_0
+  - first:
+      213: -275710096061014756
+    second: Hoods_1
+  - first:
+      213: -7759833545300831173
+    second: Hoods_2
+  - first:
+      213: -2636562603696491407
+    second: Hoods_3
+  - first:
+      213: -3957963371988206481
+    second: Hoods_4
+  - first:
+      213: -5524517153480881675
+    second: Hoods_5
+  - first:
+      213: 2040112612769900748
+    second: Hoods_6
+  - first:
+      213: -2609598465973120363
+    second: Hoods_7
+  - first:
+      213: 4703604016229473335
+    second: Hoods_8
+  - first:
+      213: 5975673055792033722
+    second: Hoods_9
+  - first:
+      213: 3519618175603056851
+    second: Hoods_10
+  - first:
+      213: -8796390169175326569
+    second: Hoods_11
+  - first:
+      213: -6238658115631917409
+    second: Hoods_12
+  - first:
+      213: -1170413235521425360
+    second: Hoods_13
+  - first:
+      213: 9148727205067351091
+    second: Hoods_14
+  - first:
+      213: 7929683893455386352
+    second: Hoods_15
+  - first:
+      213: 8556959255729908403
+    second: Hoods_16
+  - first:
+      213: -6004940645933660847
+    second: Hoods_17
+  - first:
+      213: 5255296679857694182
+    second: Hoods_18
+  - first:
+      213: 6444841739105988614
+    second: Hoods_19
+  - first:
+      213: 3129178936752518274
+    second: Hoods_20
+  - first:
+      213: 315996420776519027
+    second: Hoods_21
+  - first:
+      213: -6011138040938015219
+    second: Hoods_22
+  - first:
+      213: -7336632008555785654
+    second: Hoods_23
+  - first:
+      213: 7432710247463241240
+    second: Hoods_24
+  - first:
+      213: 898267044480207623
+    second: Hoods_25
+  - first:
+      213: 7985885275233292516
+    second: Hoods_26
+  - first:
+      213: 7612128866316373091
+    second: Hoods_27
+  - first:
+      213: -3320934633172182158
+    second: Hoods_28
+  - first:
+      213: 2070357432071403119
+    second: Hoods_29
+  - first:
+      213: -173467744417983233
+    second: Hoods_30
+  - first:
+      213: -7920900971061493998
+    second: Hoods_31
+  - first:
+      213: -289956736358024403
+    second: Hoods_32
+  - first:
+      213: -6380382167462191614
+    second: Hoods_33
+  - first:
+      213: -5812323201919677222
+    second: Hoods_34
+  - first:
+      213: 7576601601607886932
+    second: Hoods_35
+  - first:
+      213: -4023827088025171228
+    second: Hoods_36
+  - first:
+      213: 3377808240738393563
+    second: Hoods_37
+  - first:
+      213: 2040375910275350881
+    second: Hoods_38
+  - first:
+      213: -8840281200322252731
+    second: Hoods_39
+  - first:
+      213: 4389351760071709788
+    second: Hoods_40
+  - first:
+      213: 3250590457887027445
+    second: Hoods_41
+  - first:
+      213: 7361984552893048367
+    second: Hoods_42
+  - first:
+      213: 3683105497769354005
+    second: Hoods_43
+  - first:
+      213: -5195451321908717727
+    second: Hoods_44
+  - first:
+      213: 1570325887951549597
+    second: Hoods_45
+  - first:
+      213: 6406400055462648558
+    second: Hoods_46
+  - first:
+      213: 2936497799063979315
+    second: Hoods_47
+  - first:
+      213: 5548823465517082658
+    second: Hoods_48
+  - first:
+      213: -5918866339673512560
+    second: Hoods_49
+  - first:
+      213: -8265125711303073616
+    second: Hoods_50
+  - first:
+      213: 1224983945267163290
+    second: Hoods_51
+  - first:
+      213: -2788509495762652882
+    second: Hoods_52
+  - first:
+      213: -8071884781250518584
+    second: Hoods_53
+  - first:
+      213: 8139744235530727715
+    second: Hoods_54
+  - first:
+      213: -8154838309391693744
+    second: Hoods_55
+  - first:
+      213: 2681324761373173068
+    second: Hoods_56
+  - first:
+      213: 1567463589991483493
+    second: Hoods_57
+  - first:
+      213: 7003363107161438452
+    second: Hoods_58
+  - first:
+      213: -1540408094496668906
+    second: Hoods_59
+  - first:
+      213: -1595225729314409932
+    second: Hoods_60
+  - first:
+      213: 6221556894404187235
+    second: Hoods_61
+  - first:
+      213: -5320890167281539599
+    second: Hoods_62
+  - first:
+      213: 1731584480148635520
+    second: Hoods_63
+  - first:
+      213: -8820012526047281566
+    second: Hoods_64
+  - first:
+      213: -8982315892177847907
+    second: Hoods_65
+  - first:
+      213: -4177359591865090673
+    second: Hoods_66
+  - first:
+      213: 4058828198103783628
+    second: Hoods_67
+  - first:
+      213: -1196162506464035842
+    second: Hoods_68
+  - first:
+      213: -8400966728870569220
+    second: Hoods_69
+  - first:
+      213: 648660242053320919
+    second: Hoods_70
+  - first:
+      213: -5174691187815950076
+    second: Hoods_71
+  - first:
+      213: -5750630471773104299
+    second: Hoods_72
+  - first:
+      213: -6625320502733441907
+    second: Hoods_73
+  - first:
+      213: -1230883424565034846
+    second: Hoods_74
+  - first:
+      213: 2606778520216185600
+    second: Hoods_75
+  - first:
+      213: 2221284799241538437
+    second: Hoods_76
+  - first:
+      213: -5153061822357780871
+    second: Hoods_77
+  - first:
+      213: -7829058081446804947
+    second: Hoods_78
+  - first:
+      213: -7819305859717899035
+    second: Hoods_79
+  - first:
+      213: 3155187852798924709
+    second: Hoods_80
+  - first:
+      213: -436656999080262084
+    second: Hoods_81
+  - first:
+      213: 7149247863757662982
+    second: Hoods_82
+  - first:
+      213: 7939909867554613999
+    second: Hoods_83
+  - first:
+      213: 2135497409464924663
+    second: Hoods_84
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.53
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Watch
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 518
+        width: 434
+        height: 505
+      alignment: 9
+      pivot: {x: 0.6313364, y: 0.03168317}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b97040c2973dbc40828ef38c9902bba
+      internalID: 832290118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Front
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 514
+        width: 392
+        height: 510
+      alignment: 9
+      pivot: {x: 0.5153061, y: 0.03137255}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b86203c6b57f7c419114bcded98d056
+      internalID: 1196867195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Profile
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 515
+        width: 421
+        height: 509
+      alignment: 9
+      pivot: {x: 0.79334915, y: 0.03929273}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02b671e2e2ba43841981ab8ddf46fa8c
+      internalID: 1790262534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forward
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 33
+        width: 463
+        height: 403
+      alignment: 9
+      pivot: {x: 0.7019438, y: 0.0719603}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af21a4d361d70e54da37291898e88ce0
+      internalID: 2116294060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LookUp
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 53
+        width: 414
+        height: 460
+      alignment: 9
+      pivot: {x: 0.76086956, y: 0.052173913}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74458872ef76e1c4e92210ff5ed5b797
+      internalID: -1052468266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LookDown
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 29
+        width: 443
+        height: 439
+      alignment: 9
+      pivot: {x: 0.4604966, y: 0.06378132}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c64e6c5cc6678748b3c97d63a586b1a
+      internalID: 973301640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: da2753886d912d04e856a9ea8c8f527d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Forward: 2116294060
+      Front: 1196867195
+      LookDown: 973301640
+      LookUp: -1052468266
+      Profile: 1790262534
+      Watch: 832290118
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}
