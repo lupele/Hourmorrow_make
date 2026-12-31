@@ -1,0 +1,5 @@
+[Check] 0.5.0 Windows 11  (10.0.26300) NVIDIA GeForce RTX 4060 Laptop GPU 1024x768 simulatedHz=30
+[QA] orthographic=True sprites=77 boxes2D=4 physics3D=0 heroRatio=0.1383 viewport=(x:0.00, y:0.00, width:1024.00, height:768.00)
+[QA] orthographic=True sprites=77 boxes2D=5 physics3D=0 heroRatio=0.1254 viewport=(x:0.00, y:0.00, width:1024.00, height:768.00)
+[T05] settings=9 reverse=True held=True switchesDuringClimb=6 summit=True retry=True isolatedKeyboard=True
+[Check] PASS T05 alternate settings, live switches, ascent and retry on frame 269 in 1.17s

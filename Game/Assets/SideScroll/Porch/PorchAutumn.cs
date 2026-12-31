@@ -10,8 +10,16 @@ namespace Hourmorrow.Porch
         readonly SpriteRenderer[] drifting = new SpriteRenderer[19];
         readonly SpriteRenderer[] sparks = new SpriteRenderer[14];
         SpriteRenderer branch, thicket, glint;
+        internal SpriteRenderer Foreground => branch;
         float landedAt, arrivedAt, fullAt;
         Vector2 contact;
+        static readonly int Keeper = Shader.PropertyToID("_Keeper");
+        static readonly int StartEdge = Shader.PropertyToID("_Start");
+        static readonly int StepEdge = Shader.PropertyToID("_Step");
+        static readonly int GoalEdge = Shader.PropertyToID("_Goal");
+        static readonly int Grip = Shader.PropertyToID("_Wall");
+        MaterialPropertyBlock clear;
+        bool night;
         int seenKicks;
         bool full, wallBurst;
 
@@ -26,6 +34,7 @@ namespace Hourmorrow.Porch
 
         void Awake()
         {
+            clear = new MaterialPropertyBlock();
             branch = Illustration(bough, 40);
             thicket = Illustration(shrub, 41);
             glint = Illustration(star, 32);
@@ -33,6 +42,39 @@ namespace Hourmorrow.Porch
                 drifting[i] = Illustration(leaves[i % leaves.Length], i % 4 == 1 ? 36 : -6);
             for (int i = 0; i < sparks.Length; ++i)
                 sparks[i] = Illustration(star, 31);
+        }
+
+        public void SetForeground(Material material)
+        {
+            branch.sharedMaterial = thicket.sharedMaterial = material;
+            for (int i = 1; i < drifting.Length; i += 4) drifting[i].sharedMaterial = material;
+        }
+
+        public void Decorate(Sprite ironwork, bool study)
+        {
+            night = ironwork != null || study;
+            branch.enabled = thicket.enabled = !study;
+            branch.sprite = ironwork ? ironwork : bough;
+            thicket.sprite = ironwork ? ironwork : shrub;
+            for (int i = 0; i < drifting.Length; i++)
+                drifting[i].sprite = night ? star : leaves[i % leaves.Length];
+        }
+
+        public void ClearEdges(PorchRoom room)
+        {
+            static Vector4 Ledge(Bounds b) => new Vector4(b.center.x, b.max.y + .105f, b.extents.x + .23f, .365f);
+            var m = room.Motor;
+            var feet = m.Feet;
+            var wall = room.route.wall.bounds;
+            clear.SetVector(Keeper, new Vector4(feet.x, feet.y + .85f, .86f, 1.18f));
+            clear.SetVector(StartEdge, Ledge(room.left.bounds));
+            clear.SetVector(StepEdge, Ledge(m.Climbing ? room.route.terrace.bounds : room.dish.bounds));
+            clear.SetVector(GoalEdge, Ledge(m.Climbing ? room.route.summit.bounds : room.right.bounds));
+            clear.SetVector(Grip, m.Climbing ? new Vector4(wall.min.x + .76f, wall.center.y, 1.24f, wall.extents.y)
+                : new Vector4(0, -100, 0, 0));
+            branch.SetPropertyBlock(clear);
+            thicket.SetPropertyBlock(clear);
+            for (int i = 1; i < drifting.Length; i += 4) drifting[i].SetPropertyBlock(clear);
         }
 
         static void Place(SpriteRenderer image, float x, float y, float width, float degrees, float opacity = 1)
@@ -52,8 +94,17 @@ namespace Hourmorrow.Porch
             var left = eye.x - w;
             var drift = Mathf.Clamp(eye.x * .38f, -.95f, 2);
             var top = Mathf.Max(eye.y, 2.13f) + h;
-            Place(branch, left - 1.6f - drift, top + 1.43f, w * .99f, -.6f + Mathf.Sin(t * .48f) * .52f);
-            Place(thicket, left - 1.55f - drift, eye.y - h - .22f, w * .51f, 0, .89f);
+            if (night)
+            {
+                Place(branch, left + 1.34f - drift, top - 1.22f, 3.77f, -90);
+                Place(thicket, eye.x + w - 1.27f - drift, eye.y - h + 1.22f, 3.83f, 90);
+                branch.color = thicket.color = new Color(.61f, .70f, .89f, .95f);
+            }
+            else
+            {
+                Place(branch, left - 1.6f - drift, top + 1.43f, w * .99f, -.6f + Mathf.Sin(t * .48f) * .52f);
+                Place(thicket, left - 1.0f - drift, eye.y - h + .11f, w * .57f, 0, .89f);
+            }
 
             for (int i = 0; i < drifting.Length; ++i)
             {
@@ -65,7 +116,12 @@ namespace Hourmorrow.Porch
                 if (motor.Climbing) y += (eye.y - 2) * .92f;
                 var size = .14f + .14f * Mathf.Repeat(.731f * i, 1);
                 var alpha = Mathf.Clamp01(15 * Mathf.Min(age, 1 - age)) * .92f;
-                Place(drifting[i], x, y, size, -11 + 40 * Mathf.Cos(a), alpha);
+                if (night)
+                {
+                    float blink = .52f + .37f * Mathf.Sin(a * 2);
+                    Place(drifting[i], x, y, size * (.34f + blink * .42f), 9 * Mathf.Cos(a), alpha * blink);
+                }
+                else Place(drifting[i], x, y, size, -11 + 40 * Mathf.Cos(a), alpha);
             }
 
             if (snap)

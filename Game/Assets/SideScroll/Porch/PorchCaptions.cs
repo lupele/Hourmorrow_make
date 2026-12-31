@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Hourmorrow.Porch
 {
@@ -36,14 +35,14 @@ namespace Hourmorrow.Porch
             if (climbing)
             {
                 var route = room.route;
-                hint = Time.time < route.NoticeUntil ? route.Notice : ClimbHint(motor);
+                hint = clock < route.NoticeUntil ? route.Notice : ClimbHint(motor);
                 if (!motor.Arrived) arrivedAt = -10;
             }
             if (reached) arrivedAt = clock;
             if (!climbing && motor.StandingOn != Support.Left)
                 fadeAt = Mathf.Min(fadeAt, clock + .26f);
             if (climbing) fadeAt = clock + 2;
-            if (!snap && Keyboard.current != null && Keyboard.current.f1Key.wasPressedThisFrame)
+            if (!snap && room.Keys != null && room.Keys.f1Key.wasPressedThisFrame)
             {
                 bool visible = pinned || (!hidden && (waiting || clock < fadeAt));
                 pinned = !visible;
@@ -80,7 +79,9 @@ namespace Hourmorrow.Porch
             var titleAlpha = hidden || (climbing && roomCamera.transform.position.y > 3.2f) ? 0 :
                 Mathf.Min(Mathf.Clamp01((4 - (t - lastEntry)) * 1.2f), alpha);
             bool success = win < 3.3f;
-            if (!inspection && !success && alpha <= 0) return;
+            var setting = source.view.scenery;
+            bool studyLabel = setting.Preview && !hidden && !success && clock < setting.TitleUntil;
+            if (!inspection && !success && alpha <= 0 && !studyLabel) return;
             if (lettering == null)
             {
                 titleFont = Font.CreateDynamicFontFromOSFont(new[] { "KaiTi", "STKaiti", "SimSun", "Microsoft YaHei" }, 36);
@@ -92,6 +93,8 @@ namespace Hourmorrow.Porch
             var x = viewport.center.x;
             var bottom = Screen.height - viewport.yMin;
             var ink = new Color(.085f, .202f, .209f);
+            var night = source.view.scenery.Night;
+            if (night) ink = new Color(.059f, .096f, .184f);
             var cream = new Color(1, .988f, .9f);
             var gold = new Color(1, .84f, .5f);
             var original = GUI.color;
@@ -146,9 +149,10 @@ namespace Hourmorrow.Porch
                         GUI.color = original;
                     }
                     float y = roomCamera.WorldToViewportPoint(actor.Foot).y < .29f ? viewport.height / s - 54 : 56;
-                    Brush(640, y, 105, 1);
-                    Text("已暂停  ·  " + contact, 0, y + 12, 19, cream, 1);
-                    Text("句点键  逐帧      P  继续      R  重试", 0, y - 13, 15, gold, 1);
+                    Brush(808, y, 105, 1);
+                    Text(setting.Title + "  ·  已暂停  ·  " + contact, 0, y + 12, 19, cream, 1);
+                    Text("句点键 逐帧     V " + (source.Magnified ? "还原" : "放大") +
+                        "    F5 明暗    F6 试景    P 继续", 0, y - 13, 15, gold, 1);
                 }
                 else
                 {
@@ -173,16 +177,30 @@ namespace Hourmorrow.Porch
                 Text("先松开刚才的按键，再按就能重试", 0, 54, 17, cream, alpha);
                 return;
             }
-            if (titleAlpha > 0)
+            if (studyLabel)
             {
-                if (!climbing) Text("镜 影 门 廊", 0, 138, 32, ink, titleAlpha, true);
-                if (!climbing) Text("Tab  高台练习     P  暂停     L  落地停", 0, 109, 15, ink, titleAlpha);
+                float opacity = Mathf.Clamp01((setting.TitleUntil - clock) * 3);
+                float height = roomCamera.WorldToViewportPoint(source.Motor.Feet).y < .26f ?
+                    viewport.height / s - 61 : 137;
+                Brush(750, height, 100, opacity);
+                Text($"{setting.Study + 1:00}   {setting.Title}", 0, height + 12, 24, cream, opacity, true);
+                Text("F6 下一景     Shift + F6 上一景     F5 返回", 0, height - 15, 14, gold, opacity);
+            }
+            else if (titleAlpha > 0 && !setting.Preview)
+            {
+                if (!climbing)
+                {
+                    if (night) Brush(760, 125, 96, titleAlpha * .85f);
+                    Text("镜 影 门 廊", 0, 141, 32, night ? cream : ink, titleAlpha, true);
+                    Text("Tab 高台    P 暂停    L 落地停    F5 " + (night ? "银杏林" : "钟塔") + "    F6 试景",
+                        0, 110, 15, night ? gold : ink, titleAlpha);
+                }
             }
             if (climbing)
             {
                 Brush(755, 55, 98, alpha);
                 Text(hint, 0, 66, 17, cream, alpha);
-                Text("F2 换墙    F3 边角    F4 缓降    R 重试    Tab 回门廊    F1 提示", 0, 42, 13, gold, alpha);
+                Text("F2 换墙   F3 边角   F4 缓降   F5 明暗   F6 试景   P 暂停   R 重试   Tab 回门廊", 0, 42, 13, gold, alpha);
                 return;
             }
             Brush(885, 54, 72, alpha);

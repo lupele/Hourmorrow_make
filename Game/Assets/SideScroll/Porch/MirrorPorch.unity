@@ -2264,6 +2264,7 @@ GameObject:
   - component: {fileID: 1112300241}
   - component: {fileID: 1112300240}
   - component: {fileID: 1112300242}
+  - component: {fileID: 1112300243}
   m_Layer: 0
   m_Name: Mirror Porch
   m_TagString: Untagged
@@ -2289,6 +2290,7 @@ MonoBehaviour:
   shadow: {fileID: 63045795}
   actor: {fileID: 1762779131}
   autumn: {fileID: 1112300241}
+  scenery: {fileID: 1112300243}
   captions: {fileID: 1112300240}
 --- !u!114 &1112300238
 MonoBehaviour:
@@ -2386,6 +2388,47 @@ MonoBehaviour:
   vines: {fileID: 1215803472, guid: a4855502632fa3e4c952ca984b1ab739, type: 3}
   glass: {fileID: 2044853834, guid: a4855502632fa3e4c952ca984b1ab739, type: 3}
   echoMaterial: {fileID: 2100000, guid: a9a9ca7a2af8df2478a13d9963189b36, type: 2}
+--- !u!114 &1112300243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1112300236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3ba6481b68a21849a59538ab16826a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hourmorrow.Porch.PorchScenery
+  sunwood: {fileID: -743207421, guid: 848f419f7b3049b40806175c0ea962e0, type: 3}
+  moonworks: {fileID: -1303385839, guid: 5e1c01a60ce6c8348a09cbd18a525456, type: 3}
+  cloister: {fileID: -1961493305, guid: 9ce361331ec1c5a469f14d043ffd983e, type: 3}
+  flowers: {fileID: -1888046502, guid: f421e16b58911f64c89836ff00c7d949, type: 3}
+  gear: {fileID: -1796319179, guid: f421e16b58911f64c89836ff00c7d949, type: 3}
+  lantern: {fileID: -1090441894, guid: f421e16b58911f64c89836ff00c7d949, type: 3}
+  ironwork: {fileID: -449107450, guid: f421e16b58911f64c89836ff00c7d949, type: 3}
+  leftBank: {fileID: 1559508704}
+  rightBank: {fileID: 1051625749}
+  terrace: {fileID: 532827223}
+  leftFlowers: {fileID: 131015626}
+  terraceFlowers: {fileID: 2036336698}
+  bell: {fileID: 1422519701}
+  trim: {fileID: 1032245913}
+  dial: {fileID: 647421529}
+  rim: {fileID: 2100000, guid: 6d1a38d511f237245b7f172ddd3bdca6, type: 2}
+  moonStone: {fileID: 2100000, guid: 4fbd359f7865eff4181f6755aff113a9, type: 2}
+  foreground: {fileID: 2100000, guid: 3562b2fcb24abf54d8ad184aaf49632e, type: 2}
+  studies:
+  - {fileID: 1642279041, guid: 827d507c710b5b94294d989797a1e38f, type: 3}
+  - {fileID: 1816159313, guid: 00782d8df05dfe0418e7b6d2f1c158c1, type: 3}
+  - {fileID: -2143953087, guid: beb995e477473e444a7ac38a7531361a, type: 3}
+  - {fileID: -1012451586, guid: 116d65e77d4ae7a43ac2194f982af1d0, type: 3}
+  - {fileID: -1668059180, guid: 2fa7f234ee163654d9c62246a2c9b924, type: 3}
+  - {fileID: -1661212814, guid: f52b2a441e87a1e4b88e91bbc587e652, type: 3}
+  - {fileID: -259351319, guid: 349448ff66cf29540a8890ee2ffb49b6, type: 3}
+  - {fileID: 1418422063, guid: caf481fa4ae0ef649aee0bedbee8f1ab, type: 3}
+  - {fileID: -1484388370, guid: 964fc937e15d6db45b551304cb768a83, type: 3}
+  studySurface: {fileID: 2100000, guid: 392d88c826741a245b34b167d9610252, type: 2}
 --- !u!1 &1117715869
 GameObject:
   m_ObjectHideFlags: 0

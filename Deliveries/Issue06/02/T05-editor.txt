@@ -1,0 +1,1 @@
+PASS T05 phases=576/576 plants=5441 pairs=412244 maxSlip=0.0000002 gap=0.0000000 reach=0.3060 sideSolePx=0 frontSolePx=0

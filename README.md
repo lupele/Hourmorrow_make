@@ -18,7 +18,9 @@
 
 上图为手绘方向概念图。**镜影门廊已有 Windows 试玩版**，可以借吊盘过桥，也可以沿藤墙登上钟台。设计文档仍为 **V0.3 设计评审稿**。
 
-**[下载门廊 0.4.0](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.4.0/Hourmorrow-0.4.0-Win64.zip)**　·　[登钟台与换墙](Deliveries/Issue03/README.md)　·　[过桥与吊盘](Deliveries/Issue02/README.md)　·　[实机短片](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.4.0/Hourmorrow-0.4.0-Porch.mp4)　·　[Unity 工程](Game/README.md)
+**[下载门廊 0.5.0](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.5.0/Hourmorrow-0.5.0-Win64.zip)**　·　[主角落脚与明暗切换](Deliveries/Issue06/README.md)　·　[登钟台与换墙](Deliveries/Issue03/README.md)　·　[过桥与吊盘](Deliveries/Issue02/README.md)　·　[实机短片](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.5.0/Hourmorrow-0.5.0-Porch.mp4)　·　[Unity 工程](Game/README.md)
+
+双击 `Hourmorrow.exe`，按 D 跑、轻点空格跳。按 L 让画面在落地时停住，按 V 放大看支撑脚，P 继续。F5 切换银杏林与幽暗钟塔，F6 可在同一路线上试其他布景。
 
 ## 走进时间神殿
 

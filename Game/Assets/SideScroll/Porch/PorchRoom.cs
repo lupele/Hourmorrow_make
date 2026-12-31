@@ -18,6 +18,9 @@ namespace Hourmorrow.Porch
         public float Elapsed => (float)(Steps * PorchMotor.StepTime);
         public bool Paused { get; private set; }
         public bool CatchLanding { get; private set; }
+        public bool Magnified { get; private set; }
+        internal Keyboard ReplayKeyboard { get; set; }
+        internal Keyboard Keys => ReplayKeyboard ?? Keyboard.current;
 
         readonly PorchControls controls = new PorchControls();
         Rigidbody2D body, pan;
@@ -37,6 +40,7 @@ namespace Hourmorrow.Porch
             rest = pan.position;
             spawn = body.position;
             pan.position = rest + Excursion(0);
+            view.scenery.Setup(this);
             bool climb = System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "--climb") >= 0;
             Enter(climb);
         }
@@ -48,7 +52,7 @@ namespace Hourmorrow.Porch
             Motor = new PorchMotor(hero, left, right, climb ? route.Layout : default);
             route.Show(climb, this);
             if (!climb) pan.position = rest + Excursion(clock);
-            controls.Clear(Keyboard.current);
+            controls.Clear(Keys);
             remainder = 0;
             Attempts = 1;
             ShowStart();
@@ -75,21 +79,21 @@ namespace Hourmorrow.Porch
         void ShowStart()
         {
             PresentBodies();
-            Paused = CatchLanding = false;
+            Paused = CatchLanding = Magnified = false;
             view.actor.Tick(Motor, Surface(Motor.StandingOn), true);
             view.Draw(this, 0, true);
         }
 
         void OnApplicationFocus(bool focused)
         {
-            if (focused || Motor == null) return;
+            if (focused || Motor == null || ReplayKeyboard != null) return;
             Motor.CancelJump();
-            controls.Clear(Keyboard.current);
+            controls.Clear(Keys);
         }
 
         void Update()
         {
-            var kb = Keyboard.current;
+            var kb = Keys;
             if (kb != null && kb.escapeKey.wasPressedThisFrame) Application.Quit();
             if (kb != null && kb.tabKey.wasPressedThisFrame)
             {
@@ -102,16 +106,33 @@ namespace Hourmorrow.Porch
                 return;
             }
 
+            if (kb != null && kb.f5Key.wasPressedThisFrame)
+            {
+                view.scenery.MainSetting();
+                view.Refresh(this);
+            }
+            if (kb != null && kb.f6Key.wasPressedThisFrame)
+            {
+                view.scenery.NextStudy(kb.shiftKey.isPressed);
+                view.Refresh(this);
+            }
             if (kb != null && kb.pKey.wasPressedThisFrame)
             {
                 Paused = !Paused;
                 CatchLanding = false;
                 remainder = 0;
+                Magnified = false;
+                view.Refresh(this);
                 if (!Paused) controls.Resume(kb, Motor);
                 return;
             }
             if (Paused)
             {
+                if (kb != null && kb.vKey.wasPressedThisFrame)
+                {
+                    Magnified = !Magnified;
+                    view.Refresh(this);
+                }
                 if (kb == null || !kb.periodKey.wasPressedThisFrame) return;
                 controls.Resume(kb, Motor);
             }
@@ -159,7 +180,7 @@ namespace Hourmorrow.Porch
 
         void Retry()
         {
-            controls.Clear(Keyboard.current);
+            controls.Clear(Keys);
             Attempts++;
             Motor.Reset();
             body.position = Motor.Feet;

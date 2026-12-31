@@ -5,7 +5,7 @@ namespace Hourmorrow.Porch
     // A planted foot keeps one platform-local coordinate. Only the other foot swings.
     public sealed class KeeperGait
     {
-        const float Reach = .319f;
+        const float Reach = .306f;
         const float Stance = .081f;
         const float EdgeInset = .023f;
         const float TickLength = (float)PorchMotor.StepTime;
@@ -79,7 +79,7 @@ namespace Hourmorrow.Porch
                         anchor = last + soles[Plant].x;
                     }
                     stepStart = last;
-                    stepLength = Mathf.Max(.14f, Reach + (anchor - stepStart) * travel);
+                    stepLength = Mathf.Max(PorchMotor.Speed * TickLength, Reach + (anchor - stepStart) * travel);
                     lifted = soles[free];
                     settle = 0;
                 }

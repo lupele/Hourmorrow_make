@@ -1,0 +1,4 @@
+[Check] 0.5.0 Windows 11  (10.0.26300) NVIDIA GeForce RTX 4060 Laptop GPU 1280x720 simulatedHz=60
+[QA] orthographic=True sprites=77 boxes2D=5 physics3D=0 heroRatio=0.1515 viewport=(x:0.00, y:0.00, width:1280.00, height:720.00)
+[T05] foreground=GPU protected=5 visibleControl=True climb=True night=False
+[Check] PASS T05 clear sight on frame 4 in 0.52s

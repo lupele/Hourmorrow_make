@@ -1,0 +1,446 @@
+fileFormatVersion: 2
+guid: f421e16b58911f64c89836ff00c7d949
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4319292920981574961
+    second: Escapement_0
+  - first:
+      213: -4587711857191546003
+    second: Escapement_1
+  - first:
+      213: -5827825435712955722
+    second: Escapement_2
+  - first:
+      213: -5021983457937080684
+    second: Escapement_3
+  - first:
+      213: 1536858237812586235
+    second: Escapement_4
+  - first:
+      213: 3626002580962411310
+    second: Escapement_5
+  - first:
+      213: -2065052010383366622
+    second: Escapement_6
+  - first:
+      213: -3361328177311375828
+    second: Escapement_7
+  - first:
+      213: 1581838438841018105
+    second: Escapement_8
+  - first:
+      213: -2902210243854295849
+    second: Escapement_9
+  - first:
+      213: -2785476154744645712
+    second: Escapement_10
+  - first:
+      213: 2875370560975166597
+    second: Escapement_11
+  - first:
+      213: -8863334738476425148
+    second: Escapement_12
+  - first:
+      213: -2283104635645462524
+    second: Escapement_13
+  - first:
+      213: 3545422895600702550
+    second: Escapement_14
+  - first:
+      213: -5482898823754732055
+    second: Escapement_15
+  - first:
+      213: -3827091735818127039
+    second: Escapement_16
+  - first:
+      213: -90332939268908078
+    second: Escapement_17
+  - first:
+      213: 7141516650815758547
+    second: Escapement_18
+  - first:
+      213: 7449283486012141484
+    second: Escapement_19
+  - first:
+      213: 4710998463316311636
+    second: Escapement_20
+  - first:
+      213: -5675389839335317623
+    second: Escapement_21
+  - first:
+      213: 867384884647726627
+    second: Escapement_22
+  - first:
+      213: -6009630485665640778
+    second: Escapement_23
+  - first:
+      213: 2169379879919913811
+    second: Escapement_24
+  - first:
+      213: 3354788241328132032
+    second: Escapement_25
+  - first:
+      213: -1840306748834010572
+    second: Escapement_26
+  - first:
+      213: 1065736875315487931
+    second: Escapement_27
+  - first:
+      213: -7137292495639486876
+    second: Escapement_28
+  - first:
+      213: 2096639043284303784
+    second: Escapement_29
+  - first:
+      213: -8557094900702727145
+    second: Escapement_30
+  - first:
+      213: 7035800587395746922
+    second: Escapement_31
+  - first:
+      213: -3802237294195904413
+    second: Escapement_32
+  - first:
+      213: 2656501858323923746
+    second: Escapement_33
+  - first:
+      213: 3965512030703442366
+    second: Escapement_34
+  - first:
+      213: -663670837743003162
+    second: Escapement_35
+  - first:
+      213: 1304955052581182862
+    second: Escapement_36
+  - first:
+      213: -8626036438328849954
+    second: Escapement_37
+  - first:
+      213: 9111495230913553949
+    second: Escapement_38
+  - first:
+      213: 7462932923302994597
+    second: Escapement_39
+  - first:
+      213: -1569680566387331806
+    second: Escapement_40
+  - first:
+      213: -2875320216625648463
+    second: Escapement_41
+  - first:
+      213: -1433410934264080671
+    second: Escapement_42
+  - first:
+      213: -45170449363114883
+    second: Escapement_43
+  - first:
+      213: -5152802586885459829
+    second: Escapement_44
+  - first:
+      213: -161471836983663452
+    second: Escapement_45
+  - first:
+      213: 3397130077401520345
+    second: Escapement_46
+  - first:
+      213: 1457815612904296098
+    second: Escapement_47
+  - first:
+      213: -2738375876494922809
+    second: Escapement_48
+  - first:
+      213: 8668412691326845908
+    second: Escapement_49
+  - first:
+      213: 4798309454892612250
+    second: Escapement_50
+  - first:
+      213: -3379481658370442686
+    second: Escapement_51
+  - first:
+      213: -714226062991163774
+    second: Escapement_52
+  - first:
+      213: 2751161482415898109
+    second: Escapement_53
+  - first:
+      213: -6580179708776483176
+    second: Escapement_54
+  - first:
+      213: 1548501399158026826
+    second: Escapement_55
+  - first:
+      213: -6161115862007299111
+    second: Escapement_56
+  - first:
+      213: -4884561469596216438
+    second: Escapement_57
+  - first:
+      213: 2101969535178064167
+    second: Escapement_58
+  - first:
+      213: 8912477143127964152
+    second: Escapement_59
+  - first:
+      213: -3753434514434589913
+    second: Escapement_60
+  - first:
+      213: 1143384334162740371
+    second: Escapement_61
+  - first:
+      213: 6283363279389353881
+    second: Escapement_62
+  - first:
+      213: -1425314193866454181
+    second: Escapement_63
+  - first:
+      213: 7945571651621751375
+    second: Escapement_64
+  - first:
+      213: 4082464668009303410
+    second: Escapement_65
+  - first:
+      213: 4767800319713785535
+    second: Escapement_66
+  - first:
+      213: -1822803825612989401
+    second: Escapement_67
+  - first:
+      213: 8838518350939643083
+    second: Escapement_68
+  - first:
+      213: -2255021989880931504
+    second: Escapement_69
+  - first:
+      213: -2967095717371940433
+    second: Escapement_70
+  - first:
+      213: 2346879391467060836
+    second: Escapement_71
+  - first:
+      213: -3474866214760907577
+    second: Escapement_72
+  - first:
+      213: 5496852931908380072
+    second: Escapement_73
+  - first:
+      213: 8246720354205644485
+    second: Escapement_74
+  - first:
+      213: -9167140539359474882
+    second: Escapement_75
+  - first:
+      213: 8395172404718259681
+    second: Escapement_76
+  - first:
+      213: 9214234394709000640
+    second: Escapement_77
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Wheel
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 640
+        width: 606
+        height: 602
+      alignment: 9
+      pivot: {x: 0.50247526, y: 0.5024917}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 917f06f61b84ea64988f3382c3194545
+      internalID: -1796319179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Chain lamp
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 633
+        width: 208
+        height: 621
+      alignment: 9
+      pivot: {x: 0.5048077, y: 1}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8de397681232ea4fbc140e63d51c580
+      internalID: -1090441894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Iron scroll
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 7
+        width: 566
+        height: 607
+      alignment: 9
+      pivot: {x: 0.5, y: 0.50082374}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e49dcf568a2bbb94b8e10ee3f63d6944
+      internalID: -449107450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lilies
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 7
+        width: 573
+        height: 605
+      alignment: 9
+      pivot: {x: 0.46596858, y: 0.03305785}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf46b916b8f55e6418b19672880e7b16
+      internalID: -1888046502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 877805f017f0fdc4a91f70fbc6d40ed0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Chain lamp: -1090441894
+      Iron scroll: -449107450
+      Lilies: -1888046502
+      Wheel: -1796319179
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21037, guid: 0000000000000000e000000000000000, type: 0}

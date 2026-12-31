@@ -1,0 +1,25 @@
+[TempleCheck] 1280x720 NVIDIA GeForce RTX 4060 Laptop GPU Direct3D11, progress=0, capture=False, rate=60, msaa=4
+[TempleCheck] OK Boot, 2D porch and isolated temple
+[TempleCheck] OK Spawn and one active 3D camera
+[TempleCheck] OK Idle and sole markers
+[TempleCheck] OK Left turn
+[TempleCheck] OK Right turn
+[TempleCheck] OK No gate off the sigil
+[TempleCheck] OK Reached lit gate on foot and stopped
+[TempleCheck] OK Held E opens once, unlocked prologue, selection clip
+[TempleCheck] OK Second level and expected lock state
+[TempleCheck] OK Inspect once, no level transition
+[TempleCheck] OK Cancel at the same point, held navigation consumed
+[TempleCheck] OK A new direction works without releasing the old direction
+[TempleCheck] OK Close consumes held confirm 2
+[TempleCheck] OK Close consumes held confirm 3
+[TempleCheck] OK Close consumes held confirm 4
+[TempleCheck] OK Passed under the gate and out of range
+[TempleCheck] OK Camera pulls forward at the column
+[TempleCheck] OK Left trigger, no reopen outside
+[TempleCheck] OK Both stair flights and all tread heights
+[TempleCheck] OK Four live motion states
+[TempleCheck] OK Independent skin samples and sole contact within 3 mm
+[TempleCheck] OK Unobstructed camera throughout
+[TempleCheck] OK Live reflection pass
+[TempleCheck] PASS 0 failures

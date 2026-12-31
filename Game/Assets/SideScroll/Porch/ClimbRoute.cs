@@ -16,6 +16,7 @@ namespace Hourmorrow.Porch
         public bool Corners { get; private set; } = true;
         public bool Apex { get; private set; } = true;
         public string Notice { get; private set; }
+        PorchRoom current;
         public float NoticeUntil { get; private set; }
 
         public ClimbLayout Layout
@@ -34,6 +35,7 @@ namespace Hourmorrow.Porch
 
         public void Show(bool climbing, PorchRoom room)
         {
+            current = room;
             garden.SetActive(climbing);
             room.right.gameObject.SetActive(!climbing);
             room.dish.gameObject.SetActive(!climbing);
@@ -75,7 +77,7 @@ namespace Hourmorrow.Porch
         void Hint(string message)
         {
             Notice = message;
-            NoticeUntil = Time.time + 2.3f;
+            NoticeUntil = current.Elapsed + 2.3f;
         }
     }
 }

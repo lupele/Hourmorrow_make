@@ -8,6 +8,7 @@ namespace Hourmorrow.Porch
         public SpriteRenderer valley, beaconLight, shadow;
         public KeeperActor actor;
         public PorchAutumn autumn;
+        public PorchScenery scenery;
         public PorchCaptions captions;
         float look;
         bool wasAirborne, arrived;
@@ -33,11 +34,29 @@ namespace Hourmorrow.Porch
             GoalPosition = beacon.transform.position;
             beacon.color = new Color(1, 1, 1, (arrived ? .81f : .32f) + .055f * Mathf.Sin(t * 3));
             beacon.transform.localScale = Vector3.one * (arrived ? 1.24f : .66f);
-            Frame(feet, dir, snap, m.Climbing, dt);
             echo.Draw(m, snap, dt);
-            autumn.Draw(this, m, landing, reached, snap, t);
+            Refresh(room, dir, snap, dt, landing, reached);
             captions.Observe(room, reached, snap);
             wasAirborne = !onGround;
+        }
+
+        public void Refresh(PorchRoom room, int dir = 0, bool snap = false, float dt = 0,
+            bool landing = false, bool reached = false)
+        {
+            var m = room.Motor;
+            Frame(m.Feet, dir, snap, m.Climbing, dt);
+            scenery.Draw(roomCamera, room.Elapsed);
+            autumn.Draw(this, m, landing, reached, snap, room.Elapsed);
+            if (!room.Magnified) return;
+            // Inspect the same drawing, world, and contact at three times the play size.
+            var c = roomCamera.transform;
+            var center = new Vector3(m.Feet.x, m.Feet.y + .83f, -10);
+            float half = roomCamera.orthographicSize;
+            center.x = Mathf.Clamp(center.x, c.position.x - half * roomCamera.aspect * .66f,
+                c.position.x + half * roomCamera.aspect * .66f);
+            center.y = Mathf.Clamp(center.y, c.position.y - half * .66f, c.position.y + half * .66f);
+            roomCamera.orthographicSize = half / 3;
+            c.position = center;
         }
 
         void Frame(Vector2 feet, int direction, bool snap, bool climb, float dt)
@@ -72,11 +91,25 @@ namespace Hourmorrow.Porch
             roomCamera.transform.position = new Vector3(focus.x, focus.y, -10);
             // Keep the painted skyline in view with foreground-independent parallax.
             var yParallax = climb ? Mathf.Clamp((focus.y - 2f) * .135f, -.1f, 1.45f) : focus.y * .1f - .19f;
-            valley.transform.position = new Vector3(focus.x * .88f + (climb ? .93f : -1.09f), focus.y - yParallax);
+            float bias = scenery.Night ? (climb ? 1.04f : -1.11f) : (climb ? .93f : -1.09f);
+            if (scenery.Night) yParallax += climb ? .18f : .46f;
+            if (scenery.Preview)
+            {
+                // Keep the upper skyline and the central gap visible across the wider studies.
+                var size = valley.sprite.bounds.size;
+                float fit = Mathf.Max((width + .33f) * 2 / size.x, (height + .38f) * 2 / size.y);
+                float scroll = Mathf.Clamp((focus.y - 2) * .046f, -.14f, .46f);
+                float down = (size.y * fit * .5f - height) * .8f + scroll;
+                down = Mathf.Min(down, size.y * fit * .5f - height - .01f);
+                valley.transform.position = new Vector3(focus.x * .94f, focus.y - down);
+                valley.transform.localScale = new Vector3(fit, fit, 1);
+                return;
+            }
+            valley.transform.position = new Vector3(focus.x * .88f + bias, focus.y - yParallax);
             var bounds = valley.sprite.bounds.size;
-            var scale = Mathf.Max((width + .58f) * 2 / bounds.x, (height + (climb ? 1.48f : .42f)) * 2 / bounds.y);
-            const float padding = 1.6f;
-            valley.transform.localScale = new Vector3(Mathf.Max(scale, (width + padding) * 2 / bounds.x), scale, 1);
+            float pad = Mathf.Abs(bias) + (climb ? .38f : .57f);
+            float scale = Mathf.Max((width + pad) * 2 / bounds.x, (height + (climb ? 1.74f : .71f)) * 2 / bounds.y);
+            valley.transform.localScale = new Vector3(scale, scale, 1);
         }
     }
 }

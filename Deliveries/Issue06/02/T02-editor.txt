@@ -1,0 +1,24 @@
+scene=Assets/SideScroll/Porch/MirrorPorch.unity stepsPerSecond=120
+terrace=3.300 gripEnd=9.550 wallEnd=21.300 summit=9.250
+edge charged=False firstJumpTicks=1..12 lastMs=100.00 secondAvailable=True lateTick=13 lateResult=airJump
+edge charged=True firstJumpTicks=1..18 lastMs=150.00 secondAvailable=True lateTick=19 lateResult=fall
+borrow beforeVy=8.567 held=False firstStepVy=10.842 rise=1.9873 third=False
+borrow beforeVy=8.567 held=True firstStepVy=10.842 rise=1.9873 third=False
+borrow beforeVy=-3.627 held=False firstStepVy=10.842 rise=1.9873 third=False
+borrow beforeVy=-3.627 held=True firstStepVy=10.842 rise=1.9873 third=False
+buffer testedTicks=1..20 executeOnce=1..14 (116.67ms) expired=15..20 (125ms+) doublePriority=True
+bufferHeldThroughLanding=chargeThenSingleRelease
+wall slideVy=-2.350 clingRefill=False kickRefill=True changedToGlassVy=-5.192 glassKick=False
+recontactRefill=False floorRefill=True launchAtWall=True summitFromWallBase=True
+upperGlassKick=False upperAirJump=True
+corner on=False limit=0.043 overlap=0.010 shift=0.000 peak=7.200 corrections=0
+corner on=False limit=0.043 overlap=0.065 shift=0.000 peak=7.200 corrections=0
+corner on=False limit=0.043 overlap=0.395 shift=0.000 peak=7.200 corrections=0
+apex on=False fullPeak=2.6014 nearPeakMs=158.3 flightMs=825.0
+kickTimingGrid apex=False waitTicks=0..120/3 borrowTicks=10..96/2 summit=1363/1804
+corner on=True limit=0.043 overlap=0.010 shift=0.010 peak=7.860 corrections=1
+corner on=True limit=0.043 overlap=0.065 shift=0.000 peak=7.200 corrections=0
+corner on=True limit=0.043 overlap=0.395 shift=0.000 peak=7.200 corrections=0
+apex on=True fullPeak=2.6014 nearPeakMs=183.3 flightMs=858.3
+kickTimingGrid apex=True waitTicks=0..120/3 borrowTicks=10..96/2 summit=1486/1804
+PASS T02

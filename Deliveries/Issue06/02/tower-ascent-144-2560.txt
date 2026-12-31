@@ -1,0 +1,18 @@
+[Check] 0.5.0 Windows 11  (10.0.26300) NVIDIA GeForce RTX 4060 Laptop GPU 2560x1080 simulatedHz=144
+[QA] orthographic=True sprites=77 boxes2D=4 physics3D=0 heroRatio=0.1515 viewport=(x:146.00, y:0.00, width:2268.00, height:1080.00)
+[T02] t=20.0 feet=(-6.900, 0.000) vy=0.000 on=Left slide=False ready=True jumps=0/0/0
+[QA] orthographic=True sprites=77 boxes2D=5 physics3D=0 heroRatio=0.1529 viewport=(x:146.00, y:0.00, width:2268.00, height:1080.00)
+[T02] t=78.3 feet=(-1.565, 3.822) vy=6.708 on=Air slide=False ready=False jumps=1/1/0
+[T02] t=118.3 feet=(1.185, 3.300) vy=0.000 on=Terrace slide=False ready=True jumps=1/1/0
+[T02] t=192.1 feet=(5.035, 7.844) vy=0.508 on=Air slide=False ready=False jumps=2/2/0
+[T02] t=207.1 feet=(5.035, 7.446) vy=-2.350 on=Air slide=True ready=False jumps=2/2/0
+[T02] t=220.0 feet=(4.320, 8.380) vy=9.292 on=Air slide=False ready=True jumps=2/2/1
+[T02] t=242.1 feet=(1.900, 10.818) vy=7.483 on=Air slide=False ready=False jumps=2/3/1
+[T02] t=287.1 feet=(-2.665, 9.250) vy=0.000 on=Summit slide=False ready=True jumps=2/3/1
+[T02] t=497.1 feet=(5.035, 7.178) vy=-6.157 on=Air slide=False ready=False jumps=2/2/0
+[T02] t=505.0 feet=(5.035, 6.082) vy=-10.290 on=Air slide=False ready=False jumps=2/2/0
+[T02] t=556.3 feet=(-6.900, 0.000) vy=0.000 on=Left slide=False ready=True jumps=0/0/0
+[T02] t=600.0 feet=(-2.500, 1.184) vy=9.083 on=Air slide=False ready=True jumps=1/0/0
+[T02] t=616.3 feet=(-1.760, 3.364) vy=6.967 on=Air slide=False ready=False jumps=1/1/0
+[T02] slide=2.350 glass=6.157 margin=0.223 echoFellAndFaded=True chargedGrace=True toggles=True boots=Left/Terrace/Summit/Left
+[Check] PASS T02 full climb and smooth face on frame 1541 in 6.47s

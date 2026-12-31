@@ -11,7 +11,7 @@ namespace Hourmorrow.Porch
     public sealed partial class PorchCheck : MonoBehaviour
     {
         PorchRoom room;
-        Keyboard pad;
+        Keyboard pad, otherKeyboard;
         PorchObservation observation;
         double start;
         string output;
@@ -22,7 +22,7 @@ namespace Hourmorrow.Porch
         int turns, sign;
         float previousDish;
         Transform platform;
-        bool observe, film, checkedScene;
+        bool observe, film, checkedScene, sight, footFilm, studies;
         float reverseX, reverseDistance, heroRatio;
 
         static bool Arg(string flag) => Array.IndexOf(Environment.GetCommandLineArgs(), flag) >= 0;
@@ -46,15 +46,31 @@ namespace Hourmorrow.Porch
             observe = Arg("--observe");
             ascent = !observe && Arg("--ascent-check");
             footfalls = Arg("--foot-check");
-            film = !observe && !Application.isBatchMode && Arg("--porch-film");
+            film = !observe && Arg("--porch-film") && (!Application.isBatchMode || Arg("--foot-film"));
             climbFilm = film && Arg("--ascent-film");
+            footFilm = film && Arg("--foot-film");
+            studies = Arg("--study-check");
+            sight = !film && !observe && Arg("--sight-check");
             if (!observe)
             {
+                // A capture can outlast the foreground window. Keep only the replay's
+                // virtual input alive in this opt-in player process.
+                if (!Application.isEditor)
+                {
+                    Application.runInBackground = true;
+                    InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+                }
                 pad = InputSystem.AddDevice<Keyboard>();
-                pad.MakeCurrent();
+                room.ReplayKeyboard = pad;
+                if (studies)
+                {
+                    // Prove that changing the current device cannot take over a replay.
+                    otherKeyboard = InputSystem.AddDevice<Keyboard>();
+                    InputSystem.onAfterUpdate += SelectOtherKeyboard;
+                }
                 output = Path.GetFullPath(Path.Combine(Application.dataPath, "../Checks"));
                 Directory.CreateDirectory(output);
-                if (film)
+                if (film && !Application.isBatchMode)
                 {
                     output = Path.Combine(output, "Frames-" + DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"));
                     Directory.CreateDirectory(output);
@@ -65,6 +81,16 @@ namespace Hourmorrow.Porch
             QualitySettings.vSyncCount = 0;
             Application.targetFrameRate = film ? 30 : observe ? 60 : 240;
             Debug.Log($"[Check] {Application.version} {SystemInfo.operatingSystem} {SystemInfo.graphicsDeviceName} {Screen.width}x{Screen.height} simulatedHz={hz}");
+        }
+
+        void SelectOtherKeyboard() => otherKeyboard.MakeCurrent();
+
+        void OnDestroy()
+        {
+            if (otherKeyboard != null) InputSystem.onAfterUpdate -= SelectOtherKeyboard;
+            if (room != null && room.ReplayKeyboard == pad) room.ReplayKeyboard = null;
+            if (otherKeyboard != null && otherKeyboard.added) InputSystem.RemoveDevice(otherKeyboard);
+            if (pad != null && pad.added) InputSystem.RemoveDevice(pad);
         }
 
         void Snap(string name)
@@ -90,13 +116,26 @@ namespace Hourmorrow.Porch
                     return;
                 }
                 Require(Time.realtimeSinceStartupAsDouble - start < (film ? 180 : 75), "timeout");
+                if (sight)
+                {
+                    if (++frame == 4) StartCoroutine(CheckSight());
+                    Require(frame < 480, "waiting for framebuffer");
+                    return;
+                }
                 if (film)
                 {
-                    if (climbFilm) CaptureAscent();
+                    if (footFilm) CaptureFootfalls();
+                    else if (climbFilm) CaptureAscent();
                     else CaptureCrossing();
                     return;
                 }
                 previous = now;
+                if (studies)
+                {
+                    now = ++frame * 60f / hz;
+                    CheckStudies();
+                    return;
+                }
                 if (footfalls)
                 {
                     now = ++frame * 60f / hz;
@@ -115,7 +154,11 @@ namespace Hourmorrow.Porch
                 CheckRoute();
                 if (enabled) QueueKeys();
             }
-            catch (Exception e) { End(false, e.Message); }
+            catch (Exception e)
+            {
+                Debug.Log($"[QA] steps={room.Steps} feet={room.Motor.Feet:F3} on={room.Motor.StandingOn} focused={Application.isFocused} replay={pad != null && room.Keys == pad} enabled={pad?.enabled}");
+                End(false, e.Message);
+            }
         }
 
         bool At(int marker) => previous < marker && now >= marker;
@@ -136,7 +179,7 @@ namespace Hourmorrow.Porch
             Require(boxes == (room.Motor.Climbing ? 5 : 4) && all.OfType<Camera>().Single() == cam && cam.orthographic, "room structure");
             float top = room.view.actor.hood.bounds.max.y;
             heroRatio = (top - room.Motor.Feet.y) / (2 * cam.orthographicSize);
-            Require(heroRatio > .12f && heroRatio < .16f, "hero scale");
+            Require(heroRatio > .12f && heroRatio < .16f, $"hero scale {heroRatio:F5} pose={room.view.actor.Head}");
             Debug.Log($"[QA] orthographic=True sprites={drawn.Length} boxes2D={boxes} physics3D=0 heroRatio={heroRatio:F4} viewport={cam.pixelRect}");
         }
 

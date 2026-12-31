@@ -76,7 +76,8 @@ namespace Hourmorrow.Porch
             float contraction = m.Charge * Mathf.Lerp(.135f, .046f, running) + dip;
             float breath = .014f * Mathf.Sin(3.4f * t);
             float lift = .041f * stepWave * stride + breath * (1 - stride);
-            float collarY = .997f + lift - contraction;
+            // The skirt absorbs the rest of a hard landing. Leave the eyes above the collar on 4:3.
+            float collarY = Mathf.Max(.91f, .997f + lift - contraction);
             float lean = m.Sliding ? .218f : .086f + .085f * running + .045f * m.Charge + .028f * sweep * stride;
             var neck = new Vector2(lean * Facing, collarY);
             ChooseDrawings(m);
@@ -101,7 +102,8 @@ namespace Hourmorrow.Porch
             else if (Head == HoodFrame.Forward) chin.x += .081f * Facing;
             else if (Head == HoodFrame.Profile) chin.x += .061f * Facing;
             if (Head == HoodFrame.Front) chin.x = .026f * Facing;
-            Paint(hood, art.hoods[(int)Head], chin, nod * Facing, .154f, Facing);
+            float hoodScale = Head == HoodFrame.Forward ? .166f : Head == HoodFrame.LookDown ? .161f : .154f;
+            Paint(hood, art.hoods[(int)Head], chin, nod * Facing, hoodScale, Facing);
 
             // A separate hourglass follows the clasp. Its stem swings clear of the hem.
             float swing = 5 * Mathf.Sin(2.4f * t) - 13 * running - 11 * sweep * stride - 9 * m.Charge;
