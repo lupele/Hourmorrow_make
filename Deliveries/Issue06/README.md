@@ -1,6 +1,6 @@
 # 镜影门廊 · P1 05 · 主角落脚
 
-[工单 #6](https://github.com/lupele/Hourmorrow_make/issues/6) · [下载 0.5.0 Windows 版](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.5.0/Hourmorrow-0.5.0-Win64.zip) · [23 秒实机录像](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.5.0/Hourmorrow-0.5.0-Porch.mp4) · [Unity 工程包](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.5.0/Hourmorrow-0.5.0-Unity.zip)
+[工单 #6](https://github.com/lupele/Hourmorrow_make/issues/6) · [发布校验与独立重建](Verified.md) · [下载 0.5.0 Windows 版](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.5.0/Hourmorrow-0.5.0-Win64.zip) · [23 秒实机录像](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.5.0/Hourmorrow-0.5.0-Porch.mp4) · [Unity 工程包](https://github.com/lupele/Hourmorrow_make/releases/download/porch-v0.5.0/Hourmorrow-0.5.0-Unity.zip)
 
 第一次玩请看[图文操作说明](02-Play.md)。最快的试法是按 L 后轻点空格，等落地自动暂停，按 V 放大，F5 直接换到钟塔。看一眼鞋底，再按 P 继续。
 
